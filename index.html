@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MyCar Tracker">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNDODEwMkUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YTBhMWMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSJ1cmwoI2cpIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjYsNTgpIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNNCA0NCBDNCAzOCA4IDM0IDE0IDMzIEwzMCAzMSBMNDYgMTYgQzUyIDExIDYwIDkgNzAgOSBMOTIgOSBDMTA0IDkgMTEyIDEzIDEyMCAyMiBMMTMyIDMzIEwxNTAgMzggQzE1OCA0MCAxNjAgNDYgMTYwIDUyIEwxNjAgNjAgQzE2MCA2NCAxNTcgNjYgMTUzIDY2IEwxNDAgNjYgQTE1IDE1IDAgMCAxIDExMCA2NiBMNjIgNjYgQTE1IDE1IDAgMCAxIDMyIDY2IEwxMSA2NiBDNyA2NiA0IDYzIDQgNTkgWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNiw1OCkiIGZpbGw9InVybCgjZykiPjxwYXRoIGQ9Ik01MCAyMCBDNTUgMTUgNjEgMTQgNjkgMTQgTDgwIDE0IEw4MCAzMCBMMzggMzAgWiIvPjxwYXRoIGQ9Ik04NiAxNCBMOTIgMTQgQzEwMCAxNCAxMDYgMTcgMTEyIDI0IEwxMTggMzAgTDg2IDMwIFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjYsNTgpIj48Y2lyY2xlIGN4PSI0NyIgY3k9IjY4IiByPSIxMyIgZmlsbD0iIzFGMjkzNyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iNjgiIHI9IjUiIGZpbGw9IiNmZmZmZmYiLz48Y2lyY2xlIGN4PSIxMjUiIGN5PSI2OCIgcj0iMTMiIGZpbGw9IiMxRjI5MzciLz48Y2lyY2xlIGN4PSIxMjUiIGN5PSI2OCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNDODEwMkUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YTBhMWMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSJ1cmwoI2cpIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjYsNTgpIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNNCA0NCBDNCAzOCA4IDM0IDE0IDMzIEwzMCAzMSBMNDYgMTYgQzUyIDExIDYwIDkgNzAgOSBMOTIgOSBDMTA0IDkgMTEyIDEzIDEyMCAyMiBMMTMyIDMzIEwxNTAgMzggQzE1OCA0MCAxNjAgNDYgMTYwIDUyIEwxNjAgNjAgQzE2MCA2NCAxNTcgNjYgMTUzIDY2IEwxNDAgNjYgQTE1IDE1IDAgMCAxIDExMCA2NiBMNjIgNjYgQTE1IDE1IDAgMCAxIDMyIDY2IEwxMSA2NiBDNyA2NiA0IDYzIDQgNTkgWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNiw1OCkiIGZpbGw9InVybCgjZykiPjxwYXRoIGQ9Ik01MCAyMCBDNTUgMTUgNjEgMTQgNjkgMTQgTDgwIDE0IEw4MCAzMCBMMzggMzAgWiIvPjxwYXRoIGQ9Ik04NiAxNCBMOTIgMTQgQzEwMCAxNCAxMDYgMTcgMTEyIDI0IEwxMTggMzAgTDg2IDMwIFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjYsNTgpIj48Y2lyY2xlIGN4PSI0NyIgY3k9IjY4IiByPSIxMyIgZmlsbD0iIzFGMjkzNyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iNjgiIHI9IjUiIGZpbGw9IiNmZmZmZmYiLz48Y2lyY2xlIGN4PSIxMjUiIGN5PSI2OCIgcj0iMTMiIGZpbGw9IiMxRjI5MzciLz48Y2lyY2xlIGN4PSIxMjUiIGN5PSI2OCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIvPjwvZz48L3N2Zz4=">
+
+<title>MyCar Tracker</title>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{
+    --red:#C8102E; --blue:#1F4E78; --teal:#2E8B8B;
+    --bg:#f4f5f7; --surface:#ffffff; --text:#172b4d; --muted:#6b778c;
+    --border:#e3e6ea; --shadow:0 2px 10px rgba(0,0,0,.06);
+    --radius:16px; --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Heebo',sans-serif;
+  }
+  body.dark{
+    --bg:#0f1420; --surface:#1b2230; --text:#e7ebf2; --muted:#9aa6b8;
+    --border:#2c3545; --shadow:0 2px 10px rgba(0,0,0,.4);
+  }
+  body.dark .appbar{box-shadow:0 2px 12px rgba(0,0,0,.4)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);
+       padding-bottom:84px;overflow-x:hidden;min-height:100vh}
+  .appbar{position:relative;background:linear-gradient(135deg,var(--red),#9a0c23);color:#fff;
+    padding:calc(env(safe-area-inset-top) + 18px) 18px 18px;position:sticky;top:0;z-index:20;
+    box-shadow:0 2px 12px rgba(0,0,0,.15);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .appbar h1{margin:0;font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .appbar .sub{margin:4px 0 0;font-size:12px;opacity:.85}
+  .appbar .appclock{flex:0 0 auto;align-self:flex-start;text-align:end;font-size:11px;opacity:.8;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
+  .lang-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;
+    border-radius:20px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+  .lang-btn:active{transform:scale(.95)}
+  .view{display:none;padding:16px;animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .kpi{background:var(--surface);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .kpi .lbl{font-size:11px;color:var(--muted);font-weight:600}
+  .kpi .val{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+  .kpi .unit{font-size:13px;font-weight:600;color:var(--muted)}
+  .kpi i{font-size:18px;opacity:.5;float:inline-start}
+  .kpi.red .val{color:var(--red)} .kpi.blue .val{color:var(--blue)} .kpi.teal .val{color:var(--teal)}
+  /* overview cards: hide explanation rows until the card is tapped */
+  .kpi .hint[id$="-sub"], .kpi #k-renew-body{display:none}
+  .kpi.tapped .hint[id$="-sub"], .kpi.tapped #k-renew-body{display:block}
+  .kpi[data-expandable]{cursor:pointer;position:relative}
+  .kpi[data-expandable]::after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;inset-inline-end:14px;bottom:10px;font-size:9px;color:var(--muted);opacity:.5;transition:transform .2s}
+  .kpi.tapped[data-expandable]::after{transform:rotate(180deg)}
+  .loan-acc{margin-top:12px;border-top:1px solid var(--border);padding-top:8px}
+  .loan-acc-h{width:100%;display:flex;align-items:center;gap:8px;background:none;border:none;padding:6px 2px;font-family:var(--font);font-size:13px;font-weight:700;color:var(--blue);cursor:pointer}
+  .loan-acc-h span{flex:1;text-align:start}
+  .loan-acc-h .loan-chev{font-size:11px;transition:transform .2s}
+  .loan-acc.open .loan-acc-h .loan-chev{transform:rotate(180deg)}
+  .loan-acc-b{display:none;margin-top:6px}
+  .loan-acc.open .loan-acc-b{display:block}
+  .kpi-carousel{position:relative}
+  .kpi-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0}
+  .kpi-track::-webkit-scrollbar{display:none}
+  .kpi-slide{flex:0 0 100%;scroll-snap-align:center;padding:1px}
+  .kpi-slide .kpi{margin:0}
+  .chart-carousel{position:relative}
+  .chart-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chart-track::-webkit-scrollbar{display:none}
+  .chart-slide{flex:0 0 100%;scroll-snap-align:center;padding:0 2px}
+  .chart-slide h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--text)}
+  .kpi-dots{display:flex;justify-content:center;gap:7px;margin-top:9px}
+  .kpi-dots button{width:7px;height:7px;border-radius:50%;border:none;padding:0;background:var(--border);cursor:pointer;transition:background .2s,width .2s}
+  .kpi-dots button.active{background:var(--blue);width:18px;border-radius:4px}
+  .card{background:var(--surface);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--text)}
+  .chart{height:230px}
+  .row{background:var(--surface);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow);
+       margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .row .d{font-weight:700;font-size:15px}
+  .row .meta{font-size:12px;color:var(--muted);margin-top:3px}
+  .row .cost{font-weight:800;color:var(--red);font-size:16px;white-space:nowrap}
+  .row .del{color:#c0392b;background:none;border:none;font-size:15px;padding:6px;cursor:pointer}
+  .empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px}
+  .section-title{font-size:13px;font-weight:700;color:var(--muted);margin:4px 2px 12px;text-transform:uppercase;letter-spacing:.04em}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:var(--text)}
+  .btn{width:100%;padding:16px;border:none;border-radius:14px;font-size:16px;font-weight:800;
+    cursor:pointer;font-family:var(--font);transition:transform .1s,filter .15s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--red);color:#fff} .btn.blue{background:var(--blue);color:#fff}
+  .btn.ghost{background:var(--surface);color:var(--blue);border:1.5px solid var(--border);box-shadow:var(--shadow)}
+  .btn+.btn{margin-top:10px}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);
+    border-top:1px solid var(--border);display:flex;z-index:30;
+    padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+  .nav button{flex:1;background:none;border:none;padding:10px 0 9px;font-family:var(--font);
+    color:var(--muted);font-size:10px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .nav button i{font-size:19px}
+  .nav button.active{color:var(--red)}
+  .yearbar{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+  .yearbar button{flex:0 0 auto;padding:8px 16px;border-radius:20px;border:1.5px solid var(--border);
+    background:var(--surface);font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+  .yearbar button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .toast{position:fixed;bottom:150px;left:50%;transform:translateX(-50%);background:#172b4d;color:#fff;
+    padding:12px 22px;border-radius:30px;font-size:14px;font-weight:600;z-index:50;opacity:0;
+    transition:opacity .3s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:90%;text-align:center}
+  .toast.show{opacity:1}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:start;color:var(--muted);font-weight:700;padding:7px 8px;border-bottom:1.5px solid var(--border);font-size:11px}
+  td{padding:9px 8px;border-bottom:1px solid var(--border)}
+  table.cmp{font-size:12.5px} table.cmp th{white-space:nowrap} table.cmp td{text-align:end;font-weight:700}
+  table.cmp td.metric{text-align:start;font-weight:600;color:var(--muted);white-space:nowrap}
+  table.cmp th.carcol{text-align:end}
+  table.cmp tr.best td{background:rgba(30,142,62,.10)}
+  .cmp-empty{color:var(--muted);font-size:14px;padding:18px 4px;text-align:center}
+  td.n{font-weight:700}
+  .hint{font-size:11px;color:var(--muted)}
+
+  /* FAB action sheet */
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .sheet-backdrop.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;inset-inline:0;bottom:0;z-index:41;background:var(--surface);
+    border-radius:20px 20px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 18px);
+    transform:translateY(110%);transition:transform .25s ease;box-shadow:0 -4px 24px rgba(0,0,0,.2)}
+  .sheet.show{transform:translateY(0)}
+  .sheet .grip{width:40px;height:4px;border-radius:3px;background:var(--border);margin:6px auto 14px}
+  .sheet .opt{display:flex;align-items:center;gap:14px;padding:16px 10px;border-radius:14px;cursor:pointer;font-size:16px;font-weight:700}
+  .sheet .opt:active{background:var(--bg)}
+  .sheet .opt i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex:0 0 auto}
+  .sheet .opt.fuel i{background:var(--red)} .sheet .opt.odo i{background:var(--blue)} .sheet .opt.maint i{background:var(--teal)}
+  .sheet .opt .sub{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+
+  /* center + button in nav bar */
+  .nav .navplus{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;
+    border:4px solid var(--surface);margin:-20px 6px 0;box-shadow:0 5px 16px rgba(200,16,46,.45);
+    display:flex;align-items:center;justify-content:center;font-size:22px;padding:0;cursor:pointer;transition:transform .12s}
+  .nav .navplus:active{transform:scale(.9)}
+  .nav .navplus span{display:none}
+  .sheet .opt.settings i{background:var(--muted)}
+
+  .kpi.balance .val.pos{color:#1e8e3e} .kpi.balance .val.neg{color:#c0392b}
+  .renew-line{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+  .renew-line .rl-l{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text)}
+  .renew-line .rl-d{font-size:12px;color:var(--muted);font-weight:500}
+  .renew-line .rl-v{font-weight:800;white-space:nowrap}
+  .renew-line .rl-v.ok{color:#1e8e3e} .renew-line .rl-v.warn{color:#e67e22} .renew-line .rl-v.bad{color:#c0392b}
+  .lp-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;font-size:13px}
+  .lp-row .lp-m{font-weight:700;min-width:70px}
+  .lp-row .lp-a{font-weight:800;margin-inline-start:auto}
+  .lp-row .lp-badge{font-size:10px;font-weight:800;color:#fff;background:#8e44ad;border-radius:10px;padding:2px 8px}
+  .lp-row .lp-del{color:#c0392b;background:none;border:none;font-size:14px;padding:4px 6px;cursor:pointer}
+  .sheet .opt.allow i{background:#1e8e3e} .sheet .opt.loan i{background:#8e44ad}
+
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px;margin-top:10px;
+    font-size:15px;font-weight:700;box-shadow:var(--shadow);cursor:pointer}
+  /* sliding toggle switch (replaces checkbox look) */
+  .toggle-row input[type=checkbox], .mrow input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;position:relative;flex:0 0 auto;
+    width:46px;height:26px;border-radius:14px;background:var(--border);
+    cursor:pointer;transition:background .2s;outline:none;border:none;margin:0}
+  .toggle-row input[type=checkbox]::after, .mrow input[type=checkbox]::after{
+    content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+  .toggle-row input[type=checkbox]:checked, .mrow input[type=checkbox]:checked{background:var(--blue)}
+  .toggle-row input[type=checkbox]:checked::after, .mrow input[type=checkbox]:checked::after{transform:translateX(20px)}
+  html[dir=rtl] .toggle-row input[type=checkbox]:checked::after, html[dir=rtl] .mrow input[type=checkbox]:checked::after{transform:translateX(-20px)}
+
+  #chart-prefs .toggle-row{margin-top:8px;padding:11px 14px;font-size:14px}
+  .help-acc{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+  .help-acc-h{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;background:none;border:none;font-family:var(--font);font-size:14px;font-weight:700;color:var(--text);cursor:pointer;text-align:start}
+  .help-acc-h span{flex:1}
+  .help-acc-h .help-chev{font-size:12px;color:var(--muted);transition:transform .2s}
+  .help-acc.open .help-acc-h .help-chev{transform:rotate(180deg)}
+  .help-acc-b{display:none;padding:0 14px 14px;font-size:13px;line-height:1.7;color:var(--muted)}
+  .help-acc.open .help-acc-b{display:block}
+
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;
+    display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-backdrop.show{display:flex}
+  .modal{background:var(--surface);border-radius:18px;padding:22px;width:100%;max-width:380px;
+    box-shadow:0 12px 40px rgba(0,0,0,.3);animation:fade .2s ease;max-height:88vh;overflow-y:auto}
+  .modal h3{font-size:17px;font-weight:800;color:var(--text)}
+  .modal .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-size:15px;font-weight:700;padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:12px}
+  .modal .mrow input{width:22px;height:22px;accent-color:var(--blue)}
+  .modal .field input{width:100%;padding:13px;border:1.5px solid var(--border);border-radius:11px;
+    font-size:16px;font-family:var(--font);background:var(--surface);color:var(--text);outline:none}
+  .modal .field input:focus{border-color:var(--blue)}
+  .modal-btns{display:flex;gap:10px;margin-top:18px}
+  .modal-btns .btn{margin-top:0}
+
+  .yearbar .yr-nav{flex:0 0 auto;width:40px;padding:8px 0;border-radius:20px;border:1.5px solid var(--border);
+    background:var(--surface);color:var(--blue);font-weight:800;cursor:pointer;font-size:14px}
+  .yearbar .yr-nav:active{transform:scale(.92)}
+  .yearbar .yr-home{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  .seg{display:flex;gap:6px;margin-bottom:10px}
+  .seg button{flex:1;padding:7px 4px;border-radius:9px;border:1.5px solid var(--border);
+    background:var(--surface);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:var(--font)}
+  .seg button.active{background:#8e44ad;color:#fff;border-color:#8e44ad}
+  #seg-km button.active,#seg-fuel button.active,#seg-total button.active,#seg-bal button.active{background:var(--blue);border-color:var(--blue)}
+
+  .acc{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+  .acc-h{width:100%;display:flex;align-items:center;gap:12px;padding:16px;background:none;border:none;
+    font-family:var(--font);font-size:15px;font-weight:800;color:var(--text);cursor:pointer;text-align:start}
+  .acc-h .chev{margin-inline-start:auto;font-size:13px;color:var(--muted);transition:transform .2s}
+  .acc.open .acc-h .chev{transform:rotate(180deg)}
+  .acc-b{display:none;padding:0 16px 16px}
+  .acc.open .acc-b{display:block}
+  #acc-expanded .acc-b{padding:0 2px 6px}
+
+  .lang-list{display:flex;flex-direction:column;gap:8px}
+  .lang-opt{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:12px;
+    border:1.5px solid var(--border);background:var(--surface);font-family:var(--font);font-size:15px;font-weight:700;
+    color:var(--text);cursor:pointer;text-align:start}
+  .lang-opt.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .lang-opt.active::after{content:"\2713";font-weight:800}
+
+  /* year selector — single row: arrows + 5 years + home, no scroll */
+  .yearbar{display:flex;gap:5px;margin-bottom:14px;align-items:stretch;overflow:visible}
+  .yearbar .yr-nav{flex:0 0 auto;width:34px;padding:8px 0;border-radius:10px;border:1.5px solid var(--border);
+    background:var(--surface);color:var(--blue);font-weight:800;cursor:pointer;font-size:13px}
+  .yearbar .yr-nav:active{transform:scale(.92)}
+  .yearbar .yr-home{background:var(--surface);color:var(--muted)}
+  .yearbar .yr-home.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .yearbar .yr-y{flex:1 1 0;min-width:0;padding:8px 2px;border-radius:10px;border:1.5px solid var(--border);
+    background:var(--surface);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;text-align:center}
+  .yearbar .yr-y.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  .log-mhead{font-size:12px;font-weight:800;color:var(--muted);margin:14px 4px 8px;text-transform:uppercase;letter-spacing:.03em}
+  .log-mhead:first-child{margin-top:4px}
+  #seg-fuelview button.active,#seg-maintview button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  .car-switch{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:8px;
+    width:26px;height:24px;margin-inline-start:8px;cursor:pointer;font-size:12px;vertical-align:middle}
+  .car-switch:active{transform:scale(.9)}
+  .car-menu{display:none;position:absolute;z-index:45;margin-top:6px;background:var(--surface);
+    border:1.5px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);
+    overflow:hidden;min-width:180px}
+  .car-menu.show{display:block}
+  .car-menu .car-opt{display:block;width:100%;text-align:start;padding:13px 16px;background:none;border:none;
+    font-family:var(--font);font-size:15px;font-weight:700;color:var(--text);cursor:pointer;border-bottom:1px solid var(--border)}
+  .car-menu .car-opt:last-child{border-bottom:none}
+  .car-menu .car-opt.active{background:var(--blue);color:#fff}
+</style>
+</head>
+<body>
+<div class="appbar">
+  <div>
+    <h1><i class="fa-solid fa-car-side"></i> <span data-i18n="appTitle"></span><button id="carSwitch" class="car-switch" onclick="toggleCarMenu()" style="display:none"><i class="fa-solid fa-caret-down"></i></button></h1>
+    <div class="car-menu" id="carMenu"></div>
+    <div class="sub"><span data-i18n="appSub"></span> <span style="opacity:.75">· v1.19.87</span></div>
+  </div>
+  <div class="appclock" id="appClock"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="view active" id="view-dash">
+  <div class="yearbar" id="yearbar-dash"></div>
+  <div class="kpis">
+    <div class="kpi-carousel" id="odoCarousel" style="grid-column:1 / -1">
+      <div class="kpi-track" id="odoTrack" onscroll="syncDots('odo')">
+        <div class="kpi-slide" id="odoSlide-0"><div class="kpi" id="kpi-odo"><i class="fa-solid fa-gauge-high"></i><div class="lbl" data-i18n="kpiOdoNow"></div><div class="val" id="k-odonow">–<span class="unit" data-i18n="unitKm"></span></div></div></div>
+        <div class="kpi-slide" id="odoSlide-1"><div class="kpi" id="kpi-service"><i class="fa-solid fa-oil-can"></i><div class="lbl" data-i18n="kpiService"></div><div class="val" id="k-service">–</div><div class="hint" id="k-service-sub" style="margin-top:4px"></div></div></div>
+      </div>
+      <div class="kpi-dots" id="odoDots"><button class="active" onclick="goSlide('odo',0)" aria-label="1"></button><button onclick="goSlide('odo',1)" aria-label="2"></button></div>
+    </div>
+    <div class="kpi blue"><i class="fa-solid fa-road"></i><div class="lbl" data-i18n="kpiKm"></div><div class="val" id="k-km">–</div></div>
+    <div class="kpi red"><i class="fa-solid fa-gas-pump"></i><div class="lbl" data-i18n="kpiFuel"></div><div class="val" id="k-fuel">–<span class="unit" data-i18n="unitNis"></span></div></div>
+    <div class="kpi teal"><i class="fa-solid fa-leaf"></i><div class="lbl" data-i18n="kpiCons"></div><div class="val" id="k-cons">–<span class="unit" data-i18n="unitKmL"></span></div></div>
+    <div class="kpi"><i class="fa-solid fa-coins"></i><div class="lbl" data-i18n="kpiCpk"></div><div class="val" id="k-cpk">–<span class="unit" data-i18n="unitNis"></span></div></div>
+    <div class="kpi"><i class="fa-solid fa-screwdriver-wrench"></i><div class="lbl" data-i18n="kpiMaint"></div><div class="val" id="k-maint">–<span class="unit" data-i18n="unitNis"></span></div></div>
+    <div class="kpi blue" id="kpi-true"><i class="fa-solid fa-sack-dollar"></i><div class="lbl" data-i18n="kpiTrue"></div><div class="val" id="k-true">–<span class="unit" data-i18n="unitNis"></span></div><div class="hint" id="k-true-sub" style="margin-top:4px" data-i18n="kpiTrueSub"></div></div>
+  </div>
+  <div class="acc" id="acc-expanded">
+    <button class="acc-h" onclick="accToggleDash(this)"><i class="fa-solid fa-layer-group"></i><span data-i18n="secExpanded"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+    <div class="kpis">
+    <div class="kpi-carousel" id="kpiMoneyCarousel" style="grid-column:1 / -1">
+      <div class="kpi-track" id="kpiMoneyTrack" onscroll="syncMoneyDots()">
+        <div class="kpi-slide"><div class="kpi blue" id="kpi-netcost"><i class="fa-solid fa-wallet"></i><div class="lbl" data-i18n="kpiNetCost"></div><div class="val" id="k-netcost">–<span class="unit" data-i18n="unitNis"></span></div><div class="hint" id="k-netcost-sub" style="margin-top:4px"></div></div></div>
+        <div class="kpi-slide"><div class="kpi balance" id="kpi-balance"><i class="fa-solid fa-scale-balanced"></i><div class="lbl" data-i18n="kpiBalance"></div><div class="val" id="k-balance">–<span class="unit" data-i18n="unitNis"></span></div><div class="hint" id="k-balance-sub" style="margin-top:4px"></div></div></div>
+        <div class="kpi-slide"><div class="kpi" id="kpi-forecast"><i class="fa-solid fa-chart-line"></i><div class="lbl" data-i18n="kpiForecast"></div><div class="val" id="k-forecast">–<span class="unit" data-i18n="unitNis"></span></div><div class="hint" id="k-forecast-sub" style="margin-top:4px"></div></div></div>
+      </div>
+      <div class="kpi-dots" id="kpiMoneyDots"><button class="active" onclick="goMoneySlide(0)" aria-label="1"></button><button onclick="goMoneySlide(1)" aria-label="2"></button><button onclick="goMoneySlide(2)" aria-label="3"></button></div>
+    </div>
+    <div class="kpi" id="kpi-loan" style="grid-column:1 / -1;display:none"><i class="fa-solid fa-building-columns"></i><div class="lbl" data-i18n="kpiLoan"></div><div class="val" id="k-loan">–</div><div class="hint" id="k-loan-sub" style="margin-top:4px"></div>
+      <div class="loan-acc" id="loanChartAcc">
+        <button type="button" class="loan-acc-h" onclick="toggleLoanChart(event)"><span data-i18n="chartLoan"></span><i class="fa-solid fa-chevron-down loan-chev"></i></button>
+        <div class="loan-acc-b">
+          <div class="seg" id="loan-view-seg">
+            <button data-lv="both" onclick="setLoanView('both')" data-i18n="lvBoth"></button>
+            <button data-lv="principal" onclick="setLoanView('principal')" data-i18n="lvPrincipal"></button>
+            <button data-lv="interest" onclick="setLoanView('interest')" data-i18n="lvInterest"></button>
+          </div>
+          <div class="chart" id="c-loan"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kpi" id="kpi-renew" style="grid-column:1 / -1;display:none"><i class="fa-solid fa-calendar-check"></i><div class="lbl" data-i18n="kpiRenew"></div><div id="k-renew-body" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div></div>
+  </div>
+  <div class="card" id="card-km"><h3 data-i18n="chartKm"></h3>
+    <div class="seg" id="seg-km"><button data-mv="monthly" onclick="setChartView('km','monthly')" data-i18n="mvMonthly"></button><button data-mv="cumulative" onclick="setChartView('km','cumulative')" data-i18n="mvCumulative"></button></div><div class="chart" id="c-km"></div></div>
+  <div class="card" id="card-fuelgroup" style="padding-bottom:8px">
+    <div class="chart-carousel"><div class="chart-track" id="fuelTrack" onscroll="syncDots('fuel');reflowChartsSoon()">
+      <div class="chart-slide" id="card-fuel"><h3 data-i18n="chartFuel"></h3>
+        <div class="seg" id="seg-fuel"><button data-mv="monthly" onclick="setChartView('fuel','monthly')" data-i18n="mvMonthly"></button><button data-mv="cumulative" onclick="setChartView('fuel','cumulative')" data-i18n="mvCumulative"></button></div><div class="chart" id="c-fuel"></div></div>
+      <div class="chart-slide" id="card-ppl"><h3 data-i18n="chartPpl"></h3><div class="chart" id="c-ppl"></div></div>
+      <div class="chart-slide" id="card-cons"><h3 data-i18n="chartCons"></h3><div class="chart" id="c-cons"></div></div>
+      <div class="chart-slide" id="card-total"><h3 data-i18n="chartTotal"></h3>
+        <div class="seg" id="seg-total"><button data-mv="monthly" onclick="setChartView('total','monthly')" data-i18n="mvMonthly"></button><button data-mv="cumulative" onclick="setChartView('total','cumulative')" data-i18n="mvCumulative"></button></div><div class="chart" id="c-total"></div></div>
+    </div>
+    <div class="kpi-dots" id="fuelDots"><button class="active" onclick="goSlide('fuel',0)"></button><button onclick="goSlide('fuel',1)"></button><button onclick="goSlide('fuel',2)"></button><button onclick="goSlide('fuel',3)"></button></div>
+    </div>
+  </div>
+  <div class="card" id="card-moneygroup" style="padding-bottom:8px">
+    <div class="chart-carousel"><div class="chart-track" id="moneyChartTrack" onscroll="syncDots('moneyChart');reflowChartsSoon()">
+      <div class="chart-slide" id="card-bal"><h3 data-i18n="chartBal"></h3>
+        <div class="seg" id="seg-bal"><button data-mv="monthly" onclick="setChartView('bal','monthly')" data-i18n="mvMonthly"></button><button data-mv="cumulative" onclick="setChartView('bal','cumulative')" data-i18n="mvCumulative"></button></div><div class="chart" id="c-bal"></div></div>
+      <div class="chart-slide" id="card-summary"><h3 data-i18n="chartSummary"></h3>
+        <div class="chart" id="c-summary" style="height:250px"></div>
+        <div id="summary-foot" class="hint" style="margin-top:6px;text-align:center"></div></div>
+    </div>
+    <div class="kpi-dots" id="moneyChartDots"><button class="active" onclick="goSlide('moneyChart',0)"></button><button onclick="goSlide('moneyChart',1)"></button></div>
+    </div>
+  </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILL-UPS -->
+<div class="view" id="view-fuel">
+  <div class="section-title" data-i18n="fuelLog"></div>
+  <div class="yearbar" id="yearbar-fuel"></div>
+  <div class="seg" id="seg-fuelview"><button data-fv="full" onclick="setLogView('fuel','full')" data-i18n="lgFull"></button><button data-fv="month" onclick="setLogView('fuel','month')" data-i18n="lgByMonth"></button></div>
+  <div id="fuel-list"></div>
+</div>
+
+<!-- MAINTENANCE -->
+<div class="view" id="view-maint">
+  <div class="section-title" data-i18n="maintLog"></div>
+  <div class="yearbar" id="yearbar-maint"></div>
+  <div class="seg" id="seg-maintview"><button data-mv2="full" onclick="setLogView('maint','full')" data-i18n="lgFull"></button><button data-mv2="month" onclick="setLogView('maint','month')" data-i18n="lgByMonth"></button></div>
+  <div id="maint-list"></div>
+</div>
+
+<!-- MONTHLY TABLE -->
+<div class="view" id="view-months">
+  <div class="yearbar" id="yearbar-months"></div>
+  <div class="hint" style="margin:0 2px 10px">💡 <span data-i18n="odoHint"></span></div>
+  <div class="card" style="padding:10px 8px">
+    <table>
+      <thead><tr><th data-i18n="thMonth"></th><th data-i18n="thKm"></th><th data-i18n="thFuelShort"></th><th data-i18n="thBal"></th></tr></thead>
+      <tbody id="months-body"></tbody>
+    </table>
+  </div>
+  <button class="btn blue" style="margin-top:14px" onclick="openOdo()"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="btnOdo"></span></button>
+</div>
+
+<!-- SETTINGS / EXPORT -->
+<div class="view" id="view-more">
+  <div class="acc">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-solid fa-language"></i><span data-i18n="secLang"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <div class="lang-list" id="lang-list">
+        <button class="lang-opt" data-lang="he" onclick="setLang('he')">עברית</button>
+        <button class="lang-opt" data-lang="en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-solid fa-sliders"></i><span data-i18n="secDisplay"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <label class="toggle-row"><span data-i18n="darkMode"></span>
+        <input type="checkbox" id="prefDark" onchange="togglePref('dark',this.checked)"></label>
+      <label class="toggle-row"><span data-i18n="showSubtitle"></span>
+        <input type="checkbox" id="prefShowSub" onchange="togglePref('showSub',this.checked)"></label>
+      <label class="toggle-row"><span data-i18n="showOdoCard"></span>
+        <input type="checkbox" id="prefShowOdo" onchange="togglePref('showOdo',this.checked)"></label>
+      <label class="toggle-row"><span data-i18n="showTrueCard"></span>
+        <input type="checkbox" id="prefShowTrue" onchange="togglePref('showTrue',this.checked)"></label>
+      <label class="toggle-row"><span data-i18n="showForecastCard"></span>
+        <input type="checkbox" id="prefShowForecast" onchange="togglePref('showForecast',this.checked)"></label>
+      <label class="toggle-row"><span data-i18n="showLoanCard"></span>
+        <input type="checkbox" id="prefShowLoan" onchange="togglePref('showLoan',this.checked)"></label>
+      <label class="toggle-row"><span data-i18n="showRenewRem"></span>
+        <input type="checkbox" id="prefShowRenew" onchange="togglePref('showRenew',this.checked)"></label>
+      <label class="toggle-row"><span data-i18n="showServiceCard"></span>
+        <input type="checkbox" id="prefShowService" onchange="togglePref('showService',this.checked)"></label>
+      <div class="field" style="margin-top:10px"><label data-i18n="renewDaysLbl"></label>
+        <input type="number" inputmode="numeric" min="1" max="365" id="prefRenewDays" placeholder="30" onchange="setRenewDays(this.value)"></div>
+      <div class="hint" style="margin:12px 2px 6px" data-i18n="showChartsLbl"></div>
+      <div id="chart-prefs"></div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-solid fa-database"></i><span data-i18n="secData"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <button class="btn primary" onclick="exportXlsx()"><i class="fa-solid fa-file-excel"></i> <span data-i18n="btnExcel"></span></button>
+      <button class="btn blue" onclick="exportPdf()"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="btnPdf"></span></button>
+      <button class="btn ghost" onclick="exportJson()"><i class="fa-solid fa-download"></i> <span data-i18n="btnBackup"></span></button>
+      <button class="btn ghost" onclick="document.getElementById('imp').click()"><i class="fa-solid fa-upload"></i> <span data-i18n="btnRestore"></span></button>
+      <input type="file" id="imp" accept=".json" style="display:none" onchange="importJson(event)">
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-brands fa-google"></i><span data-i18n="secGs"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <div id="gs-status" class="hint" style="margin:0 2px 10px"></div>
+      <button class="btn blue" onclick="pushGS()"><i class="fa-brands fa-google"></i> <span data-i18n="btnPush"></span></button>
+      <button class="btn ghost" onclick="pullGS()"><i class="fa-solid fa-cloud-arrow-down"></i> <span data-i18n="btnPull"></span></button>
+      <button class="btn ghost" onclick="setupGS()"><i class="fa-solid fa-link"></i> <span data-i18n="btnSetup"></span></button>
+      <button class="btn ghost" onclick="downloadScript()"><i class="fa-solid fa-file-code"></i> <span data-i18n="btnDownloadScript"></span></button>
+      <div class="hint" style="margin-top:14px;line-height:1.7" data-i18n="moreHint"></div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-solid fa-building-columns"></i><span data-i18n="secLoan"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <div id="loan-status" class="hint" style="margin:0 2px 10px"></div>
+      <button class="btn ghost" onclick="setupLoan()"><i class="fa-solid fa-building-columns"></i> <span data-i18n="btnLoanSetup"></span></button>
+      <label class="toggle-row" id="loan-toggle-row" style="display:none"><span data-i18n="loanInclude"></span>
+        <input type="checkbox" id="loanInclude" onchange="toggleLoanInclude()"></label>
+      <div id="loan-mode-wrap" style="display:none">
+        <div class="hint" style="margin:10px 2px 6px" data-i18n="loanCostModeLbl"></div>
+        <div class="seg" id="loan-mode-seg">
+          <button data-cm="interest" onclick="setLoanCostMode('interest')" data-i18n="cmInterest"></button>
+          <button data-cm="full" onclick="setLoanCostMode('full')" data-i18n="cmFull"></button>
+        </div>
+      </div>
+      <div id="loan-pay-log" style="display:none">
+        <div class="hint" style="margin:14px 2px 6px" data-i18n="loanLogLbl"></div>
+        <div id="loan-pay-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-solid fa-circle-question"></i><span data-i18n="secHelp"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <button class="btn ghost" onclick="openHelp('setup')"><i class="fa-solid fa-book"></i> <span data-i18n="btnHelpSetup"></span></button>
+      <button class="btn ghost" onclick="openHelp('calc')"><i class="fa-solid fa-calculator"></i> <span data-i18n="btnHelpCalc"></span></button>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-solid fa-car"></i><span data-i18n="secCar"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <button class="btn ghost" onclick="openWizard(false)"><i class="fa-solid fa-gear"></i> <span data-i18n="btnCarSettings"></span></button>
+      <button class="btn ghost" onclick="openWizard(true)"><i class="fa-solid fa-plus"></i> <span data-i18n="btnAddCar"></span></button>
+    </div>
+  </div>
+  <div class="acc" id="acc-compare">
+    <button class="acc-h" onclick="accToggle(this)"><i class="fa-solid fa-car-side"></i><span data-i18n="secCompare"></span><i class="fa-solid fa-chevron-down chev"></i></button>
+    <div class="acc-b">
+      <div id="compare-box" style="overflow-x:auto"></div>
+    </div>
+  </div>
+  <button class="btn ghost" style="margin-top:10px;color:#c0392b" onclick="resetAll()"><i class="fa-solid fa-trash"></i> <span data-i18n="btnReset"></span></button>
+</div>
+
+<!-- fuel entry modal -->
+<div class="modal-backdrop" id="fuelModalBd" onclick="if(event.target===this)closeFuelModal()">
+  <div class="modal" role="dialog">
+    <h3 data-i18n="menuFuel" style="margin:0 0 14px"></h3>
+    <div class="field"><label data-i18n="fDate"></label><input type="date" id="fDate"></div>
+    <div class="field"><label data-i18n="fLiters"></label><input type="number" inputmode="decimal" step="0.001" id="fLiters"></div>
+    <div class="field"><label data-i18n="fCost"></label><input type="number" inputmode="decimal" step="0.01" id="fCost"></div>
+    <div class="modal-btns"><button class="btn ghost" onclick="closeFuelModal()" data-i18n="btnCancel"></button><button class="btn primary" onclick="saveFuelModal()" data-i18n="btnSave"></button></div>
+  </div>
+</div>
+
+<!-- maintenance entry modal -->
+<div class="modal-backdrop" id="maintModalBd" onclick="if(event.target===this)closeMaintModal()">
+  <div class="modal" role="dialog">
+    <h3 data-i18n="menuMaint" style="margin:0 0 14px"></h3>
+    <div class="field"><label data-i18n="mDate"></label><input type="date" id="mDate"></div>
+    <div class="field"><label data-i18n="mCat"></label><select id="mCat" onchange="maintCatChange()"></select></div>
+    <div class="field" id="mOtherWrap" style="display:none"><label data-i18n="mOther"></label><input type="text" id="mOther"></div>
+    <div class="field"><label data-i18n="mDesc"></label><input type="text" id="mDesc"></div>
+    <div class="field"><label data-i18n="mCost"></label><input type="number" inputmode="decimal" step="0.01" id="mCost"></div>
+    <div class="field"><label data-i18n="mSpreadLbl"></label>
+      <div class="seg" id="mAnnualSeg">
+        <button type="button" data-ann="0" onclick="setMaintAnnual(false)" data-i18n="mSpreadOnce"></button>
+        <button type="button" data-ann="1" onclick="setMaintAnnual(true)" data-i18n="mSpread12"></button>
+      </div>
+      <input type="checkbox" id="mAnnual" style="display:none">
+    </div>
+    <div class="modal-btns"><button class="btn ghost" onclick="closeMaintModal()" data-i18n="btnCancel"></button><button class="btn primary" onclick="saveMaintModal()" data-i18n="btnSave"></button></div>
+  </div>
+</div>
+
+<!-- odometer entry modal -->
+<div class="modal-backdrop" id="odoModalBd" onclick="if(event.target===this)closeOdoModal()">
+  <div class="modal" role="dialog">
+    <h3 id="odoModalTitle" style="margin:0 0 14px"></h3>
+    <div class="field"><label data-i18n="oMonth"></label><select id="oMonth"></select></div>
+    <div class="field"><label data-i18n="oKm"></label><input type="number" inputmode="numeric" id="oKm"></div>
+    <div class="modal-btns">
+      <button class="btn ghost" onclick="closeOdoModal()" data-i18n="btnCancel"></button>
+      <button class="btn ghost" id="odoDelBtn" onclick="deleteOdoFromModal()" style="display:none;color:#c0392b" data-i18n="btnDelete"></button>
+      <button class="btn primary" onclick="saveOdoModal()" data-i18n="btnSave"></button>
+    </div>
+  </div>
+</div>
+
+<!-- loan payment modal -->
+<div class="modal-backdrop" id="loanPayModalBd" onclick="if(event.target===this)closeLoanPayModal()">
+  <div class="modal" role="dialog">
+    <h3 data-i18n="menuLoan" style="margin:0 0 14px"></h3>
+    <div class="field"><label data-i18n="lpMonth"></label><input type="month" id="lpMonth"></div>
+    <div class="field"><label data-i18n="lpAmount"></label><input type="number" inputmode="decimal" step="0.01" id="lpAmount"></div>
+    <div class="modal-btns"><button class="btn ghost" onclick="closeLoanPayModal()" data-i18n="btnCancel"></button><button class="btn primary" onclick="saveLoanPayModal()" data-i18n="btnSave"></button></div>
+  </div>
+</div>
+
+<!-- travel reimbursement modal -->
+<div class="modal-backdrop" id="allowModalBd" onclick="if(event.target===this)closeAllowModal()">
+  <div class="modal" role="dialog">
+    <h3 data-i18n="menuAllow" style="margin:0 0 14px"></h3>
+    <div class="field"><label data-i18n="aAmount"></label><input type="number" inputmode="decimal" step="0.01" id="aAmount"></div>
+    <div class="modal-btns"><button class="btn ghost" onclick="closeAllowModal()" data-i18n="btnCancel"></button><button class="btn primary" onclick="saveAllowModal()" data-i18n="btnSave"></button></div>
+  </div>
+</div>
+
+<!-- onboarding wizard (manual only) -->
+<div class="modal-backdrop" id="wizModalBd" onclick="if(event.target===this)closeWizard()">
+  <div class="modal" role="dialog" style="max-width:420px;text-align:start">
+    <h3 data-i18n="wizTitle" style="margin:0 0 4px"></h3>
+    <p class="hint" data-i18n="wizIntro" style="margin:0 0 14px"></p>
+    <div class="field"><label data-i18n="wizMake"></label><input type="text" id="wzMake" placeholder=""></div>
+    <div class="field"><label data-i18n="wizModel"></label><input type="text" id="wzModel" placeholder=""></div>
+    <div class="field"><label data-i18n="wizTrim"></label><input type="text" id="wzTrim" placeholder=""></div>
+    <div class="field"><label data-i18n="wizYear"></label><input type="number" inputmode="numeric" id="wzYear" placeholder=""></div>
+    <div class="field"><label data-i18n="wizPlate"></label><input type="tel" inputmode="numeric" id="wzPlate" placeholder="00-000-00" oninput="formatPlate(this)"></div>
+    <div class="field"><label data-i18n="wizDate"></label><input type="date" id="wzDate"></div>
+    <label class="mrow"><span data-i18n="wizUsed"></span><input type="checkbox" id="wzUsed"></label>
+    <div class="field"><label data-i18n="wizOdo"></label><input type="number" inputmode="numeric" id="wzOdo" placeholder=""></div>
+    <div class="field"><label data-i18n="wizAllow"></label><input type="number" inputmode="decimal" id="wzAllow" placeholder=""></div>
+    <div class="field"><label data-i18n="wizTestDate"></label><input type="date" id="wzTestDate"></div>
+    <div class="field"><label data-i18n="wizInsDate"></label><input type="date" id="wzInsDate"></div>
+    <div class="field"><label data-i18n="wizServiceInterval"></label><input type="number" inputmode="numeric" id="wzServiceInterval" placeholder="15000"><div class="hint" data-i18n="wizServiceIntervalHint" style="margin-top:5px"></div></div>
+    <div class="field"><label data-i18n="wizServiceLast"></label><input type="number" inputmode="numeric" id="wzServiceLast" placeholder=""><div class="hint" data-i18n="wizServiceLastHint" style="margin-top:5px"></div></div>
+    <a href="#" id="svcAdvToggle" onclick="toggleSvcAdv(event)" style="display:inline-block;font-size:13.5px;color:var(--blue);font-weight:800;margin:0 2px 12px;text-decoration:underline"><i class="fa-solid fa-sliders"></i> <span data-i18n="wizServiceAdv"></span></a>
+    <div id="wzServiceAdv" style="display:none">
+      <div class="field"><label data-i18n="wizServiceOdo"></label><input type="number" inputmode="numeric" id="wzServiceOdo" placeholder=""><div class="hint" data-i18n="wizServiceOdoHint" style="margin-top:5px"></div></div>
+      <button type="button" class="btn ghost" style="padding:10px" onclick="resetSvcTarget()"><i class="fa-solid fa-rotate-left"></i> <span data-i18n="wizServiceReset"></span></button>
+    </div>
+    <label class="mrow"><span data-i18n="wizHasLoan"></span><input type="checkbox" id="wzHasLoan" onchange="wizLoanToggle()"></label>
+    <div id="wzLoanFields" style="display:none">
+      <div class="field"><label data-i18n="pLoanAmountLbl"></label><input type="number" id="wzLoanAmount" placeholder=""></div>
+      <div class="field"><label data-i18n="pLoanTermsLbl"></label><input type="number" id="wzLoanTerms" placeholder=""></div>
+      <div class="field"><label data-i18n="pLoanFirstLbl"></label><input type="month" id="wzLoanFirst"></div>
+      <div class="field"><label data-i18n="loanDayLbl"></label><input type="number" inputmode="numeric" min="1" max="31" id="wzLoanDay" placeholder="15"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn ghost" onclick="closeWizard()" data-i18n="btnCancel"></button>
+      <button class="btn primary" onclick="saveWizard()" data-i18n="wizStart"></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBd" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="grip"></div>
+  <div class="opt fuel" onclick="closeSheet();openFuel()">
+    <i class="fa-solid fa-gas-pump"></i>
+    <div><span data-i18n="menuFuel"></span><span class="sub" data-i18n="menuFuelSub"></span></div>
+  </div>
+  <div class="opt odo" onclick="closeSheet();openOdo()">
+    <i class="fa-solid fa-gauge-high"></i>
+    <div><span data-i18n="menuOdo"></span><span class="sub" data-i18n="menuOdoSub"></span></div>
+  </div>
+  <div class="opt maint" onclick="closeSheet();openMaint()">
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    <div><span data-i18n="menuMaint"></span><span class="sub" data-i18n="menuMaintSub"></span></div>
+  </div>
+  <div class="opt allow" onclick="closeSheet();openAllowance()">
+    <i class="fa-solid fa-hand-holding-dollar"></i>
+    <div><span data-i18n="menuAllow"></span><span class="sub" data-i18n="menuAllowSub"></span></div>
+  </div>
+  <div class="opt loan" onclick="closeSheet();openLoanPayment()">
+    <i class="fa-solid fa-building-columns"></i>
+    <div><span data-i18n="menuLoan"></span><span class="sub" data-i18n="menuLoanSub"></span></div>
+  </div>
+  <div class="opt settings" onclick="closeSheet();nav('more')">
+    <i class="fa-solid fa-gear"></i>
+    <div><span data-i18n="menuSettings"></span><span class="sub" data-i18n="menuSettingsSub"></span></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="active" data-v="dash" onclick="nav('dash')"><i class="fa-solid fa-chart-pie"></i><span data-i18n="navDash"></span></button>
+  <button data-v="fuel" onclick="nav('fuel')"><i class="fa-solid fa-gas-pump"></i><span data-i18n="navFuel"></span></button>
+  <button class="navplus" id="fab" onclick="openSheet()" aria-label="add"><i class="fa-solid fa-plus"></i></button>
+  <button data-v="maint" onclick="nav('maint')"><i class="fa-solid fa-screwdriver-wrench"></i><span data-i18n="navMaint"></span></button>
+  <button data-v="months" onclick="nav('months')"><i class="fa-solid fa-table-list"></i><span data-i18n="navMonths"></span></button>
+</div>
+
+<!-- generic modal (loan form) -->
+<div class="modal-backdrop" id="loanModalBd" onclick="if(event.target===this)closeLoanModal()">
+  <div class="modal" role="dialog">
+    <h3 data-i18n="loanModalTitle" style="margin:0 0 14px"></h3>
+    <label class="mrow"><span data-i18n="loanHasLbl"></span>
+      <input type="checkbox" id="mLoanEnabled" onchange="loanModalToggle()"></label>
+    <div id="mLoanFields">
+      <div class="field"><label data-i18n="pLoanAmountLbl"></label>
+        <input type="number" inputmode="decimal" id="mLoanAmount" placeholder="105000" oninput="updateLoanPreview()"></div>
+      <div class="field"><label data-i18n="pLoanTermsLbl"></label>
+        <input type="number" inputmode="numeric" id="mLoanTerms" placeholder="60" oninput="updateLoanPreview()"></div>
+      <div class="field"><label data-i18n="pLoanRateLbl"></label>
+        <input type="number" inputmode="decimal" step="0.01" id="mLoanRate" placeholder="0" oninput="updateLoanPreview()"></div>
+      <div class="hint" id="loanPreview" style="margin:-4px 2px 10px"></div>
+      <div class="field"><label data-i18n="pLoanFirstLbl"></label>
+        <input type="month" id="mLoanFirst"></div>
+      <div class="field"><label data-i18n="loanDayLbl"></label>
+        <input type="number" inputmode="numeric" min="1" max="31" id="mLoanDay" placeholder="15"></div>
+      <label class="mrow"><span data-i18n="loanInclude"></span>
+        <input type="checkbox" id="mLoanInclude"></label>
+      <label class="mrow"><span data-i18n="earlyToggle"></span>
+        <input type="checkbox" id="mEarlyToggle" onchange="earlyToggle()"></label>
+      <div id="mEarlyFields" style="display:none">
+        <div class="field"><label data-i18n="earlyMonth"></label><input type="month" id="mEarlyMonth"></div>
+        <div class="field"><label data-i18n="earlyAmount"></label><input type="number" inputmode="decimal" id="mEarlyAmount" placeholder=""></div>
+        <button type="button" class="btn ghost" style="padding:11px" onclick="addEarlyPay()"><i class="fa-solid fa-plus"></i> <span data-i18n="earlyAdd"></span></button>
+        <div id="mEarlyList" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn ghost" onclick="closeLoanModal()" data-i18n="btnCancel"></button>
+      <button class="btn primary" onclick="saveLoanModal()" data-i18n="btnSave"></button>
+    </div>
+  </div>
+</div>
+
+<!-- result popup (backup success/error) -->
+<div class="modal-backdrop" id="resultModalBd" onclick="if(event.target===this)closeResultModal()">
+  <div class="modal" role="dialog" style="text-align:center">
+    <div id="resultIcon" style="font-size:44px;margin-bottom:10px"></div>
+    <div id="resultMsg" style="font-size:16px;font-weight:700;line-height:1.5;white-space:pre-wrap"></div>
+    <div class="modal-btns" style="justify-content:center">
+      <button class="btn primary" onclick="closeResultModal()" style="max-width:160px" data-i18n="btnOk"></button>
+    </div>
+  </div>
+</div>
+
+<!-- help modal (calculations explainer) -->
+<div class="modal-backdrop" id="helpModalBd" onclick="if(event.target===this)closeHelp()">
+  <div class="modal" role="dialog" style="max-width:440px;text-align:start">
+    <h3 id="helpTitle" style="margin:0 0 12px"></h3>
+    <div id="helpBody" style="max-height:62vh;overflow-y:auto"></div>
+    <div class="modal-btns"><button class="btn primary" onclick="closeHelp()" data-i18n="btnOk"></button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== מעקב יאריס / Yaris Tracker — app logic (v0.3, bilingual) ===== */
+/* safe dialogs — confirm/prompt may be blocked/throw in sandboxed iframes */
+function askConfirm(msg){ try{ return window.confirm(msg); }catch(e){ return false; } }
+function askPrompt(msg, def){ try{ return window.prompt(msg, def); }catch(e){ return null; } }
+const START_KM = 9, PURCHASE = "2026-08-25";
+const START_YEAR = 2026;          // first year the car existed (default-window anchor)
+const MIN_YEAR = 2000;            // earliest year the user can scroll back to
+// displayed years = rolling 5-year window starting at the current year (but not before START_YEAR)
+let yearOffset=0;   // how many years the 5-year window is shifted from the default
+function baseYear(){ return Math.max(new Date().getFullYear(), START_YEAR) + yearOffset; }
+function displayYears(){
+  let base=baseYear();
+  if(base < MIN_YEAR) base=MIN_YEAR;   // scroll limit
+  return [0,1,2,3,4].map(i=>base+i);
+}
+function shiftYears(delta){
+  const prospective=Math.max(new Date().getFullYear(), START_YEAR) + (yearOffset+delta);
+  if(prospective < MIN_YEAR) return;     // don't scroll before MIN_YEAR
+  yearOffset+=delta;
+  const yrs=displayYears(); if(!yrs.includes(selYear)) selYear=yrs[0];
+  renderDash(); renderMonths();
+}
+// all years that have ANY data (for export) + the display window, deduped & sorted
+function allDataYears(){
+  const set=new Set(displayYears());
+  set.add(START_YEAR);
+  const add=(ym)=>{ const y=parseInt(String(ym).split('-')[0]); if(!isNaN(y)) set.add(y); };
+  (DB.fillups||[]).forEach(f=>add(f.date));
+  (DB.maintenance||[]).forEach(x=>add(x.date));
+  Object.keys(DB.odometer||{}).forEach(k=>add(k));
+  (DB.loanPayments||[]).forEach(p=>add(p.ym));
+  return [...set].sort((a,b)=>a-b);
+}
+const KEY = "yaris_tracker_clean";
+const LANG_KEY = "yaris_lang_clean";
+
+/* safe storage — localStorage may be blocked in sandboxed iframes */
+const _mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return (k in _mem)?_mem[k]:null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ _mem[k]=String(v); } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){ delete _mem[k]; } }
+};
+
+/* ---------- i18n ---------- */
+const MONTHS = {
+  he:["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"],
+  en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+};
+const T = {
+  he:{
+    appTitle:"Car Expense Tracker", appSub:'נרכש 25/08/2026 · קריאת מד התחלתית: 9 ק"מ',
+    langBtn:"EN", secLang:"שפה", langLabel:"English / עברית", backToToday:"חזרה לשנה הנוכחית", secHelp:"עזרה והסברים", btnHelpCalc:"איך מחושבים הנתונים", helpCalcTitle:"איך מחושבים הנתונים", btnHelpSetup:"הוראות הגדרה (GitHub \u05d5-Google Sheets)", helpSetupTitle:"הוראות הגדרה", btnNewCar:"הגדרת רכב חדש", secCar:"הגדרות רכב", btnCarSettings:"הגדרות רכב קיים", btnAddCar:"הוספת רכב חדש", wizTitleAdd:"הוספת רכב חדש", wizTitleEdit:"הגדרות רכב", btnCancel:"ביטול", wizTitle:"הגדרת רכב חדש", wizIntro:"הזינו את פרטי הרכב כדי להתחיל.", wizMake:"יצרן", wizModel:"דגם הרכב", wizTrim:"רמת גימור (אופציונלי)", wizYear:"שנתון", wizPlate:"מספר רכב (אופציונלי)", wizDate:"תאריך הקנייה", wizUsed:"רכב יד שנייה (משומש)", wizOdo:"קריאת מד בקנייה (ק\"מ)", wizAllow:"החזר הוצאות נסיעה חודשי (₪)", wizTestDate:"תוקף טסט (מבחן רישוי)", wizInsDate:"תוקף ביטוח", wizHasLoan:"יש הלוואה על הרכב", wizStart:"הוספה", wizDone:"הרכב הוגדר ✓", wizConfirm:"פעולה זו תתחיל מעקב חדש ותמחק את כל הנתונים הקיימים. להמשיך?",
+    kpiKm:'נסועה שנתית (ק"מ)', kpiFuel:'סה"כ דלק (שנתי)', kpiCons:"צריכה ממוצעת", kpiCpk:'עלות דלק לק"מ',
+    unitNis:" ₪", unitKmL:' ק"מ/ל',
+    chartKm:'ק"מ לחודש', chartFuel:"עלות דלק חודשית (₪)", chartCons:'צריכת דלק (ק"מ/ליטר)', chartPpl:'מחיר דלק לליטר (₪/ליטר)',
+    chartTotal:"עלות כוללת לחודש (דלק + תחזוקה, ₪)", chartBal:"מאזן חודשי (₪)",
+    chartLoan:"פירוט תשלומי הלוואה (קרן וריבית)", chartSummary:"התפלגות הוצאות שנתית", sumCenterLbl:'עלות נטו', sumNoData:'אין עדיין נתונים לשנה זו', sumFoot:(allow,cost,bal)=>`החזר שנתי ${allow} ₪ · עלות שנתית ${cost} ₪ · מאזן ${bal} ₪`, lvBoth:"קרן + ריבית", lvPrincipal:"קרן בלבד", lvInterest:"ריבית בלבד",
+    mvMonthly:"חודשי", mvCumulative:"מצטבר", lgFull:"תצוגה מלאה", lgByMonth:"לפי חודשים",
+    serMonthly:"חודשי", serCum:"ממוצע מצטבר",
+    fuelLog:"יומן תדלוקים",
+    odoHint:"הקישו על שורת חודש כדי להזין או לערוך את קריאת המד.",
+    thMonth:"חודש", thOdo:"קריאת מד", thKm:'ק"מ', thCons:"צריכה",
+    btnOdo:"הזנת קריאת מד",
+    secDisplay:"תצוגה", showLoanCard:"הצג כרטיס הלוואת רכב בסקירה", showOdoCard:"הצג מד ק\"מ נוכחי בסקירה", showSubtitle:"הצג כותרת משנה (פרטי הרכב)", darkMode:"מצב כהה", kpiOdoNow:'קילומטראז\' עדכני', unitKm:' ק"מ', showChartsLbl:"גרפים להצגה בסקירה:",
+    secData:"נתונים", btnExcel:"ייצוא ל-Excel", btnPdf:'דו"ח שנתי (PDF)', btnBackup:"גיבוי (JSON)", btnRestore:"שחזור מגיבוי", pdfTitle:'דו"ח שנתי', pdfYear:"שנה", pdfGenerated:"הופק בתאריך", pdfKmTot:'סה"כ קילומטראז\'', pdfFuelTot:'סה"כ הוצאות דלק', pdfMaintTot:'סה"כ תחזוקה', pdfConsAvg:"צריכה ממוצעת", pdfCpk:'עלות לק"מ', pdfTrueCpk:'עלות כוללת לק"מ', pdfTotalCost:"עלות כוללת לשנה", pdfMonthly:"פירוט חודשי", pdfColMonth:"חודש", pdfColKm:'ק"מ', pdfColFuel:"דלק (₪)", pdfColMaint:"תחזוקה (₪)", pdfColTotal:'סה"כ (₪)', pdfTotalRow:'סה"כ שנתי', pdfPrintHint:'בחלון ההדפסה בחרו ״שמור כ-PDF״', pdfLoanTitle:'פרטי הלוואה', pdfLoanAmount:'סכום הלוואה', pdfLoanTerms:'תשלומים', pdfLoanPaidYear:'שולמו השנה (סה"כ)', pdfLoanPrincYear:'מזה קרן', pdfLoanIntYear:'מזה ריבית', pdfLoanLeft:'יתרה לתשלום', pdfLoanMode:'מסלול עלות', pdfLoanModeInterest:'ריבית בלבד',
+    secGs:"Google Sheets", btnPush:"גיבוי ל-Google Sheets", btnPull:"שחזור מ-Google Sheets", btnSetup:"הגדרת חיבור", btnDownloadScript:"הורדת הסקריפט (google_apps_script.gs)", tScriptDl:"הסקריפט הורד ✓",
+    moreHint:'💡 <b>הוספה למסך הבית:</b> פתחו את תפריט הדפדפן ובחרו "הוספה למסך הבית".<br>💾 הנתונים נשמרים במכשיר זה. לגיבוי או העברה למחשב — השתמשו בייצוא.',
+    btnReset:"איפוס כל הנתונים",
+    navDash:"סקירה", navFuel:"תדלוקים", navMonths:"חודשים", navMore:"עוד",
+    menuFuel:"הוספת תדלוק", menuFuelSub:"תאריך, ליטרים, עלות",
+    menuOdo:'עדכון קילומטראז\'', menuOdoSub:"תיעוד מד אוץ לסוף חודש",
+    menuMaint:"הוספת הוצאת תחזוקה", menuMaintSub:"טסט, אגרה, ביטוח, טיפול…",
+    menuSettings:"הגדרות", menuSettingsSub:"ייצוא, גיבוי, Google Sheets, שפה",
+    kpiMaint:'תחזוקה (שנתי)', kpiTrue:'עלות אחזקה כוללת לק"מ', kpiTrueSub:"כולל דלק + תחזוקה + ריבית הלוואה", showTrueCard:'הצג עלות כוללת לק"מ בסקירה', kpiForecast:"תחזית הוצאה שנתית", showForecastCard:"הצג תחזית שנתית בסקירה", showRenewRem:"תזכורות חידוש טסט/ביטוח", renewDaysLbl:"תזכורת כמה ימים לפני התאריך", showServiceCard:'הצג מרחק לטיפול הבא בסקירה', secExpanded:'סקירה מורחבת', wizServiceInterval:'מרווח טיפולים (ק"מ)', wizServiceIntervalHint:'כל כמה ק"מ מגיע טיפול (למשל 15000)', wizServiceLast:'ק"מ בטיפול האחרון (אופציונלי)', wizServiceLastHint:'קריאת המד כשעשיתם טיפול אחרון. היעד = טיפול אחרון + מרווח. ריק ברכב חדש — יחושב מתחילת הדרך', wizServiceAdv:'הגדרת יעד טיפול ידנית (עקיפת חישוב)', wizServiceOdo:'יעד מד לטיפול — קביעה ידנית', wizServiceOdoHint:'רוצים לקבוע בעצמכם באיזה ק"מ יהיה הטיפול (גם הראשון ברכב חדש)? הזינו כאן — זה גובר על החישוב האוטומטי', wizServiceReset:'אפס — חזרה לחישוב אוטומטי', svcResetDone:'היעד יחושב אוטומטית בשמירה', kpiService:'מרחק לטיפול הבא', serviceSub:(target,cur)=>`יעד: ${target} · מד נוכחי: ${cur}`, serviceOver:(km)=>`חריגה של ${km} ק"מ ממועד הטיפול`, kpiRenew:"חידושים מתקרבים", renewTest:"טסט", renewIns:"ביטוח", secCompare:"השוואת רכבים", cmpNeedTwo:"כדי להשוות, הוסיפו רכב נוסף.", cmpKm:'ק"מ — סה"כ', cmpFuel:'דלק — סה"כ', cmpMaint:'תחזוקה — סה"כ', cmpCons:'צריכה ממוצעת', cmpCpk:'עלות לק"מ', renewDaysLeft:(d)=>`עוד ${d} ימים`, renewToday:"פג היום!", renewExpired:(d)=>`פג לפני ${d} ימים`, forecastSub:(months)=>`הערכה לפי ${months} חודשים פעילים × 12`,
+    kpiBalance:"יתרה / מאזן שנתי", kpiNetCost:"עלות חודשית נטו (בכיס)", perMonthShort:"/חודש", netCostSub:(gross,allow)=>`עלות חודשית ${gross} ₪ פחות החזר ${allow} ₪`, netCostNoAllow:'ללא החזר — זו העלות החודשית המלאה', menuAllow:"קצבת רכב / החזר נסיעות", menuAllowSub:"סכום חודשי קבוע",
+    pAllow:"מהו החזר הוצאות הנסיעה החודשי (₪)?\nסכום קבוע — ניתן לעדכון בכל עת.",
+    tAllowSaved:"החזר הוצאות הנסיעה עודכן ✓",
+    balSurplus:(n)=>`✅ ההחזר מכסה — יתרה חיובית של ${n} ₪`, balDeficit:(n)=>`⚠️ עלות הרכב גבוהה מההחזר — יתרה שלילית של ${n} ₪`,
+    balNone:"הזינו החזר הוצאות נסיעה כדי לראות מאזן", balSub:(a,c)=>`החזר ${a} ₪ − עלות ${c} ₪`,
+    kpiLoan:"הלוואת רכב", menuLoan:"תיעוד חיוב הלוואה", menuLoanSub:"סכום החיוב החודשי בפועל",
+    secLoan:"הלוואת רכב", btnLoanSetup:"הגדרת הלוואה", loanInclude:"כלול החזר הלוואה בעלות ובמאזן", earlyToggle:"פירעון מוקדם", earlyMonth:"חודש הפירעון", earlyAmount:"סכום הפירעון (₪)", earlyAdd:"הוסף פירעון מוקדם",
+    loanModalTitle:"הגדרת הלוואת רכב", loanHasLbl:"יש הלוואה על הרכב", pLoanRateLbl:'ריבית שנתית נומינלית (%)', loanPreviewTxt:(m,total,interest)=>`💡 תשלום חודשי צפוי: ${m} ₪ · סה"כ החזר: ${total} ₪ · מזה ריבית: ${interest} ₪`, pdfLoanRate:'ריבית שנתית', pdfLoanExpMonthly:'תשלום חודשי צפוי',
+    loanCostModeLbl:"מה מההלוואה נחשב כעלות:", cmInterest:"ריבית בלבד", cmFull:"תשלום מלא (קרן + ריבית)",
+    pLoanAmountLbl:"סכום ההלוואה (₪)", pLoanTermsLbl:"מספר תשלומים (חודשים)", pLoanFirstLbl:"חודש התשלום הראשון", loanDayLbl:"יום חיוב חודשי (1–31)",
+    btnSave:"שמירה", btnCancel:"ביטול", btnOk:"אישור",
+    btnDelete:"מחיקה",
+    fDate:"תאריך התדלוק", fLiters:"ליטרים", fCost:"עלות (₪)",
+    mDate:"תאריך ההוצאה", mCat:"קטגוריה", mOther:"פירוט ההוצאה", mDesc:"תיאור (אופציונלי)", mCost:"עלות (₪)", mAnnual:"הוצאה שנתית (נפרסת על 12 חודשים)", mSpreadLbl:"אופן פריסת ההוצאה", mSpreadOnce:"הכרה מיידית (חודש בודד)", mSpread12:"פריסה ל-12 חודשים",
+    oMonth:"חודש", oKm:'קריאת מד (ק"מ)', odoTitle:(mn,y)=>`קריאת מד — ${mn} ${y}`,
+    lpMonth:"חודש התשלום", lpAmount:"סכום החיוב בפועל (₪)", lpEarly:"פירעון מוקדם (תשלום חד-פעמי להקטנת היתרה)", lpEarlyHint:"סכום ששילמתם מעבר להחזר הרגיל — נחשב כולו קרן (ללא ריבית)",
+    aAmount:"החזר הוצאות נסיעה חודשי (₪)",
+    gsOkMsg:"הגיבוי ל-Google Sheets הושלם בהצלחה!", gsErrMsg:"הגיבוי נכשל. ודאו שהחיבור ל-Google Sheets תקין ושיש חיבור לאינטרנט.",
+    gsErrNotConnected:"הסנכרון אינו מוגדר. יש לחבר חשבון Google Sheets בהגדרות.",
+    pLoanHas:"האם נלקחה הלוואה עבור הרכב?\n\nאישור = כן, להגדיר הלוואה.\nביטול = אין / להסיר הלוואה.",
+    pLoanAmount:"סכום ההלוואה (₪):", pLoanTerms:"מספר תשלומים (חודשים):", pLoanFirst:"חודש התשלום הראשון (yyyy-mm):",
+    tLoanSaved:"פרטי ההלוואה נשמרו ✓", tLoanRemoved:"ההלוואה הוסרה",
+    pLoanPayMonth:"עבור איזה חודש ההחזר? (yyyy-mm):", pLoanPayAmount:"כמה הבנק גבה בפועל החודש (₪)?",
+    tLoanPaySaved:"החזר ההלוואה נרשם ✓", tEarlySaved:"הפירעון המוקדם נרשם ✓", tLoanFirst:"תחילה הגדירו הלוואה בהגדרות",
+    loanStatusNone:"⚪ לא הוגדרה הלוואה", loanLogLbl:"תשלומי הלוואה שנרשמו:", lpEarlyBadge:"פירעון מוקדם", cDelLoanPay:(a)=>`למחוק את התשלום על סך ${a} ₪?`, tLoanPayDel:"התשלום נמחק", loanStatusOn:(n,t,paid,amt)=>`✅ פעילה · שולמו ${n} מתוך ${t} תשלומים`,
+    loanSub:(paid,amt,left)=>`שולמה קרן: ${paid} ₪ · יתרה לסילוק: ${left} ₪`,
+    loanPaysLabel:(n,tt)=>`${n} מתוך ${tt} תשלומים`,
+    loanInterest:(n)=>`ריבית מצטברת ${n} ₪`,
+    remOdo:(mn)=>`📏 תזכורת: הזינו את קריאת המד של סוף ${mn}.\n\nלפתוח עכשיו את מסך החודשים להזנה?`,
+    remLoan:(mn,day)=>`🏦 תזכורת: הגיע מועד החזר ההלוואה (${day} לחודש).\n\nלהזין כעת כמה הבנק גבה עבור ${mn}?`,
+    remRenew:(y)=>`🔔 תזכורת חידוש שנתית (אוגוסט ${y}):\n\nזמן לחדש:\n🛡️ ביטוח חובה + מקיף\n🚗 מבחן רישוי (טסט)\n📄 אגרת רישוי\n\nלפתוח את מסך התחזוקה להזנה?`,
+    remTest:(days, ds)=>`🚗 תזכורת טסט (מבחן רישוי): ${days>0?`נותרו ${days} ימים (עד ${ds}).`:(days===0?`פג היום (${ds})!`:`פג לפני ${-days} ימים (${ds})!`)}\n\nלפתוח את מסך התחזוקה להזנה?`,
+    remIns:(days, ds)=>`🛡️ תזכורת ביטוח: ${days>0?`נותרו ${days} ימים (עד ${ds}).`:(days===0?`פג היום (${ds})!`:`פג לפני ${-days} ימים (${ds})!`)}\n\nלפתוח את מסך התחזוקה להזנה?`,
+    thBal:"מאזן", thFuelShort:"דלק ₪",
+    navMaint:"אחזקה", maintLog:"יומן תחזוקה",
+    maintCats:["מבחן רישוי (טסט)","אגרת רישוי","ביטוח","טיפול תקופתי","תיקון","צמיגים","אחר"],
+    pMaintDate:"תאריך ההוצאה (yyyy-mm-dd):", pMaintCat:'בחרו קטגוריה — הקלידו מספר:\n1) מבחן רישוי (טסט)\n2) אגרת רישוי\n3) ביטוח\n4) טיפול תקופתי\n5) תיקון\n6) צמיגים\n7) אחר',
+    pMaintDesc:"תיאור (אופציונלי):", pMaintCost:"עלות (₪):",
+    pMaintOther:"פרטו את סוג ההוצאה:",
+    tMaintAdded:"הוצאת התחזוקה נוספה ✓",
+    cDelMaint:(d,cat,desc,c)=>`למחוק את ההוצאה הבאה?\n\n📅 ${d}\n🔧 ${cat}${desc?" · "+desc:""}\n💰 ${c} ₪\n\nלא ניתן לבטל פעולה זו.`,
+    tMaintDel:"ההוצאה נמחקה", emptyMaint:"אין עדיין הוצאות תחזוקה.<br>הקישו על + להוספה.",
+    cAnnual:"האם זו הוצאה שנתית שתיפרס על פני 12 חודשים?\n\nאישור = שנתית (נפרסת).\nביטול = הוצאה חד-פעמית.",
+    annualTag:"שנתי", perMonth:(n)=>`${n} ₪ לחודש`,
+    liters:"ליטר", perL:'₪/ליטר', tapToEnter:"הקישו להזנה",
+    // prompts & toasts
+    pDate:"תאריך התדלוק (yyyy-mm-dd):", pBadDate:"תבנית תאריך שגויה",
+    pLiters:"כמות ליטרים שתודלקה:", pCost:"סכום ששולם (₪):",
+    tFuelAdded:"התדלוק נוסף ✓", cDelFuel:(d,l,c)=>`למחוק את התדלוק הבא?\n\n📅 ${d}\n⛽ ${l} ליטר\n💰 ${c} ₪\n\nלא ניתן לבטל פעולה זו.`,
+    tFuelDel:"התדלוק נמחק",
+    pMonth:"חודש (1-12):", tBadMonth:"מספר חודש שגוי",
+    odoLabel:(mn,y,cur)=>`קריאת מד בסוף ${mn} ${y} (ק"מ):\n\n`+(cur!=null?`הערך הנוכחי: ${cur}\nערכו אותו, או מחקו אותו ואשרו כדי לנקות.`:`הזינו מספר.`),
+    tOdoDel:"קריאת המד נמחקה", tBadNum:"מספר שגוי", tOdoUpd:"קריאת המד עודכנה ✓",
+    cOdoChange:(mn,y,oldv,newv)=>`⚠️ שימו לב — עריכת קריאת מד קיימת של ${mn} ${y}.\n\nמ-${oldv} ל-${newv} ק"מ.\nהשינוי ישפיע על חישוב הק"מ והצריכה. להמשיך?`,
+    cOdoDelete:(mn,y,oldv)=>`⚠️ למחוק את קריאת המד של ${mn} ${y} (${oldv} ק"מ)?\n\nהמחיקה תשפיע על חישוב הק"מ של החודש. להמשיך?`,
+    cReset:(n)=>`⚠️ אזהרה: פעולה זו תמחק את כל הנתונים ותאפס לערכי התחלה.\n\nיימחקו ${n} תדלוקים וכל קריאות המד — ייתכן שמדובר בעבודה של חודשים.\n\nלהמשיך?`,
+    cResetBackup:'מומלץ מאוד לגבות לפני איפוס.\n\nבחרו "אישור" כדי להוריד גיבוי כעת, או "ביטול" כדי להמשיך באיפוס ללא גיבוי.',
+    tResetBackup:"הגיבוי הורד — האיפוס בוטל",
+    pResetType:'אישור סופי: הקלידו את המילה  איפוס  כדי למחוק את כל הנתונים לצמיתות.',
+    resetWord:"איפוס", tResetCancel:"האיפוס בוטל", tResetDone:"הנתונים אופסו",
+    tBackup:"הגיבוי הורד ✓", tJsonUploading:"מעלה גיבוי JSON ל-Drive…", tJsonDriveOk:"הגיבוי (JSON) ל-Drive הושלם בהצלחה!", tRestored:"הנתונים שוחזרו ✓", tBadFile:"קובץ לא תקין",
+    gsConnected:"✅ מחובר ל-Google Sheets", gsNot:'⚪ לא מחובר — הקישו "הגדרת חיבור"',
+    pGsUrl:"הדביקו את כתובת ה-Web App מ-Google Apps Script\n(מתחילה ב-https ומסתיימת ב-/exec):",
+    tGsBad:"כתובת לא תקינה", tGsSaved:"החיבור נשמר ✓", tGsCleared:"החיבור נותק",
+    tGsFirst:"תחילה יש לחבר את Google Sheets", tGsSending:"מגבה ל-Google Sheets…", tGsSent:"הגיבוי הושלם ✓", tGsErr:"שגיאה בגיבוי",
+    cPull:"השחזור יחליף את הנתונים באפליקציה בנתונים שב-Google Sheets.\nמומלץ לגבות תחילה. להמשיך?",
+    tPulling:"משחזר מ-Google Sheets…", tPulled:"הנתונים שוחזרו ✓", tPullBad:"לא התקבלו נתונים תקינים", tPullErr:"שגיאה בשחזור (בדקו את הכתובת)"
+  },
+  en:{
+    appTitle:"Car Expense Tracker", appSub:"Purchased 25/08/2026 · starting odometer: 9 km",
+    langBtn:"עב", secLang:"Language", langLabel:"עברית / English", backToToday:"Back to current year", secHelp:"Help & explanations", btnHelpCalc:"How the numbers are calculated", helpCalcTitle:"How the numbers are calculated", btnHelpSetup:"Setup guide (GitHub & Google Sheets)", helpSetupTitle:"Setup guide", btnNewCar:"Set up a new car", secCar:"Car settings", btnCarSettings:"Existing car settings", btnAddCar:"Add a new car", wizTitleAdd:"Add a new car", wizTitleEdit:"Car settings", btnCancel:"Cancel", wizTitle:"New car setup", wizIntro:"Enter your car details to get started.", wizMake:"Make", wizModel:"Model", wizTrim:"Trim level (optional)", wizYear:"Year", wizPlate:"License plate (optional)", wizDate:"Purchase date", wizUsed:"Pre-owned / Used car", wizOdo:"Odometer at purchase (km)", wizAllow:"Monthly travel reimbursement (₪)", wizTestDate:"Roadworthiness test expiry", wizInsDate:"Insurance expiry", wizHasLoan:"Car has a loan", wizStart:"Add", wizDone:"Car configured ✓", wizConfirm:"This will start fresh tracking and erase all existing data. Continue?",
+    kpiKm:"Annual distance (km)", kpiFuel:"Total fuel (annual)", kpiCons:"Avg. consumption", kpiCpk:"Fuel cost per km",
+    unitNis:" ₪", unitKmL:" km/L",
+    chartKm:"Km per month", chartFuel:"Monthly fuel cost (₪)", chartCons:"Fuel consumption (km/L)", chartPpl:"Fuel price per liter (₪/L)",
+    chartTotal:"Total cost per month (fuel + maintenance, ₪)", chartBal:"Monthly balance (₪)",
+    chartLoan:"Loan payment breakdown (principal & interest)", chartSummary:"Annual expense breakdown", sumCenterLbl:"Net cost", sumNoData:"No data for this year yet", sumFoot:(allow,cost,bal)=>`Reimbursement ${allow} ₪ · yearly cost ${cost} ₪ · balance ${bal} ₪`, lvBoth:"Principal + interest", lvPrincipal:"Principal only", lvInterest:"Interest only",
+    mvMonthly:"Monthly", mvCumulative:"Cumulative", lgFull:"Full list", lgByMonth:"By month",
+    serMonthly:"Monthly", serCum:"Cumulative avg.",
+    fuelLog:"Fuel log",
+    odoHint:"Tap a month row to enter or edit its odometer reading.",
+    thMonth:"Month", thOdo:"Odometer", thKm:"Km", thCons:"km/L",
+    btnOdo:"Enter odometer reading",
+    secDisplay:"Display", showLoanCard:"Show car-loan card in overview", showOdoCard:"Show current odometer in overview", showSubtitle:"Show subtitle (car details)", darkMode:"Dark mode", kpiOdoNow:"Current odometer", unitKm:" km", showChartsLbl:"Charts to show in overview:",
+    secData:"Data", btnExcel:"Export to Excel", btnPdf:"Annual report (PDF)", btnBackup:"Backup (JSON)", btnRestore:"Restore from backup", pdfTitle:"Annual Report", pdfYear:"Year", pdfGenerated:"Generated on", pdfKmTot:"Total kilometers", pdfFuelTot:"Total fuel cost", pdfMaintTot:"Total maintenance", pdfConsAvg:"Avg consumption", pdfCpk:"Cost per km", pdfTrueCpk:"Total cost per km", pdfTotalCost:"Total yearly cost", pdfMonthly:"Monthly breakdown", pdfColMonth:"Month", pdfColKm:"Km", pdfColFuel:"Fuel (₪)", pdfColMaint:"Maint. (₪)", pdfColTotal:"Total (₪)", pdfTotalRow:"Yearly total", pdfPrintHint:"In the print dialog choose \"Save as PDF\"", pdfLoanTitle:"Loan details", pdfLoanAmount:"Loan amount", pdfLoanTerms:"payments", pdfLoanPaidYear:"Paid this year (total)", pdfLoanPrincYear:"of which principal", pdfLoanIntYear:"of which interest", pdfLoanLeft:"Remaining balance", pdfLoanMode:"Cost mode", pdfLoanModeInterest:"Interest only",
+    secGs:"Google Sheets", btnPush:"Back up to Google Sheets", btnPull:"Restore from Google Sheets", btnSetup:"Configure connection", btnDownloadScript:"Download the script (google_apps_script.gs)", tScriptDl:"Script downloaded ✓",
+    moreHint:'💡 <b>Add to Home Screen:</b> open the browser menu and choose "Add to Home Screen".<br>💾 Data is stored on this device. Use export to back up or move to a computer.',
+    btnReset:"Reset all data",
+    navDash:"Overview", navFuel:"Fuel", navMonths:"Months", navMore:"More",
+    menuFuel:"Add fill-up", menuFuelSub:"date, liters, cost",
+    menuOdo:"Update odometer", menuOdoSub:"log the reading at month end",
+    menuMaint:"Add maintenance expense", menuMaintSub:"test, fees, insurance, service…",
+    menuSettings:"Settings", menuSettingsSub:"export, backup, Google Sheets, language",
+    kpiMaint:"Maintenance (annual)", kpiTrue:"Total running cost per km", kpiTrueSub:"includes fuel + maintenance + loan interest", showTrueCard:"Show total cost per km in overview", kpiForecast:"Projected annual cost", showForecastCard:"Show annual forecast in overview", showRenewRem:"Test/insurance renewal reminders", renewDaysLbl:"Advance reminder (days)", showServiceCard:"Show distance to next service in overview", secExpanded:"Expanded overview", wizServiceInterval:"Service interval (km)", wizServiceIntervalHint:"How many km between services (e.g. 15000)", wizServiceLast:"Odometer at last service (optional)", wizServiceLastHint:"The reading when you last serviced. Target = last service + interval. Leave empty on a new car — computed from start of life", wizServiceAdv:"Set service target manually (override)", wizServiceOdo:"Service odometer target — manual", wizServiceOdoHint:"Want to set the exact service km yourself (including the first service on a new car)? Enter it here — it overrides automatic calculation.", wizServiceReset:"Reset — back to automatic calc", svcResetDone:"Target will be computed automatically on save", kpiService:"Distance to next service", serviceSub:(target,cur)=>`Target: ${target} · current: ${cur}`, serviceOver:(km)=>`${km} km past target — time for service!`, kpiRenew:"Upcoming renewals", renewTest:"Test", renewIns:"Insurance", secCompare:"Compare cars", cmpNeedTwo:"Add another car to compare.", cmpKm:"Km — total", cmpFuel:"Fuel — total", cmpMaint:"Maintenance — total", cmpCons:"Avg consumption", cmpCpk:"Cost per km", renewDaysLeft:(d)=>`${d} days left`, renewToday:"expires today!", renewExpired:(d)=>`expired ${d}d ago`, forecastSub:(months)=>`estimate from ${months} active months × 12`,
+    kpiBalance:"Annual balance", kpiNetCost:"Net monthly cost (out of pocket)", perMonthShort:"/mo", netCostSub:(gross,allow)=>`monthly cost ${gross} ₪ minus reimbursement ${allow} ₪`, netCostNoAllow:"No reimbursement — this is the full monthly cost", menuAllow:"Car allowance / travel reimbursement", menuAllowSub:"fixed monthly amount",
+    pAllow:"What is your monthly travel reimbursement (₪)?\nFixed amount — editable anytime.",
+    tAllowSaved:"Travel reimbursement updated ✓",
+    balSurplus:(n)=>`✅ Reimbursement covers it — positive balance of ${n} ₪`, balDeficit:(n)=>`⚠️ Car costs exceed reimbursement — negative balance of ${n} ₪`,
+    balNone:"Enter a travel reimbursement to see the balance", balSub:(a,c)=>`reimbursement ${a} ₪ − cost ${c} ₪`,
+    kpiLoan:"Car loan", menuLoan:"Record loan charge", menuLoanSub:"actual monthly charge",
+    secLoan:"Car loan", btnLoanSetup:"Set up loan", loanInclude:"Include loan payment in cost & balance", earlyToggle:"Early payoff", earlyMonth:"Payoff month", earlyAmount:"Payoff amount (₪)", earlyAdd:"Add early payoff",
+    loanModalTitle:"Car loan setup", loanHasLbl:"Car has a loan", pLoanRateLbl:"Nominal annual interest (%)", loanPreviewTxt:(m,total,interest)=>`💡 Expected monthly: ₪${m} · Total repaid: ₪${total} · of which interest: ₪${interest}`, pdfLoanRate:"Annual interest", pdfLoanExpMonthly:"Expected monthly payment",
+    loanCostModeLbl:"What counts as cost from the loan:", cmInterest:"Interest only", cmFull:"Full payment (principal + interest)",
+    pLoanAmountLbl:"Loan amount (₪)", pLoanTermsLbl:"Number of payments (months)", pLoanFirstLbl:"First payment month", loanDayLbl:"Monthly billing day (1–31)",
+    btnSave:"Save", btnCancel:"Cancel", btnOk:"OK",
+    btnDelete:"Delete",
+    fDate:"Fill-up date", fLiters:"Liters", fCost:"Cost (₪)",
+    mDate:"Expense date", mCat:"Category", mOther:"Specify expense", mDesc:"Description (optional)", mCost:"Cost (₪)", mAnnual:"Annual expense (spread over 12 months)", mSpreadLbl:"Expense attribution", mSpreadOnce:"Recognize immediately (single month)", mSpread12:"Spread over 12 months",
+    oMonth:"Month", oKm:"Odometer (km)", odoTitle:(mn,y)=>`Odometer — ${mn} ${y}`,
+    lpMonth:"Payment month", lpAmount:"Actual bank charge (₪)", lpEarly:"Early payoff (one-time, reduces balance)", lpEarlyHint:"An amount paid on top of the regular installment — counted entirely as principal (no interest)",
+    aAmount:"Monthly travel reimbursement (₪)",
+    gsOkMsg:"Backup to Google Sheets completed successfully!", gsErrMsg:"Backup failed. Check that the Google Sheets connection is valid and you have internet.",
+    gsErrNotConnected:"Backup unavailable — Google Sheets is not connected. Go to Settings → Configure connection to set it up.",
+    pLoanHas:"Was a loan taken for the car?\n\nOK = yes, set up a loan.\nCancel = none / remove loan.",
+    pLoanAmount:"Loan amount (₪):", pLoanTerms:"Number of payments (months):", pLoanFirst:"First payment month (yyyy-mm):",
+    tLoanSaved:"Loan details saved ✓", tLoanRemoved:"Loan removed",
+    pLoanPayMonth:"Which month is this payment for? (yyyy-mm):", pLoanPayAmount:"What did the bank actually charge this month (₪)?",
+    tLoanPaySaved:"Loan payment recorded ✓", tEarlySaved:"Early payoff recorded ✓", tLoanFirst:"Set up a loan in Settings first",
+    loanStatusNone:"⚪ No loan configured", loanLogLbl:"Recorded loan payments:", lpEarlyBadge:"Early payoff", cDelLoanPay:(a)=>`Delete the payment of ${a} ₪?`, tLoanPayDel:"Payment deleted", loanStatusOn:(n,t,paid,amt)=>`✅ Loan active · ${n}/${t} payments made · ${paid} of ${amt} ₪`,
+    loanSub:(paid,amt,left)=>`paid ${paid} ₪ of ${amt} ₪ · ${left} ₪ remaining`,
+    loanPaysLabel:(n,tt)=>`${n} of ${tt} installments`,
+    loanInterest:(n)=>`interest to date ${n} ₪`,
+    remOdo:(mn)=>`📏 Reminder: enter the odometer reading for end of ${mn}.\n\nOpen the Months screen now to enter it?`,
+    remLoan:(mn,day)=>`🏦 Reminder: loan payment is due (day ${day} of the month).\n\nEnter now what the bank charged for ${mn}?`,
+    remRenew:(y)=>`🔔 Annual renewal reminder (August ${y}):\n\nTime to renew:\n🛡️ Compulsory + comprehensive insurance\n🚗 Roadworthiness test\n📄 License fee\n\nOpen the maintenance screen to enter?`,
+    remTest:(days, ds)=>`🚗 Roadworthiness test reminder: ${days>0?`${days} days left (by ${ds}).`:(days===0?`expires today (${ds})!`:`expired ${-days} days ago (${ds})!`)}\n\nOpen the maintenance screen to enter?`,
+    remIns:(days, ds)=>`🛡️ Insurance reminder: ${days>0?`${days} days left (by ${ds}).`:(days===0?`expires today (${ds})!`:`expired ${-days} days ago (${ds})!`)}\n\nOpen the maintenance screen to enter?`,
+    thBal:"Balance", thFuelShort:"Fuel ₪",
+    navMaint:"Upkeep", maintLog:"Maintenance log",
+    maintCats:["Roadworthiness test","License fee","Insurance","Scheduled service","Repair","Tires","Other"],
+    pMaintDate:"Expense date (yyyy-mm-dd):", pMaintCat:"Select a category — type a number:\n1) Roadworthiness test\n2) License fee\n3) Insurance\n4) Scheduled service\n5) Repair\n6) Tires\n7) Other",
+    pMaintDesc:"Description (optional):", pMaintCost:"Cost (₪):",
+    pMaintOther:"Specify the expense type:",
+    tMaintAdded:"Maintenance expense added ✓",
+    cDelMaint:(d,cat,desc,c)=>`Delete this expense?\n\n📅 ${d}\n🔧 ${cat}${desc?" · "+desc:""}\n💰 ${c} ₪\n\nThis action cannot be undone.`,
+    tMaintDel:"Expense deleted", emptyMaint:"No maintenance expenses yet.<br>Tap + to add.",
+    cAnnual:"Is this an annual expense to spread over 12 months?\n\nOK = annual (spread).\nCancel = one-time expense.",
+    annualTag:"annual", perMonth:(n)=>`${n} ₪/mo`,
+    liters:"L", perL:"₪/L", tapToEnter:"tap to enter",
+    pDate:"Fill-up date (yyyy-mm-dd):", pBadDate:"Invalid date format",
+    pLiters:"Liters filled:", pCost:"Amount paid (₪):",
+    tFuelAdded:"Fill-up added ✓", cDelFuel:(d,l,c)=>`Delete this fill-up?\n\n📅 ${d}\n⛽ ${l} L\n💰 ${c} ₪\n\nThis action cannot be undone.`,
+    tFuelDel:"Fill-up deleted",
+    pMonth:"Month (1-12):", tBadMonth:"Invalid month number",
+    odoLabel:(mn,y,cur)=>`Odometer at end of ${mn} ${y} (km):\n\n`+(cur!=null?`Current value: ${cur}\nEdit it, or clear it and confirm to remove.`:`Enter a number.`),
+    tOdoDel:"Odometer reading deleted", tBadNum:"Invalid number", tOdoUpd:"Odometer reading updated ✓",
+    cOdoChange:(mn,y,oldv,newv)=>`⚠️ Note — editing an existing odometer reading for ${mn} ${y}.\n\nFrom ${oldv} to ${newv} km.\nThis affects km and consumption calculations. Continue?`,
+    cOdoDelete:(mn,y,oldv)=>`⚠️ Delete the odometer reading for ${mn} ${y} (${oldv} km)?\n\nThis affects the month\u2019s km calculation. Continue?`,
+    cReset:(n)=>`⚠️ This will permanently delete all fill-ups, service logs, and odometer readings — possibly months of work.\n\nContinue?`,
+    cResetBackup:'A backup before resetting is strongly recommended.\n\nPress "OK" to download a backup now, or "Cancel" to continue resetting without a backup.',
+    tResetBackup:"Backup downloaded — reset cancelled",
+    pResetType:'Final confirmation: type the word  RESET  to permanently delete all data.',
+    resetWord:"RESET", tResetCancel:"Reset cancelled", tResetDone:"Data reset",
+    tBackup:"Backup downloaded ✓", tJsonUploading:"Uploading JSON backup to Drive…", tJsonDriveOk:"JSON backup to Drive completed successfully!", tRestored:"Data restored ✓", tBadFile:"Invalid file",
+    gsConnected:"✅ Connected to Google Sheets", gsNot:'⚪ Not connected — tap "Configure connection"',
+    pGsUrl:"Paste the Web App URL from Google Apps Script\n(starts with https, ends with /exec):",
+    tGsBad:"Invalid URL", tGsSaved:"Connection saved ✓", tGsCleared:"Connection removed",
+    tGsFirst:"Connect Google Sheets first", tGsSending:"Backing up to Google Sheets…", tGsSent:"Backup complete ✓", tGsErr:"Backup error",
+    cPull:"Restoring will replace the app's data with the data in Google Sheets.\nBacking up first is recommended. Continue?",
+    tPulling:"Restoring from Google Sheets…", tPulled:"Data restored ✓", tPullBad:"No valid data received", tPullErr:"Restore error (check the URL)"
+  }
+}
+let lang = store.get(LANG_KEY) || "he";
+function t(k){ return (T[lang] && T[lang][k]!=null) ? T[lang][k] : k; }
+function heMonths(){ return MONTHS[lang]; }
+
+function applyDark(){
+  const on=!!(DB.prefs&&DB.prefs.dark);
+  document.body.classList.toggle('dark', on);
+  try{ renderDash(); }catch(e){}   // re-render charts for the new theme
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang==="he") ? "rtl" : "ltr";
+  document.querySelectorAll('#lang-list .lang-opt').forEach(b=>b.classList.toggle('active', b.getAttribute('data-lang')===lang));
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    const v = t(k);
+    if(k==="moreHint") el.innerHTML = v; else el.textContent = v;
+  });
+  try{
+    const C=DB.car||{};
+    const nm=((C.model||C.name||"")+" "+(C.year||"")).trim() || (C.name||"").trim();
+    const titleEl=document.querySelector('[data-i18n="appTitle"]'); if(titleEl && nm) titleEl.textContent=nm;
+    const subEl=document.querySelector('[data-i18n="appSub"]');
+    if(subEl) subEl.style.display=((DB.prefs&&DB.prefs.showSub!==false))?'':'none';
+    if(subEl){ const sd=C.startDate||'2026-08-25'; const ds=fmtDate(sd);
+      const ut=C.used?(lang==='he'?' · יד שנייה':' · used'):'';
+      const pl=(C.plate||'').trim()?` · ${C.plate}`:'';
+      subEl.textContent=(lang==='he'?`נרכש ${ds} · קריאת מד התחלתית: ${C.startOdo!=null?C.startOdo:9} ק"מ${ut}${pl}`:`Purchased ${ds} · starting odometer: ${C.startOdo!=null?C.startOdo:9} km${ut}${pl}`);
+    }
+    // car switcher triangle: show only if more than one car exists
+    const sw=document.getElementById('carSwitch');
+    if(sw) sw.style.display=(ROOT&&ROOT.cars&&ROOT.cars.length>1)?'inline-block':'none';
+  }catch(e){}
+  try{ applyDark(); }catch(e){}
+  // re-render dynamic content (defensive — ignore transient init errors)
+  try{ renderDash(); }catch(e){}
+  try{ renderFuel(); }catch(e){}
+  try{ renderMaint(); }catch(e){}
+  try{ renderMonths(); }catch(e){}
+  try{ renderMore(); }catch(e){}
+}
+function setLang(code){
+  if(code!=='he'&&code!=='en') return;
+  if(code===lang){ return; }
+  lang=code; store.set(LANG_KEY, lang); applyLang(); try{ updateClock(); }catch(e){}
+}
+function toggleLang(){
+  lang = (lang==="he") ? "en" : "he";
+  store.set(LANG_KEY, lang);
+  applyLang();
+}
+
+/* ---------- data ---------- */
+const SEED = {
+  fillups:[],
+  maintenance:[],
+  allowance:0,
+  car:{make:"",model:"",trim:"",year:"",plate:"",name:"", startDate:new Date().toISOString().slice(0,10), startOdo:0, used:false, testDate:"", insuranceDate:"", nextServiceOdo:0, serviceInterval:0, serviceManual:false, lastServiceOdo:0},
+  loan:{enabled:false, amount:0, terms:0, rate:0, firstMonth:"", includeInCost:true, costMode:"interest", collectionDay:15},
+  loanPayments:[],
+  prefs:{showLoan:true, showOdo:true, showSub:true, dark:false, showTrue:true, showForecast:true, showRenew:true, renewDays:30, showService:true, loanView:"both", logView:{fuel:"full",maint:"full"}, chartViews:{km:"monthly",fuel:"monthly",total:"monthly",bal:"monthly"}, charts:{km:true,fuel:true,cons:true,total:true,bal:true,loan:true,ppl:true,summary:true}},
+  odometer:{}
+};
+var ROOT=null;
+let DB = load();
+let selYear = displayYears()[0];
+function normalizeCarData(d){
+  if(!d||typeof d!=="object") d={};
+  if(!Array.isArray(d.fillups)) d.fillups=[];
+  if(!Array.isArray(d.maintenance)) d.maintenance=[];
+  if(typeof d.allowance!=="number") d.allowance=0;
+  if(!d.loan||typeof d.loan!=="object") d.loan={enabled:false,amount:0,terms:0,rate:0,firstMonth:"",includeInCost:true,costMode:"interest"};
+  if(d.loan && (typeof d.loan.rate!=="number" || isNaN(d.loan.rate))) d.loan.rate=Number(d.loan.rate)||0;
+  if(typeof d.loan.includeInCost!=="boolean") d.loan.includeInCost=true;
+  if(d.loan.costMode!=="full") d.loan.costMode="interest";
+  if(!(d.loan.collectionDay>=1&&d.loan.collectionDay<=31)) d.loan.collectionDay=15;
+  if(!Array.isArray(d.loanPayments)) d.loanPayments=[];
+  d.loanPayments.forEach(p=>{ if(p && typeof p==='object') p.early=!!p.early; });
+  if(!d.odometer||typeof d.odometer!=="object") d.odometer={};
+  if(!d.car||typeof d.car!=="object") d.car={make:"",model:"",trim:"",year:"",plate:"",name:"",startDate:"2026-08-25",startOdo:9,used:false};
+  if(d.car && typeof d.car.testDate!=="string") d.car.testDate="";
+  if(d.car && typeof d.car.insuranceDate!=="string") d.car.insuranceDate="";
+  if(d.car && (typeof d.car.nextServiceOdo!=="number" || isNaN(d.car.nextServiceOdo))) d.car.nextServiceOdo=Number(d.car.nextServiceOdo)||0;
+  if(d.car && (typeof d.car.serviceInterval!=="number" || isNaN(d.car.serviceInterval))) d.car.serviceInterval=Number(d.car.serviceInterval)||0;
+  if(d.car && typeof d.car.serviceManual!=="boolean") d.car.serviceManual=!!d.car.serviceManual;
+  if(d.car && (typeof d.car.lastServiceOdo!=="number" || isNaN(d.car.lastServiceOdo))) d.car.lastServiceOdo=Number(d.car.lastServiceOdo)||0;
+  if(typeof d.car.plate!=="string") d.car.plate="";
+  return d;
+}
+const PREFS_DEFAULT={showLoan:true,showOdo:true,showSub:true,dark:false,showTrue:true,showForecast:true,showRenew:true,renewDays:30,showService:true,loanView:"both",logView:{fuel:"full",maint:"full"},chartViews:{km:"monthly",fuel:"monthly",total:"monthly",bal:"monthly"},charts:{km:true,fuel:true,cons:true,total:true,bal:true,loan:true,ppl:true,summary:true}};
+function normalizePrefs(p){
+  if(!p||typeof p!=="object") p={};
+  if(typeof p.showLoan!=="boolean") p.showLoan=true;
+  if(typeof p.showOdo!=="boolean") p.showOdo=true;
+  if(typeof p.dark!=="boolean") p.dark=false;
+  if(typeof p.showTrue!=="boolean") p.showTrue=true;
+  if(typeof p.showForecast!=="boolean") p.showForecast=true;
+  if(typeof p.showSub!=="boolean") p.showSub=true;
+  if(!p.loanView) p.loanView="both";
+  if(!p.logView||typeof p.logView!=="object") p.logView={}; ["fuel","maint"].forEach(k=>{ if(p.logView[k]!=="month") p.logView[k]="full"; });
+  if(!p.chartViews||typeof p.chartViews!=="object") p.chartViews={}; ["km","fuel","total","bal"].forEach(k=>{ if(p.chartViews[k]!=="cumulative") p.chartViews[k]="monthly"; });
+  if(!p.charts||typeof p.charts!=="object") p.charts={}; ["km","fuel","cons","total","bal","loan","ppl","summary"].forEach(k=>{ if(typeof p.charts[k]!=="boolean") p.charts[k]=true; });
+  if(typeof p.showRenew!=="boolean") p.showRenew=true;
+  if(typeof p.showService!=="boolean") p.showService=true;
+  { let rd=parseInt(p.renewDays); if(isNaN(rd)||rd<1||rd>365) rd=30; p.renewDays=rd; }
+  return p;
+}
+function carBundleFromData(d){
+  // split a flat data object into {car, prefs-removed data}
+  const b={ fillups:d.fillups, maintenance:d.maintenance, odometer:d.odometer, loan:d.loan, loanPayments:d.loanPayments, allowance:d.allowance, car:d.car };
+  return b;
+}
+function load(){
+  let raw; try{ const r=store.get(KEY); if(r) raw=JSON.parse(r); }catch(e){}
+  if(!raw) raw=JSON.parse(JSON.stringify(SEED));
+  // migrate: either already multi-car (has .cars) or legacy flat object
+  if(raw && Array.isArray(raw.cars)){
+    ROOT={ cars:raw.cars.map(c=>({id:c.id, data:normalizeCarData(c.data||{})})),
+           activeId:raw.activeId, prefs:normalizePrefs(raw.prefs) };
+  }else{
+    // legacy flat -> wrap as single car
+    const data=normalizeCarData(raw);
+    const id='car_'+Date.now();
+    ROOT={ cars:[{id, data}], activeId:id, prefs:normalizePrefs(raw.prefs) };
+  }
+  if(!ROOT.cars.length){ const id='car_'+Date.now(); ROOT.cars.push({id,data:normalizeCarData({})}); ROOT.activeId=id; }
+  if(!ROOT.cars.find(c=>c.id===ROOT.activeId)) ROOT.activeId=ROOT.cars[0].id;
+  const active=ROOT.cars.find(c=>c.id===ROOT.activeId);
+  const d=active.data;
+  d.prefs=ROOT.prefs;   // shared prefs exposed on DB for existing code
+  return d;
+}
+function save(){
+  if(!ROOT) return;
+  const active=ROOT.cars.find(c=>c.id===ROOT.activeId);
+  if(active){ active.data=carBundleFromData(DB); }
+  ROOT.prefs=DB.prefs;  // keep shared prefs in sync
+  store.set(KEY, JSON.stringify({cars:ROOT.cars, activeId:ROOT.activeId, prefs:ROOT.prefs}));
+}
+
+/* ---------- calculations ---------- */
+function currentOdo(){
+  let best=null;
+  Object.keys(DB.odometer||{}).forEach(k=>{ const v=Number(DB.odometer[k]); if(!isNaN(v)&&(best==null||v>best)) best=v; });
+  return best;
+}
+function monthData(year){
+  const out=[];
+  for(let m=1;m<=12;m++){
+    const odo=DB.odometer[`${year}-${m}`];
+    let prev = (m>1)? DB.odometer[`${year}-${m-1}`] : DB.odometer[`${year-1}-12`];
+    const C=DB.car||{}; const sd=(C.startDate||'2026-08-25').split('-');
+    const sy=parseInt(sd[0])||2026, sm=parseInt(sd[1])||8;
+    if(year===sy && m===sm) prev=(C.startOdo!=null?C.startOdo:START_KM);
+    let km=(odo!=null&&prev!=null)? odo-prev : null;
+    let fuel=0,liters=0,has=false;
+    DB.fillups.forEach(f=>{ const d=new Date(f.date);
+      if(d.getFullYear()===year && d.getMonth()+1===m){ fuel+=f.cost; liters+=f.liters; has=true; } });
+    out.push({m, name:heMonths()[m-1], odo, km,
+      fuel:has?fuel:null, liters:has?liters:null,
+      cpk:(km&&has&&fuel)?fuel/km:null, cons:(km&&has&&liters)?km/liters:null});
+  }
+  return out;
+}
+function yearSummary(year){
+  const md=monthData(year); let km=0,fuel=0,liters=0;
+  md.forEach(r=>{ if(r.km)km+=r.km; if(r.fuel)fuel+=r.fuel; if(r.liters)liters+=r.liters; });
+  const maint=yearMaint(year);
+  // active months = months that have any car cost (fuel or maintenance) or km driven
+  let active=0;
+  md.forEach(r=>{ const mMaint=monthMaint(year,r.m); if(r.km||r.fuel||mMaint>0) active++; });
+  const allow=(Number(DB.allowance)||0)*active;   // total allowance received over active months
+  // yearly loan payments actually recorded in this year
+  let loanY=0;
+  for(let mm=1;mm<=12;mm++) loanY+=loanCostFor(year,mm);
+  const loanInc=loanY;
+  const carCost=fuel+maint+loanInc;                // total car cost (fuel + maintenance + loan if included)
+  const balance=allow-carCost;                     // +surplus / -deficit
+  return {km,fuel,liters,maint,loanY,loanInc,cpk:km?fuel/km:null,cons:liters?km/liters:null,
+          trueCpk:km?(fuel+maint+loanInc)/km:null,
+          allow,carCost,balance,active};
+}
+function monthMaint(year,m){
+  // cost attributed to a specific calendar month, spreading annual items over 12 months
+  let s=0;
+  (DB.maintenance||[]).forEach(x=>{
+    const cost=Number(x.cost)||0; const d=new Date(x.date);
+    if(x.annual){
+      // 12 equal parts starting at the item's month
+      const per=cost/12;
+      const startIdx=d.getFullYear()*12 + d.getMonth();   // absolute month index
+      const cellIdx=year*12 + (m-1);
+      if(cellIdx>=startIdx && cellIdx<startIdx+12) s+=per;
+    }else{
+      if(d.getFullYear()===year && d.getMonth()+1===m) s+=cost;
+    }
+  });
+  return s;
+}
+function yearMaint(year){
+  // total maintenance attributed to a calendar year (annual items counted only for their spread months that fall in this year)
+  let s=0; for(let m=1;m<=12;m++) s+=monthMaint(year,m); return s;
+}
+function monthLoan(year,m){
+  // actual loan payment recorded for this month (0 if none)
+  const key=`${year}-${m}`; let s=0;
+  (DB.loanPayments||[]).forEach(p=>{ if(p.ym===key) s+=Number(p.paid)||0; });
+  return s;
+}
+function loanPaidTotal(){
+  let s=0; (DB.loanPayments||[]).forEach(p=>s+=Number(p.paid)||0); return s;
+}
+function loanPaymentsCount(){ return (DB.loanPayments||[]).length; }
+function loanInterestTotal(){
+  let s=0; (DB.loanPayments||[]).forEach(p=>{ if(p.early) return; const pr=loanPrincipalPerMonth(); s+=Math.max((Number(p.paid)||0)-pr,0); }); return s;
+}
+function loanPrincipalPerMonth(){
+  // fixed principal portion = loan amount / number of terms (e.g. 105000/60 = 1750)
+  if(!DB.loan || !DB.loan.enabled) return 0;
+  const amt=Number(DB.loan.amount)||0, terms=Number(DB.loan.terms)||0;
+  return terms>0 ? amt/terms : 0;
+}
+function monthLoanInterest(year,m){
+  // interest = regular payments' (paid - fixed principal); early-payoff entries carry no interest
+  const key=`${year}-${m}`; let s=0; const principal=loanPrincipalPerMonth();
+  (DB.loanPayments||[]).forEach(p=>{ if(p.ym!==key) return; if(p.early) return; s+=Math.max((Number(p.paid)||0)-principal,0); });
+  return s;
+}
+// cost attributed to a month = fuel + maintenance (+ loan payment if included)
+function loanCostFor(year,m){
+  // how much of the loan payment counts as cost this month, per the selected mode
+  if(!(DB.loan&&DB.loan.enabled&&DB.loan.includeInCost)) return 0;
+  const mode=(DB.loan.costMode==='full')?'full':'interest';
+  return mode==='full' ? monthLoan(year,m) : monthLoanInterest(year,m);
+}
+function monthCarCost(year,m){
+  let c=monthMaint(year,m);
+  const md=monthData(year); const row=md[m-1]; if(row&&row.fuel) c+=row.fuel;
+  c+=loanCostFor(year,m);
+  return c;
+}
+function cumCons(year){ const md=monthData(year); let ck=0,cl=0; const a=[];
+  md.forEach(r=>{ if(r.km&&r.liters){ck+=r.km;cl+=r.liters;} a.push(cl?+(ck/cl).toFixed(1):null); }); return a; }
+
+/* ---------- rendering ---------- */
+function nav(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
+  window.scrollTo(0,0);
+  if(v==='dash') renderDash();
+  if(v==='fuel') renderFuel();
+  if(v==='maint') renderMaint();
+  if(v==='months') renderMonths();
+  if(v==='more') renderMore();
+}
+function yearbar(id, cb){ const el=document.getElementById(id); if(!el) return; el.innerHTML='';
+  const yrs=displayYears();
+  if(!yrs.includes(selYear)) selYear=yrs[0];   // keep selection inside the visible window
+  // in RTL (he) the visual "back" arrow points right; in LTR it points left
+  const atStart = displayYears()[0] <= MIN_YEAR;
+  // back (older years)
+  const prev=document.createElement('button'); prev.className='yr-nav';
+  prev.innerHTML='<i class="fa-solid fa-angle-'+(lang==='he'?'right':'left')+'"></i>';
+  prev.title=String(displayYears()[0]-1);
+  prev.disabled=atStart; if(atStart) prev.style.opacity='0.3';
+  prev.onclick=()=>shiftYears(-1); el.appendChild(prev);
+  // 5 year buttons
+  yrs.forEach(y=>{ const b=document.createElement('button'); b.className='yr-y'; b.textContent=y;
+    if(y===selYear) b.classList.add('active'); b.onclick=()=>{ selYear=y; cb(); }; el.appendChild(b); });
+  // forward (newer years)
+  const next=document.createElement('button'); next.className='yr-nav';
+  next.innerHTML='<i class="fa-solid fa-angle-'+(lang==='he'?'left':'right')+'"></i>';
+  next.title=String(displayYears()[4]+1);
+  next.onclick=()=>shiftYears(1); el.appendChild(next);
+  // home button — ALWAYS visible; highlighted only when shifted away from default
+  const home=document.createElement('button'); home.className='yr-nav yr-home'+(yearOffset!==0?' active':'');
+  home.innerHTML='<i class="fa-solid fa-house"></i>';
+  home.title=t('backToToday');
+  home.onclick=()=>goToday(); el.appendChild(home);
+}
+function goToday(){
+  yearOffset=0; selYear=displayYears()[0];
+  renderDash(); renderMonths();
+}
+function fmt(n,d=0){ return n==null?'–':Number(n).toLocaleString(lang==='he'?'he-IL':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+// generic carousel helpers (by prefix): tracks are '<id>Track', dots are '<id>Dots'
+function syncDots(id){
+  const tr=document.getElementById(id+'Track'), dots=document.getElementById(id+'Dots'); if(!tr||!dots) return;
+  const i=Math.abs(Math.round(tr.scrollLeft/Math.max(tr.clientWidth,1)));
+  [...dots.children].forEach((b,k)=>b.classList.toggle('active', k===i));
+}
+function goSlide(id,i){
+  const tr=document.getElementById(id+'Track'); if(!tr) return;
+  const dir=(document.documentElement.dir==='rtl')?-1:1;
+  tr.scrollTo({left:dir*i*tr.clientWidth, behavior:'smooth'});
+}
+let _reflowT=null;
+function reflowChartsSoon(){ if(_reflowT) clearTimeout(_reflowT); _reflowT=setTimeout(()=>{ try{ if(window.Highcharts&&Highcharts.charts) Highcharts.charts.forEach(c=>{ if(c) c.reflow(); }); }catch(e){} }, 120); }
+// backward-compat wrappers for the money carousel
+function syncMoneyDots(){ syncDots('kpiMoney'); }
+function goMoneySlide(i){ goSlide('kpiMoney',i); }
+function toggleLoanChart(ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } const a=document.getElementById('loanChartAcc'); if(!a) return; a.classList.toggle('open'); if(a.classList.contains('open')){ setTimeout(()=>{ try{ if(window.Highcharts&&Highcharts.charts) Highcharts.charts.forEach(c=>{ if(c) c.reflow(); }); }catch(e){} }, 80); } }
+function markExpandableKpis(){
+  // any KPI card that has an explanation sub-row becomes tap-to-expand
+  document.querySelectorAll('#view-dash .kpi').forEach(card=>{
+    const sub=card.querySelector('.hint[id$="-sub"], #k-renew-body');
+    if(sub){ if(!card.hasAttribute('data-expandable')){ card.setAttribute('data-expandable','1');
+      card.addEventListener('click', function(ev){ if(ev.target.closest('button,a,input,.seg,.loan-acc')) return; card.classList.toggle('tapped'); }); } }
+  });
+}
+function renderDash(){
+  if(typeof Highcharts==='undefined') return;
+  if(!document.getElementById('c-km')) return;
+  // apply display preferences: chart cards + loan card visibility
+  const P=(DB.prefs&&DB.prefs.charts)?DB.prefs.charts:{km:1,fuel:1,cons:1,total:1,bal:1};
+  const show=(id,on)=>{ const el=document.getElementById(id); if(el) el.style.display=on?'':'none'; };
+  show('card-km',P.km); show('card-fuel',P.fuel); show('card-ppl',P.ppl); show('card-cons',P.cons); show('card-total',P.total); show('card-bal',P.bal); show('card-summary',P.summary!==false);
+  { const balV=(P.bal!==false), sumV=(P.summary!==false); const mg=document.getElementById('card-moneygroup'); if(mg) mg.style.display=(balV||sumV)?'':'none'; const md2=document.getElementById('moneyChartDots'); if(md2) md2.style.display=(balV&&sumV)?'flex':'none'; }
+  { const anyFuel=(P.fuel!==false)||(P.ppl!==false)||(P.cons!==false)||(P.total!==false); const fg=document.getElementById('card-fuelgroup'); if(fg) fg.style.display=anyFuel?'':'none'; const fd=document.getElementById('fuelDots'); if(fd){ const vis=['card-fuel','card-ppl','card-cons','card-total'].filter(id=>{const e=document.getElementById(id); return e && e.style.display!=='none';}).length; fd.style.display=vis>1?'flex':'none'; } }
+  const kov=document.getElementById('k-odonow');
+  const showOdo=(DB.prefs?DB.prefs.showOdo!==false:true);
+  const odoSlide=document.getElementById('odoSlide-0'); if(odoSlide) odoSlide.style.display=showOdo?'':'none';
+  if(kov){ const co=currentOdo(); kov.innerHTML=(co!=null?fmt(co):'–')+`<span class="unit">${t('unitKm')}</span>`; }
+  yearbar('yearbar-dash', renderDash);
+  try{ markExpandableKpis(); }catch(e){}
+  const s=yearSummary(selYear), md=monthData(selYear);
+  const km=document.getElementById('k-km'); if(!km) return;
+  km.innerHTML=fmt(s.km);
+  document.getElementById('k-fuel').innerHTML=fmt(s.fuel,0)+`<span class="unit">${t('unitNis')}</span>`;
+  document.getElementById('k-cons').innerHTML=(s.cons?fmt(s.cons,1):'–')+`<span class="unit">${t('unitKmL')}</span>`;
+  document.getElementById('k-cpk').innerHTML=(s.cpk?fmt(s.cpk,2):'–')+`<span class="unit">${t('unitNis')}</span>`;
+  const km2=document.getElementById('k-maint'); if(km2) km2.innerHTML=fmt(s.maint,0)+`<span class="unit">${t('unitNis')}</span>`;
+  const kt=document.getElementById('k-true'); if(kt) kt.innerHTML=(s.trueCpk?fmt(s.trueCpk,2):'–')+`<span class="unit">${t('unitNis')}</span>`;
+  const ktc=document.getElementById('kpi-true'); if(ktc) ktc.style.display=(DB.prefs&&DB.prefs.showTrue!==false)?'':'none';
+  const kf=document.getElementById('kpi-forecast'), kfv=document.getElementById('k-forecast'), kfs=document.getElementById('k-forecast-sub');
+  if(kf){
+    kf.style.display='';  // forecast now lives as a carousel slide (always shown within the money carousel)
+    const avg = s.active>0 ? (s.carCost/s.active) : 0;   // avg monthly car cost over active months
+    const forecast = avg*12;
+    if(kfv) kfv.innerHTML=(s.active>0?fmt(forecast,0):'–')+`<span class="unit">${t('unitNis')}</span>`;
+    if(kfs) kfs.textContent=s.active>0?t('forecastSub')(s.active):'';
+  }
+  // --- renewal status card (test + insurance days-left) ---
+  {
+    const kr=document.getElementById('kpi-renew'), krb=document.getElementById('k-renew-body');
+    const C=DB.car||{};
+    const show = (DB.prefs && DB.prefs.showRenew!==false) && (C.testDate || C.insuranceDate);
+    if(kr) kr.style.display = show ? '' : 'none';
+    if(show && krb){
+      const lead=(DB.prefs && DB.prefs.renewDays)||30;
+      const now=new Date(); const todayMid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const parseD=(sx)=>{ if(!sx) return null; const pp=String(sx).split('-'); if(pp.length<3) return null; const dt=new Date(+pp[0],(+pp[1])-1,+pp[2]); return isNaN(dt.getTime())?null:dt; };
+      const fmtDMY=(sx)=>fmtDate(sx);
+      const row=(icon, label, ds)=>{
+        const dt=parseD(ds);
+        if(!dt) return `<div class="renew-line"><span class="rl-l">${icon} ${label}</span><span class="rl-v" style="color:var(--muted)">–</span></div>`;
+        const left=Math.round((dt-todayMid)/86400000);
+        const cls = left<0 ? 'bad' : (left<=lead ? 'warn' : 'ok');
+        const txtv = left>0 ? t('renewDaysLeft')(left) : (left===0 ? t('renewToday') : t('renewExpired')(-left));
+        return `<div class="renew-line"><span class="rl-l">${icon} ${label}<span class="rl-d">${fmtDMY(ds)}</span></span><span class="rl-v ${cls}">${txtv}</span></div>`;
+      };
+      krb.innerHTML = row('🚗', t('renewTest'), C.testDate) + row('🛡️', t('renewIns'), C.insuranceDate);
+    }
+  }
+  // --- next-service (km to next service) card ---
+  {
+    const ks=document.getElementById('kpi-service'), ksv=document.getElementById('k-service'), kss=document.getElementById('k-service-sub');
+    const C2=DB.car||{};
+    const curReading=currentOdo();
+    let target;
+    if(C2.serviceManual && Number(C2.nextServiceOdo)>0){
+      target=Number(C2.nextServiceOdo)||0;                 // user pinned an exact target
+    } else if(Number(C2.serviceInterval)>0){
+      const iv=Number(C2.serviceInterval);
+      const anchor=(Number(C2.lastServiceOdo)>0)?Number(C2.lastServiceOdo):(Number(C2.startOdo)||0);  // anchor on last service, else start-of-life
+      target=anchor+iv;
+      if(curReading!=null){ while(target<=curReading) target+=iv; }        // roll forward past readings already taken
+    } else {
+      target=Number(C2.nextServiceOdo)||0;                 // legacy / no interval
+    }
+    const cur=(curReading!=null)?curReading:(Number(C2.startOdo)||0);   // new car with no readings yet -> use starting odometer
+    const showSv=(DB.prefs && DB.prefs.showService!==false) && target>0;
+    const svcSlide=document.getElementById('odoSlide-1'); if(svcSlide) svcSlide.style.display = showSv ? '' : 'none';
+    // show the carousel dots only if BOTH slides are visible
+    const odoVis=(DB.prefs?DB.prefs.showOdo!==false:true);
+    const dotsEl=document.getElementById('odoDots'); if(dotsEl) dotsEl.style.display=(showSv && odoVis)?'flex':'none';
+    const carEl=document.getElementById('odoCarousel'); if(carEl) carEl.style.display=(showSv||odoVis)?'':'none';
+    if(ks) ks.style.display='';
+    if(showSv && ksv){
+      const remain=target-cur;
+      let cls;
+      if(remain<0) cls='neg'; else if(remain<=500) cls='neg'; else if(remain<=1500) cls='warn'; else cls='pos';
+      const color = cls==='neg' ? '#c0392b' : (cls==='warn' ? '#e67e22' : '#1e8e3e');
+      ksv.innerHTML = (remain>=0 ? fmt(remain,0) : ('-'+fmt(Math.abs(remain),0))) + `<span class="unit">${t('unitKm')}</span>`;
+      ksv.style.color = color;
+      if(kss) kss.innerHTML = (remain>=0 ? t('serviceSub')(fmt(target,0), fmt(cur,0)) : t('serviceOver')(fmt(Math.abs(remain),0)));
+    }
+  }
+  // --- real net monthly cost: car cost minus reimbursement, per active month (never shown as negative) ---
+  {
+    const kn=document.getElementById('k-netcost'), kns=document.getElementById('k-netcost-sub');
+    const active=s.active||0;
+    const netTotal=Math.max((s.carCost||0)-(s.allow||0), 0);   // out-of-pocket after reimbursement, floored at 0
+    const netMonthly=active>0 ? netTotal/active : 0;
+    const grossMonthly=active>0 ? (s.carCost||0)/active : 0;
+    if(kn){
+      kn.innerHTML = (active>0?fmt(netMonthly,0):'–') + `<span class="unit">${t('unitNis')}${t('perMonthShort')}</span>`;
+      if(kns){
+        const allowM = active>0 ? (s.allow||0)/active : 0;
+        if((s.allow||0)>0) kns.textContent = t('netCostSub')(fmt(grossMonthly,0), fmt(allowM,0));
+        else kns.textContent = t('netCostNoAllow');
+      }
+    }
+  }
+  const kb=document.getElementById('k-balance'), kbs=document.getElementById('k-balance-sub');
+  if(kb){
+    const allow=Number(DB.allowance)||0;
+    if(allow<=0){ kb.className='val'; kb.innerHTML='–'; if(kbs) kbs.textContent=t('balNone'); }
+    else{
+      const bal=s.balance; const sign=bal>=0?'+':'−'; const abs=fmt(Math.abs(bal),0);
+      kb.className='val '+(bal>=0?'pos':'neg');
+      kb.innerHTML=`${sign}${abs}<span class="unit">${t('unitNis')}</span>`;
+      if(kbs) kbs.textContent=t('balSub')(fmt(s.allow,0),fmt(s.carCost,0))+' · '+(bal>=0?t('balSurplus')(abs):t('balDeficit')(abs));
+    }
+  }
+  // loan KPI
+  const kl=document.getElementById('kpi-loan'), klv=document.getElementById('k-loan'), kls=document.getElementById('k-loan-sub');
+  if(kl){
+    if(DB.loan && DB.loan.enabled && (DB.prefs?DB.prefs.showLoan!==false:true)){
+      kl.style.display='block';
+      const amt=Number(DB.loan.amount)||0, paid=loanPaidTotal(), left=Math.max(amt-paid,0);
+      const n=loanPaymentsCount(), tt=Number(DB.loan.terms)||0;
+      if(klv) klv.innerHTML=`${fmt(left,0)}<span class="unit">${t('unitNis')}</span>`;
+      if(kls) kls.textContent=t('loanPaysLabel')(n,tt)+' · '+t('loanSub')(fmt(paid,0),fmt(amt,0),fmt(left,0))+' · '+t('loanInterest')(fmt(loanInterestTotal(),0));
+    }else{ kl.style.display='none'; }
+  }
+  const cats=md.map(r=>r.name.length>4?r.name.slice(0,3):r.name);
+  const base={chart:{backgroundColor:'transparent',spacing:[6,4,4,4]},title:{text:null},credits:{enabled:false},
+    legend:{enabled:false},xAxis:{categories:cats,labels:{style:{fontSize:'9px'}}},
+    accessibility:{enabled:false},plotOptions:{series:{animation:{duration:400}}}};
+  try{
+    // helpers for monthly vs cumulative display
+    const cv=(key)=>((DB.prefs&&DB.prefs.chartViews&&DB.prefs.chartViews[key])||'monthly');
+    const runSum=(arr)=>{ let s=0; return arr.map(v=>{ if(v==null) return null; s+=v; return +s.toFixed(0); }); };
+    const markSeg=(key)=>document.querySelectorAll('#seg-'+key+' button').forEach(b=>b.classList.toggle('active', b.getAttribute('data-mv')===cv(key)));
+    const colSeries=(data,color,cum)=> cum
+      ? [{type:'area',data,color,fillOpacity:0.15,marker:{radius:3},dataLabels:{enabled:true,format:'{point.y:,.0f}',style:{fontSize:'9px'}}}]
+      : [{type:'column',data,color,borderRadius:4,dataLabels:{enabled:true,format:'{point.y:,.0f}',style:{fontSize:'9px'}}}];
+
+    // ק"מ
+    markSeg('km');
+    { const monthly=md.map(r=>r.km); const cum=cv('km')==='cumulative';
+      Highcharts.chart('c-km',{...base,yAxis:{title:{text:null}},series:colSeries(cum?runSum(monthly):monthly,'#1F4E78',cum)}); }
+    // עלות דלק
+    markSeg('fuel');
+    { const monthly=md.map(r=>r.fuel?+r.fuel.toFixed(0):null); const cum=cv('fuel')==='cumulative';
+      Highcharts.chart('c-fuel',{...base,yAxis:{title:{text:null}},series:colSeries(cum?runSum(monthly):monthly,'#C8102E',cum)}); }
+    // fuel price per liter over time (avg per month = total fuel cost / total liters)
+    { const ppl=md.map(r=>(r.fuel&&r.liters)?+(r.fuel/r.liters).toFixed(2):null);
+      Highcharts.chart('c-ppl',{...base,yAxis:{title:{text:null}},
+        tooltip:{valueSuffix:' '+t('perL'),valueDecimals:2},
+        series:[{type:'line',data:ppl,color:'#e67e22',lineWidth:3,marker:{radius:3},connectNulls:true,
+          dataLabels:{enabled:true,format:'{point.y:.2f}',style:{fontSize:'9px'}}}]}); }
+    Highcharts.chart('c-cons',{...base,yAxis:{title:{text:null}},legend:{enabled:true,itemStyle:{fontSize:'10px'}},
+      series:[
+        {type:'line',name:t('serMonthly'),data:md.map(r=>r.cons?+r.cons.toFixed(1):null),color:'#2E8B8B',marker:{radius:3}},
+        {type:'line',name:t('serCum'),data:cumCons(selYear),color:'#1F4E78',lineWidth:3,
+         dataLabels:{enabled:true,format:'{point.y:.1f}',style:{fontSize:'9px'}}}
+      ]});
+    // total cost per month (fuel + maintenance)
+    const totals=md.map(r=>{ const mm=monthMaint(selYear,r.m); const ml=monthLoan(selYear,r.m); const tot=monthCarCost(selYear,r.m); return (r.fuel||mm>0||ml>0)?+tot.toFixed(0):null; });
+    markSeg('total');
+    { const cum=cv('total')==='cumulative';
+      Highcharts.chart('c-total',{...base,yAxis:{title:{text:null}},series:colSeries(cum?runSum(totals):totals,'#8e44ad',cum)}); }
+    // monthly balance (allowance - total cost); green if >=0 else red
+    const allow=Number(DB.allowance)||0;
+    const bals=md.map(r=>{ const mm=monthMaint(selYear,r.m); const ml=monthLoan(selYear,r.m); const cost=monthCarCost(selYear,r.m); const active=(r.km||r.fuel||mm>0||ml>0);
+      return (allow>0&&active)?+(allow-cost).toFixed(0):null; });
+    markSeg('bal');
+    { const cum=cv('bal')==='cumulative';
+      if(cum){ const cb=runSum(bals);
+        Highcharts.chart('c-bal',{...base,yAxis:{title:{text:null},plotLines:[{value:0,color:'#999',width:1}]},
+          series:[{type:'area',data:cb,color:'#1e8e3e',negativeColor:'#c0392b',fillOpacity:0.15,marker:{radius:3},
+            dataLabels:{enabled:true,format:'{point.y:,.0f}',style:{fontSize:'9px'}}}]});
+      }else{
+        Highcharts.chart('c-bal',{...base,yAxis:{title:{text:null},plotLines:[{value:0,color:'#999',width:1}]},
+          series:[{type:'column',data:bals.map(v=>v==null?null:({y:v,color:v>=0?'#1e8e3e':'#c0392b'})),borderRadius:4,
+            dataLabels:{enabled:true,format:'{point.y:,.0f}',style:{fontSize:'9px'}}}]});
+      } }
+    // loan status chart: principal / interest per month, per selected view
+    if(DB.loan && DB.loan.enabled){
+      const view=(DB.prefs&&DB.prefs.loanView)||'both';
+      // mark the active selector button
+      document.querySelectorAll('#loan-view-seg button').forEach(b=>b.classList.toggle('active', b.getAttribute('data-lv')===view));
+      const pr=loanPrincipalPerMonth();
+      const princ=md.map(r=>{ const paid=monthLoan(selYear,r.m); return paid>0?+Math.min(pr,paid).toFixed(0):null; });
+      const inter=md.map(r=>{ const paid=monthLoan(selYear,r.m); return paid>0?+monthLoanInterest(selYear,r.m).toFixed(0):null; });
+      let series;
+      if(view==='principal') series=[{type:'column',name:t('lvPrincipal'),data:princ,color:'#8e44ad',borderRadius:4,dataLabels:{enabled:true,format:'{point.y:,.0f}',style:{fontSize:'9px'}}}];
+      else if(view==='interest') series=[{type:'column',name:t('lvInterest'),data:inter,color:'#c0392b',borderRadius:4,dataLabels:{enabled:true,format:'{point.y:,.0f}',style:{fontSize:'9px'}}}];
+      else series=[
+        {type:'column',name:t('lvPrincipal'),data:princ,color:'#8e44ad'},
+        {type:'column',name:t('lvInterest'),data:inter,color:'#c0392b'}
+      ];
+      Highcharts.chart('c-loan',{...base,yAxis:{title:{text:null}},
+        legend:{enabled:view==='both',itemStyle:{fontSize:'10px'}},
+        plotOptions:{column:{stacking:view==='both'?'normal':undefined},series:{animation:{duration:400}}},
+        series});
+    }
+    // --- unified summary doughnut: yearly expense breakdown + net monthly cost in the center ---
+    {
+      const fuelY=s.fuel||0, maintY=s.maint||0, loanY=s.loanInc||0;
+      const totalY=fuelY+maintY+loanY;
+      const activeM=s.active||0;
+      const netMonthly=activeM>0 ? Math.max((s.carCost||0)-(s.allow||0),0)/activeM : 0;
+      const dark=(DB.prefs&&DB.prefs.dark);
+      const centerColor=dark?'#e7ebf2':'#172b4d';
+      const pieData=[
+        {name:t('kpiFuel'), y:fuelY, color:'#C8102E'},
+        {name:t('kpiMaint'), y:maintY, color:'#2E8B8B'},
+        {name:t('kpiLoan'), y:loanY, color:'#8e44ad'}
+      ].filter(d=>d.y>0);
+      const centerTxt = totalY>0
+        ? `<div style="text-align:center"><div style="font-size:11px;color:var(--muted)">${t('sumCenterLbl')}</div><div style="font-size:20px;font-weight:800;color:${centerColor}">${fmt(netMonthly,0)} ₪${t('perMonthShort')}</div></div>`
+        : `<div style="font-size:12px;color:var(--muted)">${t('sumNoData')}</div>`;
+      Highcharts.chart('c-summary',{
+        chart:{type:'pie',backgroundColor:'transparent',spacing:[6,4,4,4]},
+        title:{text:null}, credits:{enabled:false}, tooltip:{pointFormat:'{point.y:,.0f} ₪ ({point.percentage:.0f}%)'},
+        accessibility:{enabled:false},
+        plotOptions:{pie:{innerSize:'64%', dataLabels:{enabled:true, distance:12, format:'{point.name}', style:{fontSize:'10px',textOutline:'none'}}, borderWidth:2, borderColor:dark?'#1b2230':'#ffffff'}},
+        series:[{name:t('kpiFuel'), data:pieData}]
+      });
+      const foot=document.getElementById('summary-foot');
+      if(foot){ foot.innerHTML = totalY>0 ? t('sumFoot')(fmt(s.allow||0,0), fmt(s.carCost||0,0), fmt(s.balance||0,0)) : ''; }
+      // draw center text overlay
+      const ce=document.getElementById('c-summary');
+      if(ce){ let ov=ce.querySelector('.donut-center'); if(!ov){ ov=document.createElement('div'); ov.className='donut-center'; ov.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none'; ce.style.position='relative'; ce.appendChild(ov);} ov.innerHTML=centerTxt; }
+    }
+  }catch(e){ console.warn('chart render skipped:', e); }
+}
+
+function setLogView(which,v){ if(!DB.prefs.logView) DB.prefs.logView={}; DB.prefs.logView[which]=v; save(); (which==='fuel'?renderFuel:renderMaint)(); }
+function logView(which){ return (DB.prefs&&DB.prefs.logView&&DB.prefs.logView[which])||'full'; }
+function markLogSeg(which){ const id=which==='fuel'?'seg-fuelview':'seg-maintview'; const attr=which==='fuel'?'data-fv':'data-mv2';
+  document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('active', b.getAttribute(attr)===logView(which))); }
+function fuelRow(f){
+  const d=new Date(f.date), ds=fmtDate(f.date);
+  const ppl=(f.cost/f.liters);
+  return `<div class="row">
+    <button class="del" onclick="delFuel('${f.date}',${f.liters},${f.cost})"><i class="fa-solid fa-trash-can"></i></button>
+    <div style="flex:1;text-align:start">
+      <div class="d">${ds}</div>
+      <div class="meta">${f.liters.toLocaleString(lang==='he'?'he-IL':'en-US',{maximumFractionDigits:3})} ${t('liters')} · ${ppl.toFixed(2)} ${t('perL')}</div>
+    </div>
+    <div class="cost">${f.cost.toFixed(2)} ₪</div>
+  </div>`;
+}
+function renderFuel(){
+  const el=document.getElementById('fuel-list'); if(!el) return;
+  yearbar('yearbar-fuel', renderFuel); markLogSeg('fuel');
+  const ups=[...DB.fillups].filter(f=>new Date(f.date).getFullYear()===selYear).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!ups.length){ el.innerHTML=`<div class="empty">${lang==='he'?('אין תדלוקים בשנת '+selYear+'.<br>לחצו על + כדי להוסיף.'):('No fill-ups in '+selYear+'.<br>Tap + to add.')}</div>`; return; }
+  if(logView('fuel')==='month'){
+    let html='', curM=-1;
+    ups.forEach(f=>{ const m=new Date(f.date).getMonth();
+      if(m!==curM){ curM=m; html+=`<div class="log-mhead">${heMonths()[m]} ${selYear}</div>`; }
+      html+=fuelRow(f); });
+    el.innerHTML=html;
+  }else{
+    el.innerHTML=ups.map(fuelRow).join('');
+  }
+}
+
+function renderMonths(){
+  const body=document.getElementById('months-body'); if(!body) return;
+  yearbar('yearbar-months', renderMonths);
+  const md=monthData(selYear);
+  const allow=Number(DB.allowance)||0;
+  body.innerHTML=md.map(r=>{
+    const mMaint=monthMaint(selYear,r.m);
+    const cost=monthCarCost(selYear,r.m);
+    const active=(r.km||r.fuel||mMaint>0||monthLoan(selYear,r.m)>0);
+    let balCell='–';
+    if(allow>0 && active){
+      const b=allow-cost; const sign=b>=0?'+':'−';
+      balCell=`<span style="color:${b>=0?'#1e8e3e':'#c0392b'};font-weight:700">${sign}${fmt(Math.abs(b),0)}</span>`;
+    }
+    return `<tr onclick="editOdo(${selYear},${r.m})" style="cursor:pointer">
+      <td>${r.name}</td>
+      <td class="n">${r.km!=null?fmt(r.km):'–'}</td>
+      <td class="n">${r.fuel!=null?fmt(r.fuel,0):'–'}</td>
+      <td class="n">${balCell}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ---------- car comparison (all-time per car) ---------- */
+function carAllTime(data){
+  const d=data||{};
+  const fillups=d.fillups||[], maint=d.maintenance||[], odo=d.odometer||{}, C=d.car||{};
+  let fuel=0, liters=0;
+  fillups.forEach(f=>{ fuel+=Number(f.cost)||0; liters+=Number(f.liters)||0; });
+  let maintTot=0; maint.forEach(x=>{ maintTot+=Number(x.cost)||0; });
+  // total km = max odometer - starting odometer
+  let maxOdo=null; Object.keys(odo).forEach(k=>{ const v=Number(odo[k]); if(!isNaN(v)&&(maxOdo==null||v>maxOdo)) maxOdo=v; });
+  const startOdo=(C.startOdo!=null)?Number(C.startOdo):null;
+  const km=(maxOdo!=null&&startOdo!=null&&maxOdo>=startOdo)?(maxOdo-startOdo):null;
+  return { km, fuel, liters, maint:maintTot,
+           cons:(km&&liters)?km/liters:null,
+           cpk:(km&&(fuel+maintTot))?(fuel+maintTot)/km:null };
+}
+function renderCompare(){
+  const box=document.getElementById('compare-box'); if(!box) return;
+  const cars=(ROOT&&ROOT.cars)?ROOT.cars:[];
+  if(cars.length<2){ box.innerHTML=`<div class="cmp-empty">${t('cmpNeedTwo')}</div>`; return; }
+  const rows=cars.map(c=>({ label:carLabel(c), s:carAllTime(c.data) }));
+  const nis=t('unitNis');
+  // metric definitions: key, label, formatter, lowerIsBetter (for highlighting)
+  const num=(v,dec)=> (v==null? '–' : fmt(v,dec));
+  const metrics=[
+    {lbl:t('cmpKm'),    get:s=>s.km,    f:s=>num(s.km,0)+' '+t('unitKm'),      better:'high'},
+    {lbl:t('cmpFuel'),  get:s=>s.fuel,  f:s=>num(s.fuel,0)+nis,                better:'low'},
+    {lbl:t('cmpMaint'), get:s=>s.maint, f:s=>num(s.maint,0)+nis,               better:'low'},
+    {lbl:t('cmpCons'),  get:s=>s.cons,  f:s=>num(s.cons,1)+' '+t('unitKmL'),   better:'high'},
+    {lbl:t('cmpCpk'),   get:s=>s.cpk,   f:s=>num(s.cpk,2)+nis,                 better:'low'}
+  ];
+  let html='<table class="cmp"><thead><tr><th class="metric"></th>';
+  rows.forEach(r=>{ html+=`<th class="carcol">${r.label}</th>`; });
+  html+='</tr></thead><tbody>';
+  metrics.forEach(mt=>{
+    // find best index among defined values
+    let bestI=-1, bestV=null;
+    rows.forEach((r,i)=>{ const v=mt.get(r.s); if(v==null) return;
+      if(bestV==null || (mt.better==='low'? v<bestV : v>bestV)){ bestV=v; bestI=i; } });
+    html+=`<tr><td class="metric">${mt.lbl}</td>`;
+    rows.forEach((r,i)=>{ const hl=(i===bestI&&rows.length>1&&bestV!=null)?' style="color:#1e8e3e"':''; html+=`<td${hl}>${mt.f(r.s)}</td>`; });
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  box.innerHTML=html;
+}
+function renderLoanPayments(){
+  const wrap=document.getElementById('loan-pay-log'), list=document.getElementById('loan-pay-list');
+  if(!wrap||!list) return;
+  const pays=[...(DB.loanPayments||[])];
+  if(!(DB.loan&&DB.loan.enabled) || pays.length===0){ wrap.style.display='none'; list.innerHTML=''; return; }
+  wrap.style.display='block';
+  pays.sort((a,b)=>String(b.ym).localeCompare(String(a.ym)));
+  list.innerHTML=pays.map(pp=>{
+    const parts=String(pp.ym).split('-'); const mlabel=(parts.length>=2)?`${heMonths()[(parseInt(parts[1])||1)-1]} ${parts[0]}`:pp.ym;
+    const badge=pp.early?`<span class="lp-badge">${t('lpEarlyBadge')}</span>`:'';
+    const amtStr=String(pp.paid).replace(/[^0-9.]/g,'');
+    return `<div class="lp-row"><span class="lp-m">${mlabel}</span>${badge}<span class="lp-a">${fmt(pp.paid,0)} ₪</span>`+
+      `<button class="lp-del" onclick="delLoanPay('${pp.ym}','${amtStr}',${pp.early?1:0})"><i class="fa-solid fa-trash"></i></button></div>`;
+  }).join('');
+}
+function delLoanPay(ym, amt, early){
+  const paid=parseFloat(amt)||0;
+  if(!askConfirm(t('cDelLoanPay')(fmt(paid,0)))) return;
+  const i=(DB.loanPayments||[]).findIndex(p=>p.ym===ym && (Number(p.paid)||0)===paid && (p.early?1:0)===early);
+  if(i>-1){ DB.loanPayments.splice(i,1); save(); renderLoanPayments(); renderMore(); renderDash(); renderMonths(); toast(t('tLoanPayDel')); }
+}
+function renderMore(){
+  const el=document.getElementById('gs-status'); if(el) el.innerHTML = (store.get("yaris_gs_url")||"") ? t('gsConnected') : t('gsNot');
+  const ls=document.getElementById('loan-status'), row=document.getElementById('loan-toggle-row'), cb=document.getElementById('loanInclude');
+  if(ls){
+    if(DB.loan && DB.loan.enabled){
+      const amt=Number(DB.loan.amount)||0, paid=loanPaidTotal(), n=loanPaymentsCount(), tt=Number(DB.loan.terms)||0;
+      ls.textContent=t('loanStatusOn')(n,tt,fmt(paid,0),fmt(amt,0));
+      if(row) row.style.display='flex';
+      if(cb) cb.checked=DB.loan.includeInCost!==false;
+      const mw=document.getElementById('loan-mode-wrap');
+      if(mw) mw.style.display=(DB.loan.includeInCost!==false)?'block':'none';
+      const mode=(DB.loan.costMode==='full')?'full':'interest';
+      document.querySelectorAll('#loan-mode-seg button').forEach(b=>b.classList.toggle('active', b.getAttribute('data-cm')===mode));
+    }else{ ls.textContent=t('loanStatusNone'); if(row) row.style.display='none'; const mw=document.getElementById('loan-mode-wrap'); if(mw) mw.style.display='none'; }
+  }
+  renderChartPrefs();
+  try{ renderCompare(); }catch(e){}
+  try{ renderLoanPayments(); }catch(e){}
+}
+
+/* ---------- actions ---------- */
+function openFuel(){
+  const g=(id)=>document.getElementById(id);
+  g('fDate').value=new Date().toISOString().slice(0,10);
+  g('fLiters').value=""; g('fCost').value="";
+  document.getElementById('fuelModalBd').classList.add('show');
+}
+function closeFuelModal(){ document.getElementById('fuelModalBd').classList.remove('show'); }
+function saveFuelModal(){
+  const g=(id)=>document.getElementById(id);
+  const date=(g('fDate').value||"").trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast(t('pBadDate')); return; }
+  const liters=parseFloat(String(g('fLiters').value).replace(/[^0-9.]/g,""));
+  const cost=parseFloat(String(g('fCost').value).replace(/[^0-9.]/g,""));
+  if(!liters||!cost){ toast(t('tBadNum')); return; }
+  DB.fillups.push({date,liters,cost}); save(); selYear=new Date(date).getFullYear();
+  closeFuelModal(); toast(t('tFuelAdded')); nav('fuel');
+}
+function delFuel(date,liters,cost){
+  const d=new Date(date), ds=fmtDate(date);
+  if(!askConfirm(t('cDelFuel')(ds,liters,cost))) return;
+  const i=DB.fillups.findIndex(f=>f.date===date&&f.liters===liters&&f.cost===cost);
+  if(i>-1){ DB.fillups.splice(i,1); save(); renderFuel(); renderDash(); toast(t('tFuelDel')); }
+}
+
+function editOdo(y,m){
+  // open the odometer modal, prefilled for (y,m)
+  openOdoModal(y,m);
+}
+let ODO_CTX={y:null,m:null};
+function openOdoModal(y,m){
+  const g=(id)=>document.getElementById(id);
+  ODO_CTX={y:y||selYear, m:m||null};
+  // month dropdown
+  const sel=g('oMonth'); sel.innerHTML=heMonths().map((nm,idx)=>`<option value="${idx+1}">${nm} ${ODO_CTX.y}</option>`).join('');
+  sel.value=String(ODO_CTX.m||new Date().getMonth()+1);
+  odoModalSyncValue();
+  sel.onchange=odoModalSyncValue;
+  const ttl=g('odoModalTitle'); if(ttl) ttl.textContent=t('odoTitle')(heMonths()[(parseInt(sel.value)||1)-1], ODO_CTX.y);
+  document.getElementById('odoModalBd').classList.add('show');
+}
+function odoModalSyncValue(){
+  const g=(id)=>document.getElementById(id);
+  const m=parseInt(g('oMonth').value)||1;
+  const cur=DB.odometer[`${ODO_CTX.y}-${m}`];
+  g('oKm').value=(cur!=null?cur:"");
+  g('odoDelBtn').style.display=(cur!=null)?'inline-block':'none';
+  const ttl=g('odoModalTitle'); if(ttl) ttl.textContent=t('odoTitle')(heMonths()[m-1], ODO_CTX.y);
+}
+function closeOdoModal(){ document.getElementById('odoModalBd').classList.remove('show'); }
+function saveOdoModal(){
+  const g=(id)=>document.getElementById(id);
+  const m=parseInt(g('oMonth').value)||1;
+  const raw=String(g('oKm').value).replace(/[^0-9]/g,"");
+  if(raw===""){ toast(t('tBadNum')); return; }
+  const km=parseInt(raw); if(isNaN(km)){ toast(t('tBadNum')); return; }
+  DB.odometer[`${ODO_CTX.y}-${m}`]=km; save();
+  closeOdoModal(); toast(t('tOdoUpd')); renderMonths(); renderDash();
+}
+function deleteOdoFromModal(){
+  const m=parseInt(document.getElementById('oMonth').value)||1;
+  const key=`${ODO_CTX.y}-${m}`;
+  if(DB.odometer[key]==null) return;
+  if(!askConfirm(t('cOdoDelete')(heMonths()[m-1],ODO_CTX.y,DB.odometer[key]))) return;
+  delete DB.odometer[key]; save(); closeOdoModal(); toast(t('tOdoDel')); renderMonths(); renderDash();
+}
+function openOdo(){ openOdoModal(selYear, new Date().getMonth()+1); }
+
+/* ---------- export ---------- */
+function exportXlsx(){
+  save(); // ensure active car fresh in ROOT
+  const wb=XLSX.utils.book_new();
+  const cars=(ROOT&&ROOT.cars)?ROOT.cars:[];
+  const sheetName=(label,base)=>{ // Excel tab names max 31 chars, must be unique
+    let nm=(label? (label.slice(0,18)+" · "):"")+base; return nm.slice(0,31);
+  };
+  cars.forEach(c=>{
+    const lbl=carLabel(c), d=c.data;
+    const fu=[["תאריך/Date","ליטרים/Liters","עלות/Cost (₪)","מחיר לליטר/₪ per L"]];
+    [...(d.fillups||[])].sort((a,b)=>a.date.localeCompare(b.date)).forEach(f=>fu.push([f.date,f.liters,f.cost,f.liters?+(f.cost/f.liters).toFixed(2):""]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(fu),sheetName(lbl,"Fuel"));
+    const mt=[["תאריך/Date","קטגוריה/Category","תיאור/Description","עלות/Cost (₪)","שנתי/Annual"]];
+    [...(d.maintenance||[])].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>mt.push([x.date,x.cat||"",x.desc||"",x.cost,x.annual?"Y":""]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(mt),sheetName(lbl,"Maint"));
+    const C=d.car||{};
+    const ln=[["שדה/Field","ערך/Value"]];
+    // car details
+    ln.push(["יצרן/Make",C.make||""],["דגם/Model",C.model||""],["שנתון/Year",C.year||""],["מספר רכב/Plate",C.plate||""]);
+    ln.push(["תאריך קנייה/Purchase",C.startDate||""],["מד בקנייה/Start odo",C.startOdo||0]);
+    ln.push(["תוקף טסט/Test expiry",C.testDate||""],["תוקף ביטוח/Insurance expiry",C.insuranceDate||""]);
+    ln.push(["מרווח טיפול/Service interval",C.serviceInterval||0],["טיפול אחרון/Last service",C.lastServiceOdo||0],["יעד טיפול/Next service",C.nextServiceOdo||0],["יעד ידני/Manual target",C.serviceManual?"Y":""]);
+    ln.push(["",""]);
+    if(d.loan){ ln.push(
+      ["סכום הלוואה/Loan amount",d.loan.amount||0],
+      ["תשלומים/Terms",d.loan.terms||0],
+      ["ריבית שנתית %/Annual rate",d.loan.rate||0],
+      ["חודש ראשון/First month",d.loan.firstMonth||""],
+      ["יום גבייה/Collection day",d.loan.collectionDay||15],
+      ["כלול בעלות/Include in cost",d.loan.includeInCost?"Y":""],
+      ["מסלול/Cost mode",d.loan.costMode||"interest"]); }
+    ln.push(["allowance החזר נסיעה",d.allowance||0],["",""],["תשלום חודש/Month","שולם/Paid (₪)","פירעון מוקדם/Early"]);
+    [...(d.loanPayments||[])].sort((a,b)=>String(a.ym).localeCompare(String(b.ym))).forEach(p=>ln.push([p.ym,p.paid,p.early?"Y":""]));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(ln),sheetName(lbl,"Info"));
+  });
+  XLSX.writeFile(wb, backupFileName('xlsx')); toast(lang==='he'?"הקובץ יורד ✓":"Downloading ✓");
+}
+function exportPdf(){
+  save();
+  const y=selYear;
+  const s=yearSummary(y), md=monthData(y);
+  const car=(DB.car||{});
+  const carName=(((car.model||'')+' '+(car.year||'')).trim())||car.name||'';
+  const nis=t('unitNis'), isHe=(lang==='he');
+  const esc=(x)=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const n0=(v)=>(v==null?'–':fmt(v,0)), n1=(v)=>(v==null?'–':fmt(v,1)), n2=(v)=>(v==null?'–':fmt(v,2));
+  // monthly rows (only months with any activity)
+  let rowsHtml='';
+  md.forEach(r=>{
+    const mMaint=monthMaint(y,r.m), mTot=monthCarCost(y,r.m);
+    const active=(r.km||r.fuel||mMaint>0);
+    if(!active) return;
+    rowsHtml+=`<tr><td class="mn">${esc(r.name)}</td><td>${n0(r.km)}</td><td>${n0(r.fuel)}</td><td>${n0(mMaint)}</td><td class="tot">${n0(mTot)}</td></tr>`;
+  });
+  const kpi=(label,val)=>`<div class="kpi"><div class="kl">${esc(label)}</div><div class="kv">${val}</div></div>`;
+  const todayStr2=fmtDate(new Date());
+  // loan section (only if a loan exists) — yearly paid / principal / interest
+  let loanHtml='';
+  if(DB.loan && DB.loan.enabled){
+    let yPaid=0, yInt=0;
+    for(let mm=1;mm<=12;mm++){ yPaid+=monthLoan(y,mm); yInt+=monthLoanInterest(y,mm); }
+    const yPrinc=Math.max(yPaid-yInt,0);
+    const amt=Number(DB.loan.amount)||0, terms=Number(DB.loan.terms)||0;
+    const paidAll=loanPaidTotal(), left=Math.max(amt-paidAll,0);
+    const modeTxt = (DB.loan.costMode==='full') ? t('lvBoth') : t('pdfLoanModeInterest');
+    const lrow=(label,val)=>`<tr><td class="mn">${esc(label)}</td><td class="tot">${val}</td></tr>`;
+    loanHtml = `<h2>${esc(t('pdfLoanTitle'))}</h2>`+
+      `<table class="loan"><tbody>`+
+      lrow(t('pdfLoanAmount'), n0(amt)+nis+(terms?(' · '+terms+' '+t('pdfLoanTerms')):''))+
+      ((Number(DB.loan.rate)||0)>0 ? lrow(t('pdfLoanRate'), fmt(DB.loan.rate,2)+'%')+lrow(t('pdfLoanExpMonthly'), n0(monthlyPayment(amt,terms,DB.loan.rate))+nis) : '')+
+      lrow(t('pdfLoanPaidYear'), n0(yPaid)+nis)+
+      lrow(t('pdfLoanPrincYear'), n0(yPrinc)+nis)+
+      lrow(t('pdfLoanIntYear'), n0(yInt)+nis)+
+      lrow(t('pdfLoanLeft'), n0(left)+nis)+
+      lrow(t('pdfLoanMode'), esc(modeTxt))+
+      `</tbody></table>`;
+  }
+  const dir=isHe?'rtl':'ltr';
+  const html=`<!DOCTYPE html><html lang="${isHe?'he':'en'}" dir="${dir}"><head><meta charset="UTF-8">
+  <title>${esc(t('pdfTitle'))} ${y}${carName?(' · '+esc(carName)):''}</title>
+  <style>
+    *{box-sizing:border-box} body{font-family:-apple-system,'Segoe UI',Roboto,'Heebo',Arial,sans-serif;color:#172b4d;margin:0;padding:28px}
+    .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #C8102E;padding-bottom:14px;margin-bottom:20px}
+    .hd h1{margin:0;font-size:24px;color:#C8102E} .hd .meta{font-size:12px;color:#6b778c;text-align:${isHe?'left':'right'}}
+    .sub{font-size:15px;font-weight:700;margin:0 0 4px} .muted{color:#6b778c;font-size:12px}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 24px}
+    .kpi{border:1px solid #e3e6ea;border-radius:12px;padding:14px}
+    .kpi .kl{font-size:11px;color:#6b778c;font-weight:600} .kpi .kv{font-size:20px;font-weight:800;margin-top:6px;color:#1F4E78}
+    h2{font-size:16px;margin:24px 0 10px;color:#172b4d}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th{background:#1F4E78;color:#fff;padding:8px 10px;text-align:${isHe?'right':'left'};font-weight:700}
+    td{padding:7px 10px;border-bottom:1px solid #e3e6ea;text-align:${isHe?'right':'left'}}
+    td.mn{font-weight:700} td.tot{font-weight:800;color:#C8102E}
+    tr:nth-child(even) td{background:#f7f8fa}
+    tfoot td{border-top:2px solid #1F4E78;font-weight:800;background:#eef2f7}
+    .hint{margin-top:22px;font-size:11px;color:#6b778c;text-align:center}
+    @media print{ body{padding:0} .hint{display:none} @page{margin:14mm} }
+  </style></head><body>
+  <div class="hd"><div><h1>${esc(t('pdfTitle'))}</h1><div class="sub">${carName?esc(carName):'MyCar Tracker'}</div><div class="muted">${esc(t('pdfYear'))}: ${y}</div></div>
+    <div class="meta">MyCar Tracker<br>${esc(t('pdfGenerated'))}: ${todayStr2}</div></div>
+  <div class="kpis">
+    ${kpi(t('pdfKmTot'), n0(s.km)+' '+t('unitKm'))}
+    ${kpi(t('pdfFuelTot'), n0(s.fuel)+nis)}
+    ${kpi(t('pdfMaintTot'), n0(s.maint)+nis)}
+    ${kpi(t('pdfConsAvg'), n1(s.cons)+' '+t('unitKmL'))}
+    ${kpi(t('pdfCpk'), n2(s.cpk)+nis)}
+    ${kpi(t('pdfTrueCpk'), n2(s.trueCpk)+nis)}
+    ${kpi(t('pdfTotalCost'), n0(s.carCost)+nis)}
+  </div>
+  <h2>${esc(t('pdfMonthly'))}</h2>
+  <table><thead><tr><th>${esc(t('pdfColMonth'))}</th><th>${esc(t('pdfColKm'))}</th><th>${esc(t('pdfColFuel'))}</th><th>${esc(t('pdfColMaint'))}</th><th>${esc(t('pdfColTotal'))}</th></tr></thead>
+  <tbody>${rowsHtml||('<tr><td colspan=5 style="text-align:center;color:#6b778c">–</td></tr>')}</tbody>
+  <tfoot><tr><td>${esc(t('pdfTotalRow'))}</td><td>${n0(s.km)}</td><td>${n0(s.fuel)}</td><td>${n0(s.maint)}</td><td>${n0(s.carCost)}</td></tr></tfoot>
+  </table>
+  ${loanHtml}
+  <div class="hint">${esc(t('pdfPrintHint'))}</div>
+  <script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script>
+  </body></html>`;
+  const w=window.open('','_blank');
+  if(!w){ toast(isHe?'אפשרו חלונות קופצים':'Please allow pop-ups'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+  toast(isHe?'מכין דו"ח PDF …':'Preparing PDF …');
+}
+function backupFileName(ext){
+  // MyCar + MMDDYYYY + time (device's own 12h/24h format), no separators
+  const d=new Date();
+  const mm=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0'), yyyy=d.getFullYear();
+  let time;
+  try{ time=d.toLocaleTimeString(); }catch(e){ time=d.getHours()+':'+d.getMinutes()+':'+d.getSeconds(); }
+  // remove spaces and ':' entirely; keep AM/PM letters
+  time=time.replace(/\s+/g,'').replace(/:/g,'');
+  return `MyCar${mm}${dd}${yyyy}${time}.${ext}`;
+}
+function exportJson(){
+  save();
+  const payload={ jsonBackup:true, cars:(ROOT&&ROOT.cars?ROOT.cars:[]), prefs:(ROOT?ROOT.prefs:{}) };
+  const url=gsUrl();
+  if(url){
+    toast(t('tJsonUploading'));
+    fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+      .then(()=>showResult(true,t('tJsonDriveOk'))).catch(()=>showResult(false,t('gsErrMsg')));
+  }else{
+    const blob=new Blob([JSON.stringify({cars:(ROOT?ROOT.cars:[]),prefs:(ROOT?ROOT.prefs:{})},null,2)],{type:"application/json"});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=backupFileName('json'); a.click(); toast(t('tBackup'));
+  }
+}
+function importJson(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{
+    const obj=JSON.parse(r.result);
+    if(obj && Array.isArray(obj.cars)){
+      ROOT.cars=obj.cars.map((c,ix)=>({id:c.id||('car_'+Date.now()+'_'+ix), data:normalizeCarData(c.data||c)}));
+      if(obj.prefs) ROOT.prefs=normalizePrefs(obj.prefs);
+      ROOT.activeId=ROOT.cars[0].id; DB=ROOT.cars[0].data; DB.prefs=ROOT.prefs;
+      store.set(KEY, JSON.stringify({cars:ROOT.cars,activeId:ROOT.activeId,prefs:ROOT.prefs}));
+      selYear=displayYears()[0]; toast(t('tRestored')); applyLang();
+    }else{ // legacy flat DB -> active car
+      const d=normalizeCarData(obj); d.prefs=ROOT.prefs; DB.fillups=d.fillups; DB.maintenance=d.maintenance; DB.odometer=d.odometer; DB.allowance=d.allowance; DB.loan=d.loan; DB.loanPayments=d.loanPayments; DB.car=d.car; save(); toast(t('tRestored')); nav('dash');
+    }
+  }catch(x){ toast(t('tBadFile')); } }; r.readAsText(f); }
+function resetAll(){
+  const n=DB.fillups.length;
+  if(!askConfirm(t('cReset')(n))) return;
+  if(askConfirm(t('cResetBackup'))){ exportJson(); toast(t('tResetBackup')); return; }
+  const typed=askPrompt(t('pResetType')); if(typed===null) return;
+  if(typed.trim()!==t('resetWord')){ toast(t('tResetCancel')); return; }
+  DB=JSON.parse(JSON.stringify(SEED)); save(); toast(t('tResetDone')); nav('dash');
+}
+
+/* ---------- Google Sheets sync ---------- */
+const GS_KEY="yaris_gs_url_clean";
+function gsUrl(){ return store.get(GS_KEY)||""; }
+function setupGS(){
+  const cur=gsUrl(); const u=askPrompt(t('pGsUrl'),cur); if(u===null) return;
+  if(u && !/^https:\/\/.+\/exec$/.test(u.trim())){ toast(t('tGsBad')); return; }
+  store.set(GS_KEY,u.trim()); toast(u.trim()?t('tGsSaved'):t('tGsCleared')); renderMore();
+}
+async function pushGS(){
+  const url=gsUrl();
+  if(!url){ showResult(false, t('gsErrNotConnected')); return; }
+  save();  // make sure the active car's latest edits are in ROOT
+  toast(t('tGsSending'));
+  // send every car as a labelled bundle; the Apps Script creates per-car tabs
+  const payload={ multi:true, cars:(ROOT&&ROOT.cars?ROOT.cars:[]).map(c=>({
+    label: carLabel(c),
+    fillups: c.data.fillups, odometer: c.data.odometer, maintenance: c.data.maintenance,
+    allowance: c.data.allowance, loan: c.data.loan, loanPayments: c.data.loanPayments
+  })) };
+  try{
+    await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload)});
+    showResult(true, t('gsOkMsg'));
+  }catch(err){
+    showResult(false, t('gsErrMsg'));
+  }
+}
+async function pullGS(){
+  const url=gsUrl(); if(!url){ toast(t('tGsFirst')); setupGS(); return; }
+  if(!askConfirm(t('cPull'))) return;
+  toast(t('tPulling'));
+  try{ const res=await fetch(url,{method:"GET"}); const data=await res.json();
+    const mkCar=(o)=>({
+      fillups:Array.isArray(o.fillups)?o.fillups.filter(f=>f.date&&f.liters&&f.cost):[],
+      odometer:(o.odometer&&typeof o.odometer==='object')?o.odometer:{},
+      maintenance:Array.isArray(o.maintenance)?o.maintenance:[],
+      allowance:(typeof o.allowance==='number')?o.allowance:0,
+      loan:(o.loan&&typeof o.loan==='object')?o.loan:{enabled:false,amount:0,terms:0,firstMonth:"",includeInCost:true,costMode:"interest"},
+      loanPayments:Array.isArray(o.loanPayments)?o.loanPayments:[],
+      car:(o.car&&typeof o.car==='object')?o.car:{make:"",model:"",trim:"",year:"",plate:"",name:o.label||"",startDate:"2026-01-01",startOdo:0,used:false}
+    });
+    if(data && data.multi && Array.isArray(data.cars)){
+      // multi-car restore -> rebuild ROOT from all cars
+      const cars=data.cars.map((o,idx)=>({ id:'car_'+Date.now()+'_'+idx, data:normalizeCarData(mkCar(o)) }));
+      if(cars.length){ ROOT.cars=cars; ROOT.activeId=cars[0].id; DB=cars[0].data; DB.prefs=ROOT.prefs;
+        store.set(KEY, JSON.stringify({cars:ROOT.cars, activeId:ROOT.activeId, prefs:ROOT.prefs}));
+        selYear=displayYears()[0]; toast(t('tPulled')); applyLang(); return; }
+      toast(t('tPullBad')); return;
+    }
+    if(data && Array.isArray(data.fillups)){ // legacy single-car response -> into active car
+      const d=normalizeCarData(mkCar(data)); d.car=DB.car; // keep current car identity
+      DB.fillups=d.fillups; DB.odometer=d.odometer; DB.maintenance=d.maintenance; DB.allowance=d.allowance; DB.loan=d.loan; DB.loanPayments=d.loanPayments;
+      save(); toast(t('tPulled')); nav('dash'); return;
+    }
+    toast(t('tPullBad'));
+  }catch(err){ toast(t('tPullErr')); }
+}
+
+/* ---------- maintenance ---------- */
+function maintRow(x){
+  const d=new Date(x.date), ds=fmtDate(x.date);
+  const desc=x.desc?` · ${x.desc}`:"";
+  const tag = x.annual ? ` <span style="background:var(--teal);color:#fff;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:700">${t('annualTag')}</span>` : "";
+  const sub = x.annual ? `${ds}${desc} · ${t('perMonth')(( Number(x.cost)/12).toFixed(0))}` : `${ds}${desc}`;
+  return `<div class="row">
+    <button class="del" onclick="delMaint('${x.date}','${(x.cat||'').replace(/'/g,'')}','${(x.desc||'').replace(/'/g,'')}',${x.cost})"><i class="fa-solid fa-trash-can"></i></button>
+    <div style="flex:1;text-align:start">
+      <div class="d">${x.cat||''}${tag}</div>
+      <div class="meta">${sub}</div>
+    </div>
+    <div class="cost">${Number(x.cost).toFixed(2)} ₪</div>
+  </div>`;
+}
+function renderMaint(){
+  const el=document.getElementById('maint-list'); if(!el) return;
+  yearbar('yearbar-maint', renderMaint); markLogSeg('maint');
+  const items=[...(DB.maintenance||[])].filter(x=>new Date(x.date).getFullYear()===selYear).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!items.length){ el.innerHTML=`<div class="empty">${lang==='he'?('אין הוצאות תחזוקה בשנת '+selYear+'.<br>הקישו על + להוספה.'):('No maintenance expenses in '+selYear+'.<br>Tap + to add.')}</div>`; return; }
+  if(logView('maint')==='month'){
+    let html='', curM=-1;
+    items.forEach(x=>{ const m=new Date(x.date).getMonth();
+      if(m!==curM){ curM=m; html+=`<div class="log-mhead">${heMonths()[m]} ${selYear}</div>`; }
+      html+=maintRow(x); });
+    el.innerHTML=html;
+  }else{
+    el.innerHTML=items.map(maintRow).join('');
+  }
+}
+function openMaint(){
+  const g=(id)=>document.getElementById(id);
+  g('mDate').value=new Date().toISOString().slice(0,10);
+  // populate category dropdown
+  const sel=g('mCat'); const cats=t('maintCats');
+  sel.innerHTML=cats.map((c,idx)=>`<option value="${idx}">${c}</option>`).join('');
+  g('mOther').value=""; g('mOtherWrap').style.display='none';
+  g('mDesc').value=""; g('mCost').value=""; g('mAnnual').checked=false; try{ setMaintAnnual(false); }catch(e){}
+  document.getElementById('maintModalBd').classList.add('show');
+}
+function setMaintAnnual(v){
+  const cb=document.getElementById('mAnnual'); if(cb) cb.checked=!!v;
+  document.querySelectorAll('#mAnnualSeg button').forEach(b=>b.classList.toggle('active', b.getAttribute('data-ann')===(v?'1':'0')));
+}
+function maintCatChange(){
+  const sel=document.getElementById('mCat'); const cats=t('maintCats');
+  const isOther=(parseInt(sel.value)===cats.length-1);  // last = "Other"
+  document.getElementById('mOtherWrap').style.display=isOther?'block':'none';
+  // auto-suggest spreading over 12 months for typically-annual items (test / license fee / insurance = first 3)
+  const idx=parseInt(sel.value);
+  if(!isNaN(idx) && idx<=2){ setMaintAnnual(true); } 
+}
+function closeMaintModal(){ document.getElementById('maintModalBd').classList.remove('show'); }
+function saveMaintModal(){
+  const g=(id)=>document.getElementById(id);
+  const date=(g('mDate').value||"").trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast(t('pBadDate')); return; }
+  const cats=t('maintCats'); const ci=parseInt(g('mCat').value);
+  let cat=(ci>=0&&ci<cats.length)?cats[ci]:cats[cats.length-1];
+  if(ci===cats.length-1){ const o=(g('mOther').value||"").trim(); if(o) cat=o; }
+  const desc=(g('mDesc').value||"").trim();
+  const cost=parseFloat(String(g('mCost').value).replace(/[^0-9.]/g,""));
+  if(!cost){ toast(t('tBadNum')); return; }
+  const annual=g('mAnnual').checked;
+  DB.maintenance.push({date,cat,desc,cost,annual}); save(); selYear=new Date(date).getFullYear();
+  closeMaintModal(); toast(t('tMaintAdded')); nav('maint'); renderDash();
+}
+function delMaint(date,cat,desc,cost){
+  const d=new Date(date), ds=fmtDate(date);
+  if(!askConfirm(t('cDelMaint')(ds,cat,desc,cost))) return;
+  const i=(DB.maintenance||[]).findIndex(x=>x.date===date&&Number(x.cost)===Number(cost)&&(x.cat||'')===cat&&(x.desc||'')===desc);
+  if(i>-1){ DB.maintenance.splice(i,1); save(); renderMaint(); renderDash(); toast(t('tMaintDel')); }
+}
+
+/* ---------- travel allowance ---------- */
+function openAllowance(){
+  const cur=Number(DB.allowance)||0;
+  document.getElementById('aAmount').value=cur?cur:"";
+  document.getElementById('allowModalBd').classList.add('show');
+}
+function closeAllowModal(){ document.getElementById('allowModalBd').classList.remove('show'); }
+function saveAllowModal(){
+  const v=parseFloat(String(document.getElementById('aAmount').value).replace(/[^0-9.]/g,""));
+  DB.allowance=isNaN(v)?0:v; save(); closeAllowModal(); toast(t('tAllowSaved')); renderDash(); renderMonths();
+}
+
+/* ---------- car loan ---------- */
+function setupLoan(){
+  // prefill modal fields from current loan (cancel won't touch anything)
+  const L=DB.loan||{};
+  const en=document.getElementById('mLoanEnabled'); if(en) en.checked=!!L.enabled;
+  const a=document.getElementById('mLoanAmount'); if(a) a.value=L.amount||"";
+  const tm=document.getElementById('mLoanTerms'); if(tm) tm.value=L.terms||"";
+  const fm=document.getElementById('mLoanFirst'); if(fm) fm.value=(L.firstMonth||"").length>=7?L.firstMonth:(L.firstMonth?normMonth(L.firstMonth):"");
+  const inc=document.getElementById('mLoanInclude'); if(inc) inc.checked=L.includeInCost!==false;
+  const dy=document.getElementById('mLoanDay'); if(dy) dy.value=L.collectionDay||"";
+  const rt=document.getElementById('mLoanRate'); if(rt) rt.value=(L.rate!=null && L.rate!==0)?L.rate:"";
+  const hasEarly=(DB.loanPayments||[]).some(x=>x.early);
+  const etg=document.getElementById('mEarlyToggle'); if(etg) etg.checked=hasEarly;
+  const em=document.getElementById('mEarlyMonth'); if(em) em.value=new Date().toISOString().slice(0,7);
+  const ea=document.getElementById('mEarlyAmount'); if(ea) ea.value='';
+  loanModalToggle(); earlyToggle(); updateLoanPreview(); renderEarlyList();
+  document.getElementById('loanModalBd').classList.add('show');
+}
+// standard amortization: fixed monthly payment for principal P, n terms, annual rate% (0 => P/n)
+function monthlyPayment(amount, terms, annualRatePct){
+  const P=Number(amount)||0, n=Number(terms)||0, apr=Number(annualRatePct)||0;
+  if(P<=0 || n<=0) return 0;
+  if(apr<=0) return P/n;
+  const r=apr/12/100;
+  const factor=Math.pow(1+r, n);
+  return P*r*factor/(factor-1);
+}
+function updateLoanPreview(){
+  const el=document.getElementById('loanPreview'); if(!el) return;
+  const amount=parseFloat(String((document.getElementById('mLoanAmount')||{}).value||'').replace(/[^0-9.]/g,''))||0;
+  const terms=parseInt(String((document.getElementById('mLoanTerms')||{}).value||'').replace(/[^0-9]/g,''))||0;
+  const rate=parseFloat(String((document.getElementById('mLoanRate')||{}).value||'').replace(/[^0-9.]/g,''))||0;
+  if(!amount || !terms){ el.textContent=''; return; }
+  const m=monthlyPayment(amount, terms, rate);
+  const total=m*terms, interest=Math.max(total-amount,0);
+  el.innerHTML = t('loanPreviewTxt')(fmt(m,0), fmt(total,0), fmt(interest,0));
+}
+function normMonth(s){ const p=String(s).split('-'); return p.length>=2?`${p[0]}-${String(p[1]).padStart(2,'0')}`:s; }
+function earlyToggle(){
+  const tg=document.getElementById('mEarlyToggle'), f=document.getElementById('mEarlyFields');
+  if(f) f.style.display=(tg&&tg.checked)?'block':'none';
+}
+function addEarlyPay(){
+  const g=(id)=>document.getElementById(id);
+  if(!(DB.loan&&DB.loan.enabled)){ toast(t('tLoanFirst')); return; }
+  const ymRaw=(g('mEarlyMonth').value||'').trim();
+  if(!/^\d{4}-\d{1,2}$/.test(ymRaw)){ toast(t('pBadDate')); return; }
+  const parts=ymRaw.split('-'); const key=`${parseInt(parts[0])}-${parseInt(parts[1])}`;
+  const amt=parseFloat(String(g('mEarlyAmount').value).replace(/[^0-9.]/g,''))||0;
+  if(!amt){ toast(t('tBadNum')); return; }
+  DB.loanPayments.push({ym:key, paid:amt, early:true}); save();
+  g('mEarlyAmount').value='';
+  toast(t('tEarlySaved')); renderEarlyList(); renderDash(); renderMonths(); try{ renderLoanPayments(); }catch(e){}
+}
+function renderEarlyList(){
+  const box=document.getElementById('mEarlyList'); if(!box) return;
+  const early=[...(DB.loanPayments||[])].filter(x=>x.early);
+  if(!early.length){ box.innerHTML=''; return; }
+  early.sort((a,b)=>String(b.ym).localeCompare(String(a.ym)));
+  box.innerHTML=early.map(pp=>{
+    const parts=String(pp.ym).split('-'); const mlabel=(parts.length>=2)?`${heMonths()[(parseInt(parts[1])||1)-1]} ${parts[0]}`:pp.ym;
+    const amtStr=String(pp.paid).replace(/[^0-9.]/g,'');
+    return `<div class="lp-row"><span class="lp-m">${mlabel}</span><span class="lp-badge">${t('lpEarlyBadge')}</span><span class="lp-a">${fmt(pp.paid,0)} ₪</span>`+
+      `<button class="lp-del" onclick="delEarlyPay('${pp.ym}','${amtStr}')"><i class="fa-solid fa-trash"></i></button></div>`;
+  }).join('');
+}
+function delEarlyPay(ym, amt){
+  const paid=parseFloat(amt)||0;
+  if(!askConfirm(t('cDelLoanPay')(fmt(paid,0)))) return;
+  const i=(DB.loanPayments||[]).findIndex(p=>p.ym===ym && (Number(p.paid)||0)===paid && p.early);
+  if(i>-1){ DB.loanPayments.splice(i,1); save(); renderEarlyList(); renderDash(); renderMonths(); try{ renderLoanPayments(); }catch(e){} toast(t('tLoanPayDel')); }
+}
+function loanModalToggle(){
+  const en=document.getElementById('mLoanEnabled'), f=document.getElementById('mLoanFields');
+  if(f) f.style.display=(en&&en.checked)?'block':'none';
+}
+function closeLoanModal(){ document.getElementById('loanModalBd').classList.remove('show'); } // cancel: no data change
+function saveLoanModal(){
+  const enabled=document.getElementById('mLoanEnabled').checked;
+  if(!enabled){ DB.loan={enabled:false,amount:0,terms:0,firstMonth:"",includeInCost:true,costMode:"interest",collectionDay:15}; save(); closeLoanModal(); toast(t('tLoanRemoved')); renderMore(); renderDash(); return; }
+  const amount=parseFloat(String(document.getElementById('mLoanAmount').value).replace(/[^0-9.]/g,""));
+  const terms=parseInt(String(document.getElementById('mLoanTerms').value).replace(/[^0-9]/g,""));
+  const rate=parseFloat(String((document.getElementById('mLoanRate')||{}).value||'').replace(/[^0-9.]/g,""))||0;
+  const firstRaw=String(document.getElementById('mLoanFirst').value||"").trim();
+  if(!amount||!terms){ toast(t('tBadNum')); return; }
+  // normalize "YYYY-MM" from <input type=month> to "YYYY-M"
+  let first=firstRaw; const pm=firstRaw.split('-'); if(pm.length>=2) first=`${pm[0]}-${parseInt(pm[1])}`;
+  const includeInCost=document.getElementById('mLoanInclude').checked;
+  let cd=parseInt(String(document.getElementById('mLoanDay').value).replace(/[^0-9]/g,"")); if(isNaN(cd)||cd<1||cd>31) cd=15;
+  DB.loan={enabled:true, amount, terms, rate, firstMonth:first, includeInCost, costMode:(DB.loan&&DB.loan.costMode)||"interest", collectionDay:cd};
+  save(); closeLoanModal(); toast(t('tLoanSaved')); renderMore(); renderDash();
+}
+function toggleLoanInclude(){
+  const cb=document.getElementById('loanInclude'); if(!cb||!DB.loan) return;
+  DB.loan.includeInCost=cb.checked; save(); renderMore(); renderDash(); renderMonths();
+}
+function setLoanCostMode(m){ if(!DB.loan) return; DB.loan.costMode=m; save(); renderMore(); renderDash(); renderMonths(); }
+function openLoanPayment(){
+  if(!DB.loan||!DB.loan.enabled){ toast(t('tLoanFirst')); nav('more'); return; }
+  const g=(id)=>document.getElementById(id);
+  g('lpMonth').value=new Date().toISOString().slice(0,7);
+  g('lpAmount').value="";
+  document.getElementById('loanPayModalBd').classList.add('show');
+}
+function closeLoanPayModal(){ document.getElementById('loanPayModalBd').classList.remove('show'); }
+function saveLoanPayModal(){
+  const g=(id)=>document.getElementById(id);
+  const ym=(g('lpMonth').value||"").trim();
+  if(!/^\d{4}-\d{1,2}$/.test(ym)){ toast(t('pBadDate')); return; }
+  const parts=ym.split('-'); const key=`${parseInt(parts[0])}-${parseInt(parts[1])}`;
+  const paid=parseFloat(String(g('lpAmount').value).replace(/[^0-9.]/g,""));
+  if(!paid){ toast(t('tBadNum')); return; }
+  DB.loanPayments.push({ym:key, paid}); save(); closeLoanPayModal(); toast(t('tLoanPaySaved')); renderDash(); renderMonths();
+}
+
+/* ---------- display preferences ---------- */
+const CHART_KEYS=[["summary","chartSummary"],["km","chartKm"],["fuel","chartFuel"],["ppl","chartPpl"],["cons","chartCons"],["total","chartTotal"],["bal","chartBal"],["loan","chartLoan"]];
+function togglePref(which,val){
+  if(which==='showLoan'){ DB.prefs.showLoan=val; }
+  else if(which==='showOdo'){ DB.prefs.showOdo=val; }
+  else if(which==='dark'){ DB.prefs.dark=val; applyDark(); }
+  else if(which==='showTrue'){ DB.prefs.showTrue=val; }
+  else if(which==='showForecast'){ DB.prefs.showForecast=val; }
+  else if(which==='showSub'){ DB.prefs.showSub=val; applyLang(); }
+  else if(which==='showRenew'){ DB.prefs.showRenew=val; }
+  else if(which==='showService'){ DB.prefs.showService=val; }
+  save(); renderDash();
+}
+function toggleChartPref(key,val){ DB.prefs.charts[key]=val; save(); renderDash(); }
+function setRenewDays(v){ let rd=parseInt(String(v).replace(/[^0-9]/g,'')); if(isNaN(rd)||rd<1||rd>365) rd=30; DB.prefs.renewDays=rd; save(); }
+function setLoanView(v){ DB.prefs.loanView=v; save(); renderDash(); }
+function setChartView(key,v){ if(!DB.prefs.chartViews) DB.prefs.chartViews={}; DB.prefs.chartViews[key]=v; save(); renderDash(); }
+function renderChartPrefs(){
+  const box=document.getElementById('chart-prefs'); if(!box) return;
+  box.innerHTML=CHART_KEYS.map(([k,tk])=>`<label class="toggle-row">
+    <span>${t(tk)}</span>
+    <input type="checkbox" ${DB.prefs.charts[k]?'checked':''} onchange="toggleChartPref('${k}',this.checked)">
+  </label>`).join('');
+  const sl=document.getElementById('prefShowLoan'); if(sl) sl.checked=DB.prefs.showLoan!==false;
+  const so=document.getElementById('prefShowOdo'); if(so) so.checked=DB.prefs.showOdo!==false;
+  const dk=document.getElementById('prefDark'); if(dk) dk.checked=!!DB.prefs.dark;
+  const st=document.getElementById('prefShowTrue'); if(st) st.checked=DB.prefs.showTrue!==false;
+  const sf=document.getElementById('prefShowForecast'); if(sf) sf.checked=DB.prefs.showForecast!==false;
+  const ss2=document.getElementById('prefShowSub'); if(ss2) ss2.checked=DB.prefs.showSub!==false;
+  const srr=document.getElementById('prefShowRenew'); if(srr) srr.checked=DB.prefs.showRenew!==false;
+  const srv=document.getElementById('prefShowService'); if(srv) srv.checked=DB.prefs.showService!==false;
+  const prd=document.getElementById('prefRenewDays'); if(prd) prd.value=(DB.prefs.renewDays||30);
+}
+
+/* ---------- FAB action sheet ---------- */
+function openSheet(){
+  const bd=document.getElementById('sheetBd'), sh=document.getElementById('sheet');
+  if(bd) bd.classList.add('show'); if(sh) sh.classList.add('show');
+}
+function closeSheet(){
+  const bd=document.getElementById('sheetBd'), sh=document.getElementById('sheet');
+  if(bd) bd.classList.remove('show'); if(sh) sh.classList.remove('show');
+}
+
+/* ---------- toast ---------- */
+let tT;
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(tT); tT=setTimeout(()=>el.classList.remove('show'),2000); }
+function showResult(ok, msg){
+  const bd=document.getElementById('resultModalBd'); if(!bd){ toast(msg); return; }
+  const ic=document.getElementById('resultIcon'), mg=document.getElementById('resultMsg');
+  if(ic) ic.textContent = ok?'✅':'⚠️';
+  if(mg) mg.textContent = msg;
+  bd.classList.add('show');
+}
+function closeResultModal(){ const bd=document.getElementById('resultModalBd'); if(bd) bd.classList.remove('show'); }
+
+/* ---------- in-app reminders (date-based, once per day) ---------- */
+function remSeen(key){ return store.get("rem_"+key)===todayStr(); }
+function remMark(key){ store.set("rem_"+key, todayStr()); }
+function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+// locale for date/time display: Hebrew UI => he-IL (DD/MM/YYYY + 24h), else device default
+function dtLocale(){ return (lang==='he') ? 'he-IL' : undefined; }
+// format a date for DISPLAY. In Hebrew: DD/MM/YYYY. In English: device locale.
+function fmtDate(input){
+  let d;
+  if(input instanceof Date){ d=input; }
+  else { const pp=String(input||'').split('-'); d = pp.length>=3 ? new Date(+pp[0],(+pp[1])-1,+pp[2]) : new Date(input); }
+  if(!d || isNaN(d.getTime())) return String(input||'');
+  try{ return d.toLocaleDateString(dtLocale(), {year:'numeric', month:'2-digit', day:'2-digit'}); }
+  catch(e){ return d.toLocaleDateString(); }
+}
+
+function checkReminders(){
+  const now=new Date();
+  const y=now.getFullYear(), m=now.getMonth()+1, day=now.getDate();
+  const lastDay=new Date(y, m, 0).getDate();   // last day of current month
+
+  // --- odometer reminder: last day of month, or the 1st (for previous month) ---
+  // target month for the odometer reading:
+  let odoY=y, odoM=m, isLastDay=(day===lastDay), isFirst=(day===1);
+  if(isFirst){ // on the 1st, remind for the PREVIOUS month
+    odoM=m-1; odoY=y; if(odoM===0){ odoM=12; odoY=y-1; }
+  }
+  if(isLastDay || isFirst){
+    const key=`odo-${odoY}-${odoM}`;
+    const already=DB.odometer && DB.odometer[`${odoY}-${odoM}`]!=null;
+    if(!already && !remSeen(key)){
+      remMark(key);
+      if(askConfirm(t('remOdo')(heMonths()[odoM-1]+' '+odoY))){ selYear=odoY; nav('months'); editOdo(odoY,odoM); }
+      return; // one reminder per open
+    }
+  }
+
+  // --- annual renewal reminder: during August, once per year, until a renewal is recorded for this August ---
+  if(m===8){
+    const key=`renew-${y}`;
+    // consider it "done" if any maintenance item dated in August of this year exists (insurance/test/license)
+    const doneThisAug=(DB.maintenance||[]).some(x=>{ const d=new Date(x.date); return d.getFullYear()===y && d.getMonth()+1===8; });
+    if(!doneThisAug && !remSeen(key)){
+      remMark(key);
+      if(askConfirm(t('remRenew')(y))){ nav('maint'); openMaint(); }
+      return;
+    }
+  }
+
+  // --- date-based renewal reminders: test (roadworthiness) & insurance, X days before expiry ---
+  if(DB.prefs && DB.prefs.showRenew!==false){
+    const lead=(DB.prefs && DB.prefs.renewDays)||30;
+    const C=DB.car||{};
+    const todayMid=new Date(y,m-1,day);
+    const parseD=(s)=>{ if(!s) return null; const pp=String(s).split('-'); if(pp.length<3) return null;
+      const dt=new Date(+pp[0], (+pp[1])-1, +pp[2]); return isNaN(dt.getTime())?null:dt; };
+    const daysUntil=(dt)=>Math.round((dt-todayMid)/86400000);
+    const items=[['test', C.testDate], ['ins', C.insuranceDate]];
+    for(const it of items){
+      const kind=it[0], ds=it[1];
+      const dt=parseD(ds); if(!dt) continue;
+      const left=daysUntil(dt);
+      if(left<=lead){
+        const key='renew-'+kind+'-'+ds;
+        if(!remSeen(key)){
+          remMark(key);
+          const msgFn = (kind==='test') ? t('remTest') : t('remIns');
+          if(askConfirm(msgFn(left, ds))){ nav('maint'); openMaint(); }
+          return;
+        }
+      }
+    }
+  }
+
+  // --- loan payment reminder: on/after the 15th, if no payment recorded for this month ---
+  if(DB.loan && DB.loan.enabled && day>=(DB.loan.collectionDay||15)){
+    const key=`loan-${y}-${m}`;
+    const paidThis=(DB.loanPayments||[]).some(p=>p.ym===`${y}-${m}`);
+    if(!paidThis && !remSeen(key)){
+      remMark(key);
+      if(askConfirm(t('remLoan')(heMonths()[m-1]+' '+y, (DB.loan.collectionDay||15)))){ openLoanPayment(); }
+      return;
+    }
+  }
+}
+
+/* ---------- multi-car management ---------- */
+function carLabel(c){ const cc=(c&&c.data&&c.data.car)||{}; const n=((cc.model||"")+" "+(cc.year||"")).trim()||cc.name||""; return n||"\u05e8\u05db\u05d1"; }
+function switchCar(id){
+  if(!ROOT) return;
+  save();                               // persist current car first
+  ROOT.activeId=id;
+  const active=ROOT.cars.find(c=>c.id===id); if(!active) return;
+  DB=active.data; DB.prefs=ROOT.prefs;   // point DB at the new car
+  store.set(KEY, JSON.stringify({cars:ROOT.cars, activeId:ROOT.activeId, prefs:ROOT.prefs}));
+  selYear=displayYears()[0];
+  closeCarMenu(); applyLang();
+}
+function addCar(){
+  // open the wizard in "add" mode (does not erase current data; creates a new car)
+  openWizard(true);
+}
+function toggleCarMenu(){
+  if(!ROOT || ROOT.cars.length<2) return;  // nothing to switch between
+  const m=document.getElementById('carMenu'); if(!m) return;
+  m.classList.toggle('show');
+  if(m.classList.contains('show')){
+    m.innerHTML=ROOT.cars.map(c=>`<button class="car-opt${c.id===ROOT.activeId?' active':''}" onclick="switchCar('${c.id}')">${carLabel(c)}</button>`).join('');
+  }
+}
+function closeCarMenu(){ const m=document.getElementById('carMenu'); if(m) m.classList.remove('show'); }
+
+/* ---------- license plate formatting ---------- */
+function formatPlate(inp){
+  let v=(inp.value||"").replace(/\D/g,"").slice(0,8);  // digits only, max 8
+  let out=v;
+  if(v.length<=7){ // 7-digit format 00-000-00
+    if(v.length>5) out=v.slice(0,2)+"-"+v.slice(2,5)+"-"+v.slice(5);
+    else if(v.length>2) out=v.slice(0,2)+"-"+v.slice(2);
+    else out=v;
+  }else{ // 8-digit format 000-00-000
+    out=v.slice(0,3)+"-"+v.slice(3,5)+"-"+v.slice(5);
+  }
+  inp.value=out;
+}
+
+/* ---------- onboarding wizard (manual only) ---------- */
+let WIZ_ADD=false;
+// service target: interval is the main input; target auto = currentOdo + interval unless manually overridden
+function toggleSvcAdv(ev){ if(ev) ev.preventDefault(); const b=document.getElementById('wzServiceAdv'); if(b) b.style.display=(b.style.display==='none'||!b.style.display)?'block':'none'; }
+function resetSvcTarget(){ const go=document.getElementById('wzServiceOdo'); if(go) go.value=''; toast(t('svcResetDone')); }
+function openWizard(addMode){
+  WIZ_ADD=!!addMode;
+  const C=addMode?{}:(DB.car||{});
+  const set=(id,val)=>{ const e=document.getElementById(id); if(e) e.value=val; };
+  set('wzMake', C.make||"");
+  set('wzModel', C.model||"");
+  set('wzTrim', C.trim||"");
+  set('wzYear', C.year||"");
+  set('wzPlate', C.plate||"");
+  set('wzDate', addMode? new Date().toISOString().slice(0,10) : (C.startDate||new Date().toISOString().slice(0,10)));
+  const u=document.getElementById('wzUsed'); if(u) u.checked=!!C.used;
+  set('wzOdo', (!addMode&&C.startOdo)?C.startOdo:"");
+  set('wzAllow', (!addMode&&DB.allowance)?DB.allowance:"");
+  set('wzTestDate', (!addMode&&C.testDate)?C.testDate:"");
+  set('wzInsDate', (!addMode&&C.insuranceDate)?C.insuranceDate:"");
+  set('wzServiceInterval', (!addMode&&C.serviceInterval)?C.serviceInterval:"");
+  set('wzServiceLast', (!addMode&&C.lastServiceOdo)?C.lastServiceOdo:"");
+  // only prefill the manual target field when the user previously set it manually
+  set('wzServiceOdo', (!addMode&&C.serviceManual&&C.nextServiceOdo)?C.nextServiceOdo:"");
+  { const adv=document.getElementById('wzServiceAdv'); if(adv) adv.style.display=(!addMode&&C.serviceManual)?'block':'none'; }
+  const hl=document.getElementById('wzHasLoan'); if(hl) hl.checked=(!addMode&&DB.loan&&DB.loan.enabled)?true:false;
+  const wd=document.getElementById('wzLoanDay'); if(wd) wd.value=(!addMode&&DB.loan&&DB.loan.collectionDay)?DB.loan.collectionDay:"";
+  const wla=document.getElementById('wzLoanAmount'); if(wla) wla.value=(!addMode&&DB.loan&&DB.loan.amount)?DB.loan.amount:"";
+  const wlt=document.getElementById('wzLoanTerms'); if(wlt) wlt.value=(!addMode&&DB.loan&&DB.loan.terms)?DB.loan.terms:"";
+  const wlf=document.getElementById('wzLoanFirst'); if(wlf) wlf.value=(!addMode&&DB.loan&&DB.loan.firstMonth)?normMonth(DB.loan.firstMonth):"";
+  wizLoanToggle();
+  // update title: "add car" vs "car settings"
+  const tEl=document.querySelector('#wizModalBd [data-i18n="wizTitle"]'); if(tEl) tEl.textContent=t(addMode?'wizTitleAdd':'wizTitleEdit');
+  document.getElementById('wizModalBd').classList.add('show');
+  closeCarMenu();
+}
+function closeWizard(){ document.getElementById('wizModalBd').classList.remove('show'); }
+function wizLoanToggle(){ const hl=document.getElementById('wzHasLoan'), f=document.getElementById('wzLoanFields'); if(f) f.style.display=(hl&&hl.checked)?'block':'none'; }
+function saveWizard(){
+  // only confirm when EDITING the current car's identity in a way that matters.
+  // adding a new car never erases existing data, so no confirm needed.
+  // editing current car now preserves data (we only update car/allowance/loan), so no erase warning either.
+  // (confirm removed to avoid a blocked prompt in restricted environments)
+  const g=(id)=>document.getElementById(id);
+  const make=(g('wzMake').value||"").trim();
+  const model=(g('wzModel').value||"").trim();
+  const trim=(g('wzTrim').value||"").trim();
+  const year=(g('wzYear').value||"").trim();
+  const plate=(g('wzPlate').value||"").trim();
+  const name=[model,year].filter(Boolean).join(' ');  // display name = "model year"
+  const startDate=(g('wzDate').value||"").trim()||new Date().toISOString().slice(0,10);
+  const used=g('wzUsed').checked;
+  const startOdo=parseInt(String(g('wzOdo').value).replace(/[^0-9]/g,""))||0;
+  const allowance=parseFloat(String(g('wzAllow').value).replace(/[^0-9.]/g,""))||0;
+  const testDate=(g('wzTestDate').value||"").trim();
+  const insuranceDate=(g('wzInsDate').value||"").trim();
+  const serviceInterval=parseInt(String((g('wzServiceInterval')||{}).value||'').replace(/[^0-9]/g,''))||0;
+  const lastServiceOdo=parseInt(String((g('wzServiceLast')||{}).value||'').replace(/[^0-9]/g,''))||0;
+  const manualTarget=parseInt(String((g('wzServiceOdo')||{}).value||'').replace(/[^0-9]/g,''))||0;
+  const serviceManual = manualTarget>0;
+  let nextServiceOdo;
+  if(serviceManual){ nextServiceOdo=manualTarget; }
+  else if(serviceInterval>0){
+    const anchor=(lastServiceOdo>0)?lastServiceOdo:(Number(startOdo)||0);  // last service, or start-of-life for a new car
+    const curOdo=currentOdo();
+    let tgt=anchor+serviceInterval;
+    if(curOdo!=null){ while(tgt<=curOdo) tgt+=serviceInterval; }           // roll forward if that service is already behind us
+    nextServiceOdo=tgt;
+  }
+  else { nextServiceOdo=0; }
+  const hasLoan=g('wzHasLoan').checked;
+  const fresh={ fillups:[], maintenance:[], allowance,
+    car:{make, model, trim, year, plate, name, startDate, startOdo, used, testDate, insuranceDate, nextServiceOdo, serviceInterval, serviceManual, lastServiceOdo},
+    loan:{enabled:false,amount:0,terms:0,firstMonth:"",includeInCost:true,costMode:"interest"},
+    loanPayments:[],
+    prefs:{showLoan:true, showOdo:true,loanView:"both",chartViews:{km:"monthly",fuel:"monthly",total:"monthly",bal:"monthly"},charts:{km:true,fuel:true,cons:true,total:true,bal:true,loan:true,ppl:true,summary:true}},
+    odometer:{} };
+  if(hasLoan){
+    const amount=parseFloat(String(g('wzLoanAmount').value).replace(/[^0-9.]/g,""))||0;
+    const terms=parseInt(String(g('wzLoanTerms').value).replace(/[^0-9]/g,""))||0;
+    const fRaw=String(g('wzLoanFirst').value||"").trim(); const pm=fRaw.split('-');
+    const firstMonth=pm.length>=2?`${pm[0]}-${parseInt(pm[1])}`:"";
+    let cd=parseInt(String((document.getElementById('wzLoanDay')||{}).value||"").replace(/[^0-9]/g,"")); if(isNaN(cd)||cd<1||cd>31) cd=15;
+    fresh.loan={enabled:true,amount,terms,firstMonth,includeInCost:true,costMode:"interest",collectionDay:cd};
+  }
+  if(WIZ_ADD && ROOT){
+    // create a NEW car — do not touch the current one
+    const id='car_'+Date.now()+'_'+Math.floor(Math.random()*1000);
+    ROOT.cars.push({id, data:fresh});
+    ROOT.activeId=id;
+    DB=fresh; DB.prefs=ROOT.prefs;
+    store.set(KEY, JSON.stringify({cars:ROOT.cars, activeId:ROOT.activeId, prefs:ROOT.prefs}));
+  }else{
+    // edit current car: keep existing fillups/maintenance/odometer/loanPayments, update the editable bits
+    DB.car=fresh.car; DB.allowance=fresh.allowance; DB.loan=fresh.loan;
+    save();
+  }
+  WIZ_ADD=false; closeWizard(); toast(t('wizDone'));
+  selYear=displayYears()[0]; applyLang();
+}
+
+/* ---------- settings accordion ---------- */
+function accToggleDash(h){
+  const acc=h.parentElement; acc.classList.toggle('open');
+  // when opening, Highcharts inside were sized while hidden -> reflow them
+  if(acc.classList.contains('open')){
+    setTimeout(()=>{ try{ if(window.Highcharts&&Highcharts.charts){ Highcharts.charts.forEach(c=>{ if(c) c.reflow(); }); } }catch(e){} }, 60);
+  }
+}
+function accToggle(h){
+  const acc=h.parentElement; const open=acc.classList.contains('open');
+  acc.parentElement.querySelectorAll('.acc.open').forEach(a=>{ if(a!==acc) a.classList.remove('open'); });
+  acc.classList.toggle('open', !open);
+  if(!open){ try{ renderMore(); renderChartPrefs(); }catch(e){} }
+}
+
+/* ---------- Google Sheets script download ---------- */
+const GS_SCRIPT_B64 = "LyoqCiAqIENhciBFeHBlbnNlIFRyYWNrZXIg4oCUIEdvb2dsZSBBcHBzIFNjcmlwdCAobXVsdGktY2FyLCB0d28td2F5KSDigJQgdjEuMTkuODYgKGVhcmx5IHBheW9mZiArIGFsbCBmaWVsZHMgKyBuby1zaGVldCBndWFyZCkKICogUE9TVCA9IHRoZSBhcHAgcHVzaGVzIEFMTCBjYXJzIC0+IGVhY2ggY2FyIGdldHMgaXRzIG93biBzZXQgb2YgdGFicy4KICogR0VUICA9IHRoZSBhcHAgcHVsbHMgYWxsIGNhcnMgYmFjay4KICoKICog15TXqten16DXlCAo16TXotedINeQ15fXqik6CiAqIDEuINek16rXly/XpteV16gg15LXmdec15nXldefINeRLXNoZWV0cy5uZXcuCiAqIDIuIEV4dGVuc2lvbnMg4oaSIEFwcHMgU2NyaXB0LgogKiAzLiDXnteX16cg15DXqiDXlNen15XXkyDXlNen15nXmdedLCDXlNeT15HXpyDXkNeqINeb15wg15TXp9eV15Mg15TXlteULCDXqdee15XXqC4KICogNC4gRGVwbG95IOKGkiBOZXcgZGVwbG95bWVudCDihpIgV2ViIGFwcCDihpIgRXhlY3V0ZSBhczogTWUgwrcgV2hvIGhhcyBhY2Nlc3M6IEFueW9uZSDihpIgRGVwbG95IOKGkiDXkNep16gg15TXqNep15DXldeqLgogKiA1LiDXlNei16rXpyDXkNeqINeULVdlYiBhcHAgVVJMICjXnteh16rXmdeZ150g15EtL2V4ZWMpINeV15TXk9eR16cg15HXkNek15zXmden16bXmdeUINeq15fXqiAi15TXkteT16jXqiDXl9eZ15HXldeoIi4KICoKICog15fXqdeV15E6INeQ150g16LXk9eb16DXqiDXkNeqINeU16fXldeTINeQ15fXqNeZINek16jXodeV150g4oCUIERlcGxveSDihpIgTWFuYWdlIGRlcGxveW1lbnRzIOKGkiDXoteo15XXmiDihpIgVmVyc2lvbjogTmV3IHZlcnNpb24g4oaSIERlcGxveS4KICoKICog157Xkdeg15Q6INec15vXnCDXqNeb15Eg16DXldem16jXmdedINeY15DXkdeZ150g16LXnSDXqdedINeU16jXm9eRINeb16fXmdeT15XXnteqLCDXnNee16nXnDoKICogICAi15nXkNeo15nXoSAyMDI2IHwg16rXk9ec15XXp9eZ150iLCAi15nXkNeo15nXoSAyMDI2IHwg16fXqNeZ15DXldeqINee15MiLCAi15nXkNeo15nXoSAyMDI2IHwg16rXl9eW15XXp9eUIiwgIteZ15DXqNeZ16EgMjAyNiB8INeU15zXldeV15DXlCvXlNeS15PXqNeV16oiCiAqINeb15og15vXnteUINeo15vXkdeZ150g15fXmdeZ150g15HXkNeV16rXlSDXkteZ15zXmdeV158g15HXnNeZINec15PXqNeV16Eg15bXlCDXkNeqINeW15QuCiAqLwoKZnVuY3Rpb24gc2FuaXRpemVUYWJfKHMpewogIC8vIEdvb2dsZSBTaGVldHMgdGFiIG5hbWVzOiBtYXggMTAwIGNoYXJzLCBjYW5ub3QgY29udGFpbiA6IFwgLyA/ICogWyBdCiAgcmV0dXJuIFN0cmluZyhzIHx8ICcnKS5yZXBsYWNlKC9bOlxcXC8/KlxbXF1dL2csICcgJykuc2xpY2UoMCwgOTApOwp9CgovKiAtLS0tLS0tLS0tINeb16rXmdeR15Q6INeQ16TXnNeZ16fXpteZ15QgLT4g15LXmdec15nXldefIC0tLS0tLS0tLS0gKi8KZnVuY3Rpb24gZG9Qb3N0KGUpIHsKICB0cnkgewogICAgdmFyIGRhdGEgPSBKU09OLnBhcnNlKGUucG9zdERhdGEuY29udGVudHMpOwoKICAgIC8vIEpTT04tb25seSBiYWNrdXA6IHNhdmUgYSB0aW1lc3RhbXBlZCBKU09OIGZpbGUgdG8gRHJpdmUsIGRvIE5PVCB0b3VjaCB0aGUgc2hlZXQuCiAgICBpZiAoZGF0YSAmJiBkYXRhLmpzb25CYWNrdXApIHsKICAgICAgc2F2ZUpzb25CYWNrdXBUb0RyaXZlXyhkYXRhKTsKICAgICAgcmV0dXJuIGpzb25fKHsgb2s6IHRydWUsIGpzb246IHRydWUgfSk7CiAgICB9CgogICAgdmFyIHNzID0gU3ByZWFkc2hlZXRBcHAuZ2V0QWN0aXZlU3ByZWFkc2hlZXQoKTsKICAgIGlmICghc3MpIHsgcmV0dXJuIGpzb25fKHsgb2s6IGZhbHNlLCBlcnJvcjogJ05PX1NIRUVUJywgbWVzc2FnZTogJ05vIGFjdGl2ZSBzcHJlYWRzaGVldC4gT3BlbiB0aGlzIHNjcmlwdCBmcm9tIGluc2lkZSBhIEdvb2dsZSBTaGVldCAoRXh0ZW5zaW9ucyDihpIgQXBwcyBTY3JpcHQpIGFuZCByZWRlcGxveS4nIH0pOyB9CgogICAgLy8gU3VwcG9ydCBib3RoIHRoZSBuZXcgbXVsdGktY2FyIHBheWxvYWQgYW5kIGEgbGVnYWN5IHNpbmdsZS1jYXIgcGF5bG9hZC4KICAgIHZhciBjYXJzID0gKGRhdGEgJiYgZGF0YS5tdWx0aSAmJiBBcnJheS5pc0FycmF5KGRhdGEuY2FycykpID8gZGF0YS5jYXJzIDogWyB7CiAgICAgIGxhYmVsOiAnJywgZmlsbHVwczogZGF0YS5maWxsdXBzLCBvZG9tZXRlcjogZGF0YS5vZG9tZXRlciwgbWFpbnRlbmFuY2U6IGRhdGEubWFpbnRlbmFuY2UsCiAgICAgIGFsbG93YW5jZTogZGF0YS5hbGxvd2FuY2UsIGxvYW46IGRhdGEubG9hbiwgbG9hblBheW1lbnRzOiBkYXRhLmxvYW5QYXltZW50cwogICAgfSBdOwoKICAgIC8vIFdpcGUgYWxsIGV4aXN0aW5nIHNoZWV0cyBmaXJzdCAoY2xlYW4gZnVsbCByZS1leHBvcnQpLCBrZWVwIGF0IGxlYXN0IG9uZSB0ZW1wIHNoZWV0LgogICAgdmFyIHRlbXAgPSBzcy5pbnNlcnRTaGVldCgnX190bXBfXycgKyBEYXRlLm5vdygpKTsKICAgIHNzLmdldFNoZWV0cygpLmZvckVhY2goZnVuY3Rpb24oc2gpeyBpZiAoc2guZ2V0U2hlZXRJZCgpICE9PSB0ZW1wLmdldFNoZWV0SWQoKSkgc3MuZGVsZXRlU2hlZXQoc2gpOyB9KTsKCiAgICBjYXJzLmZvckVhY2goZnVuY3Rpb24oY2FyLCBpZHgpewogICAgICB2YXIgbGFiZWwgPSBjYXIubGFiZWwgfHwgKCdDYXIgJyArIChpZHggKyAxKSk7CiAgICAgIHZhciBwcmUgPSBzYW5pdGl6ZVRhYl8obGFiZWwpICsgJyB8ICc7CgogICAgICB2YXIgZnUgPSBzcy5pbnNlcnRTaGVldChzYW5pdGl6ZVRhYl8ocHJlICsgJ9eq15PXnNeV16fXmdedJykpOwogICAgICBmdS5hcHBlbmRSb3coWyfXqteQ16jXmdeaJywgJ9ec15nXmNeo15nXnScsICfXotec15XXqiAo4oKqKScsICfXnteX15nXqCDXnNec15nXmNeoICjigqopJ10pOwogICAgICAoY2FyLmZpbGx1cHMgfHwgW10pLnNsaWNlKCkuc29ydChmdW5jdGlvbihhLCBiKXsgcmV0dXJuIGEuZGF0ZS5sb2NhbGVDb21wYXJlKGIuZGF0ZSk7IH0pCiAgICAgICAgLmZvckVhY2goZnVuY3Rpb24oZil7IGZ1LmFwcGVuZFJvdyhbZi5kYXRlLCBmLmxpdGVycywgZi5jb3N0LCBmLmxpdGVycyA/IChmLmNvc3QgLyBmLmxpdGVycykgOiAnJ10pOyB9KTsKICAgICAgZnUuZ2V0UmFuZ2UoMSwgMSwgMSwgNCkuc2V0Rm9udFdlaWdodCgnYm9sZCcpLnNldEJhY2tncm91bmQoJyMxRjRFNzgnKS5zZXRGb250Q29sb3IoJyNGRkZGRkYnKTsKCiAgICAgIHZhciBvZG8gPSBzcy5pbnNlcnRTaGVldChzYW5pdGl6ZVRhYl8ocHJlICsgJ9en16jXmdeQ15XXqiDXnteTJykpOwogICAgICBvZG8uYXBwZW5kUm93KFsn16nXoNeULdeX15XXk9epJywgJ9en16jXmdeQ16og157XkyAo16ci154pJ10pOwogICAgICB2YXIgb20gPSBjYXIub2RvbWV0ZXIgfHwge307CiAgICAgIE9iamVjdC5rZXlzKG9tKS5zb3J0KCkuZm9yRWFjaChmdW5jdGlvbihrKXsgb2RvLmFwcGVuZFJvdyhbaywgb21ba11dKTsgfSk7CiAgICAgIG9kby5nZXRSYW5nZSgxLCAxLCAxLCAyKS5zZXRGb250V2VpZ2h0KCdib2xkJykuc2V0QmFja2dyb3VuZCgnI0M4MTAyRScpLnNldEZvbnRDb2xvcignI0ZGRkZGRicpOwoKICAgICAgdmFyIG10ID0gc3MuaW5zZXJ0U2hlZXQoc2FuaXRpemVUYWJfKHByZSArICfXqteX15bXlden15QnKSk7CiAgICAgIG10LmFwcGVuZFJvdyhbJ9eq15DXqNeZ15onLCAn16fXmNeS15XXqNeZ15QnLCAn16rXmdeQ15XXqCcsICfXotec15XXqiAo4oKqKScsICfXqdeg16rXmSddKTsKICAgICAgKGNhci5tYWludGVuYW5jZSB8fCBbXSkuc2xpY2UoKS5zb3J0KGZ1bmN0aW9uKGEsIGIpeyByZXR1cm4gYS5kYXRlLmxvY2FsZUNvbXBhcmUoYi5kYXRlKTsgfSkKICAgICAgICAuZm9yRWFjaChmdW5jdGlvbih4KXsgbXQuYXBwZW5kUm93KFt4LmRhdGUsIHguY2F0IHx8ICcnLCB4LmRlc2MgfHwgJycsIHguY29zdCwgeC5hbm51YWwgPyAnWScgOiAnJ10pOyB9KTsKICAgICAgbXQuZ2V0UmFuZ2UoMSwgMSwgMSwgNSkuc2V0Rm9udFdlaWdodCgnYm9sZCcpLnNldEJhY2tncm91bmQoJyMyRThCOEInKS5zZXRGb250Q29sb3IoJyNGRkZGRkYnKTsKCiAgICAgIHZhciBsbiA9IHNzLmluc2VydFNoZWV0KHNhbml0aXplVGFiXyhwcmUgKyAn15TXnNeV15XXkNeUK9eU15LXk9eo15XXqicpKTsKICAgICAgbG4uYXBwZW5kUm93KFsn16nXk9eUJywgJ9ei16jXmiddKTsKICAgICAgdmFyIGxvYW4gPSBjYXIubG9hbiB8fCB7fTsKICAgICAgdmFyIGNjID0gY2FyLmNhciB8fCB7fTsKICAgICAgbG4uYXBwZW5kUm93KFsnYWxsb3dhbmNlJywgTnVtYmVyKGNhci5hbGxvd2FuY2UpIHx8IDBdKTsKICAgICAgbG4uYXBwZW5kUm93KFsnbG9hbl9lbmFibGVkJywgbG9hbi5lbmFibGVkID8gJ1knIDogJyddKTsKICAgICAgbG4uYXBwZW5kUm93KFsnbG9hbl9hbW91bnQnLCBOdW1iZXIobG9hbi5hbW91bnQpIHx8IDBdKTsKICAgICAgbG4uYXBwZW5kUm93KFsnbG9hbl90ZXJtcycsIE51bWJlcihsb2FuLnRlcm1zKSB8fCAwXSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2xvYW5fcmF0ZScsIE51bWJlcihsb2FuLnJhdGUpIHx8IDBdKTsKICAgICAgbG4uYXBwZW5kUm93KFsnbG9hbl9maXJzdE1vbnRoJywgbG9hbi5maXJzdE1vbnRoIHx8ICcnXSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2xvYW5fY29sbGVjdGlvbkRheScsIE51bWJlcihsb2FuLmNvbGxlY3Rpb25EYXkpIHx8IDE1XSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2xvYW5faW5jbHVkZUluQ29zdCcsIChsb2FuLmluY2x1ZGVJbkNvc3QgPT09IGZhbHNlKSA/ICcnIDogJ1knXSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2xvYW5fY29zdE1vZGUnLCBsb2FuLmNvc3RNb2RlIHx8ICdpbnRlcmVzdCddKTsKICAgICAgLy8gY2FyIGRldGFpbHMgJiByZW1pbmRlcnMKICAgICAgbG4uYXBwZW5kUm93KFsnY2FyX21ha2UnLCBjYy5tYWtlIHx8ICcnXSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2Nhcl9tb2RlbCcsIGNjLm1vZGVsIHx8ICcnXSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2Nhcl90cmltJywgY2MudHJpbSB8fCAnJ10pOwogICAgICBsbi5hcHBlbmRSb3coWydjYXJfeWVhcicsIGNjLnllYXIgfHwgJyddKTsKICAgICAgbG4uYXBwZW5kUm93KFsnY2FyX3BsYXRlJywgY2MucGxhdGUgfHwgJyddKTsKICAgICAgbG4uYXBwZW5kUm93KFsnY2FyX3N0YXJ0RGF0ZScsIGNjLnN0YXJ0RGF0ZSB8fCAnJ10pOwogICAgICBsbi5hcHBlbmRSb3coWydjYXJfc3RhcnRPZG8nLCBOdW1iZXIoY2Muc3RhcnRPZG8pIHx8IDBdKTsKICAgICAgbG4uYXBwZW5kUm93KFsnY2FyX3VzZWQnLCBjYy51c2VkID8gJ1knIDogJyddKTsKICAgICAgbG4uYXBwZW5kUm93KFsnY2FyX3Rlc3REYXRlJywgY2MudGVzdERhdGUgfHwgJyddKTsKICAgICAgbG4uYXBwZW5kUm93KFsnY2FyX2luc3VyYW5jZURhdGUnLCBjYy5pbnN1cmFuY2VEYXRlIHx8ICcnXSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2Nhcl9zZXJ2aWNlSW50ZXJ2YWwnLCBOdW1iZXIoY2Muc2VydmljZUludGVydmFsKSB8fCAwXSk7CiAgICAgIGxuLmFwcGVuZFJvdyhbJ2Nhcl9sYXN0U2VydmljZU9kbycsIE51bWJlcihjYy5sYXN0U2VydmljZU9kbykgfHwgMF0pOwogICAgICBsbi5hcHBlbmRSb3coWydjYXJfbmV4dFNlcnZpY2VPZG8nLCBOdW1iZXIoY2MubmV4dFNlcnZpY2VPZG8pIHx8IDBdKTsKICAgICAgbG4uYXBwZW5kUm93KFsnY2FyX3NlcnZpY2VNYW51YWwnLCBjYy5zZXJ2aWNlTWFudWFsID8gJ1knIDogJyddKTsKICAgICAgbG4uYXBwZW5kUm93KFsnJywgJyddKTsKICAgICAgbG4uYXBwZW5kUm93KFsn15fXldeT16knLCAn16nXldec150gKOKCqiknLCAn16TXmdeo16LXldefINee15XXp9eT150nXSk7CiAgICAgIChjYXIubG9hblBheW1lbnRzIHx8IFtdKS5mb3JFYWNoKGZ1bmN0aW9uKHApeyBsbi5hcHBlbmRSb3coW3AueW0sIHAucGFpZCwgcC5lYXJseSA/ICdZJyA6ICcnXSk7IH0pOwogICAgICBsbi5nZXRSYW5nZSgxLCAxLCAxLCAyKS5zZXRGb250V2VpZ2h0KCdib2xkJykuc2V0QmFja2dyb3VuZCgnIzhlNDRhZCcpLnNldEZvbnRDb2xvcignI0ZGRkZGRicpOwogICAgfSk7CgogICAgc3MuZGVsZXRlU2hlZXQodGVtcCk7CiAgICByZXR1cm4ganNvbl8oeyBvazogdHJ1ZSwgY2FyczogY2Fycy5sZW5ndGggfSk7CiAgfSBjYXRjaCAoZXJyKSB7CiAgICByZXR1cm4ganNvbl8oeyBvazogZmFsc2UsIGVycm9yOiBTdHJpbmcoZXJyKSB9KTsKICB9Cn0KCnZhciBQQVJFTlRfRk9MREVSID0gJ015Q2FyJzsKdmFyIEJBQ0tVUF9GT0xERVIgPSAnQ2FyIEV4cGVuc2UgVHJhY2tlciBCYWNrdXBzJzsKZnVuY3Rpb24gZ2V0T3JDcmVhdGVDaGlsZF8ocGFyZW50LCBuYW1lKXsKICB2YXIgaXQgPSBwYXJlbnQuZ2V0Rm9sZGVyc0J5TmFtZShuYW1lKTsKICByZXR1cm4gaXQuaGFzTmV4dCgpID8gaXQubmV4dCgpIDogcGFyZW50LmNyZWF0ZUZvbGRlcihuYW1lKTsKfQpmdW5jdGlvbiBzYXZlSnNvbkJhY2t1cFRvRHJpdmVfKGRhdGEpewogIC8vIHN0cnVjdHVyZTogTXlDYXIgLyBDYXIgRXhwZW5zZSBUcmFja2VyIEJhY2t1cHMgLyBNeUNhcl88dGltZXN0YW1wPi5qc29uCiAgdmFyIHJvb3RJdCA9IERyaXZlQXBwLmdldEZvbGRlcnNCeU5hbWUoUEFSRU5UX0ZPTERFUik7CiAgdmFyIHBhcmVudCA9IHJvb3RJdC5oYXNOZXh0KCkgPyByb290SXQubmV4dCgpIDogRHJpdmVBcHAuY3JlYXRlRm9sZGVyKFBBUkVOVF9GT0xERVIpOwogIHZhciBmb2xkZXIgPSBnZXRPckNyZWF0ZUNoaWxkXyhwYXJlbnQsIEJBQ0tVUF9GT0xERVIpOwogIHZhciBkID0gbmV3IERhdGUoKTsKICB2YXIgdHogPSBTZXNzaW9uLmdldFNjcmlwdFRpbWVab25lKCk7CiAgdmFyIHN0YW1wID0gVXRpbGl0aWVzLmZvcm1hdERhdGUoZCwgdHosICd5eXl5LU1NLWRkX0hILW1tLXNzJyk7CiAgZm9sZGVyLmNyZWF0ZUZpbGUoJ015Q2FyXycgKyBzdGFtcCArICcuanNvbicsIEpTT04uc3RyaW5naWZ5KGRhdGEsIG51bGwsIDIpLCAnYXBwbGljYXRpb24vanNvbicpOwp9CgovKiAtLS0tLS0tLS0tINen16jXmdeQ15Q6INeS15nXnNeZ15XXnyAtPiDXkNek15zXmden16bXmdeUIC0tLS0tLS0tLS0gKi8KZnVuY3Rpb24gZG9HZXQoZSkgewogIHRyeSB7CiAgICB2YXIgc3MgPSBTcHJlYWRzaGVldEFwcC5nZXRBY3RpdmVTcHJlYWRzaGVldCgpOwogICAgaWYgKCFzcykgeyByZXR1cm4ganNvbl8oeyBvazogZmFsc2UsIGVycm9yOiAnTk9fU0hFRVQnLCBtZXNzYWdlOiAnTm8gYWN0aXZlIHNwcmVhZHNoZWV0IGJvdW5kIHRvIHRoaXMgc2NyaXB0LicgfSk7IH0KICAgIHZhciBzaGVldHMgPSBzcy5nZXRTaGVldHMoKTsKICAgIC8vIGdyb3VwIHNoZWV0cyBieSBjYXIgbGFiZWwgKHRleHQgYmVmb3JlICcgfCAnKQogICAgdmFyIGJ5Q2FyID0ge307CiAgICBzaGVldHMuZm9yRWFjaChmdW5jdGlvbihzaCl7CiAgICAgIHZhciBuYW1lID0gc2guZ2V0TmFtZSgpOwogICAgICB2YXIgaWR4ID0gbmFtZS5pbmRleE9mKCcgfCAnKTsKICAgICAgaWYgKGlkeCA8IDApIHJldHVybjsKICAgICAgdmFyIGxhYmVsID0gbmFtZS5zbGljZSgwLCBpZHgpOwogICAgICB2YXIga2luZCA9IG5hbWUuc2xpY2UoaWR4ICsgMyk7CiAgICAgIGlmICghYnlDYXJbbGFiZWxdKSBieUNhcltsYWJlbF0gPSB7fTsKICAgICAgYnlDYXJbbGFiZWxdW2tpbmRdID0gc2g7CiAgICB9KTsKCiAgICB2YXIgY2FycyA9IFtdOwogICAgT2JqZWN0LmtleXMoYnlDYXIpLmZvckVhY2goZnVuY3Rpb24obGFiZWwpewogICAgICB2YXIgZyA9IGJ5Q2FyW2xhYmVsXTsKICAgICAgdmFyIGNhciA9IHsgbGFiZWw6IGxhYmVsLCBmaWxsdXBzOiBbXSwgb2RvbWV0ZXI6IHt9LCBtYWludGVuYW5jZTogW10sIGFsbG93YW5jZTogMCwKICAgICAgICAgICAgICAgICAgbG9hbjogeyBlbmFibGVkOmZhbHNlLCBhbW91bnQ6MCwgdGVybXM6MCwgcmF0ZTowLCBmaXJzdE1vbnRoOicnLCBpbmNsdWRlSW5Db3N0OnRydWUsIGNvc3RNb2RlOidpbnRlcmVzdCcsIGNvbGxlY3Rpb25EYXk6MTUgfSwKICAgICAgICAgICAgICAgICAgbG9hblBheW1lbnRzOiBbXSwgY2FyOiB7IG5hbWU6IGxhYmVsIH0gfTsKICAgICAgdmFyIHR6ID0gU2Vzc2lvbi5nZXRTY3JpcHRUaW1lWm9uZSgpOwogICAgICBmdW5jdGlvbiBkcyh2KXsgcmV0dXJuICh2IGluc3RhbmNlb2YgRGF0ZSkgPyBVdGlsaXRpZXMuZm9ybWF0RGF0ZSh2LCB0eiwgJ3l5eXktTU0tZGQnKSA6IFN0cmluZyh2KS5zbGljZSgwLDEwKTsgfQoKICAgICAgaWYgKGdbJ9eq15PXnNeV16fXmdedJ10gJiYgZ1sn16rXk9ec15XXp9eZ150nXS5nZXRMYXN0Um93KCkgPiAxKSB7CiAgICAgICAgZ1sn16rXk9ec15XXp9eZ150nXS5nZXRSYW5nZSgyLDEsZ1sn16rXk9ec15XXp9eZ150nXS5nZXRMYXN0Um93KCktMSwzKS5nZXRWYWx1ZXMoKS5mb3JFYWNoKGZ1bmN0aW9uKHIpewogICAgICAgICAgaWYgKHJbMF09PT0nJ3x8clswXT09bnVsbCkgcmV0dXJuOwogICAgICAgICAgY2FyLmZpbGx1cHMucHVzaCh7IGRhdGU6IGRzKHJbMF0pLCBsaXRlcnM6IE51bWJlcihyWzFdKSwgY29zdDogTnVtYmVyKHJbMl0pIH0pOwogICAgICAgIH0pOwogICAgICB9CiAgICAgIGlmIChnWyfXp9eo15nXkNeV16og157XkyddICYmIGdbJ9en16jXmdeQ15XXqiDXnteTJ10uZ2V0TGFzdFJvdygpID4gMSkgewogICAgICAgIGdbJ9en16jXmdeQ15XXqiDXnteTJ10uZ2V0UmFuZ2UoMiwxLGdbJ9en16jXmdeQ15XXqiDXnteTJ10uZ2V0TGFzdFJvdygpLTEsMikuZ2V0VmFsdWVzKCkuZm9yRWFjaChmdW5jdGlvbihyKXsKICAgICAgICAgIGlmIChyWzBdPT09Jyd8fHJbMF09PW51bGwpIHJldHVybjsKICAgICAgICAgIGNhci5vZG9tZXRlcltTdHJpbmcoclswXSldID0gTnVtYmVyKHJbMV0pOwogICAgICAgIH0pOwogICAgICB9CiAgICAgIGlmIChnWyfXqteX15bXlden15QnXSAmJiBnWyfXqteX15bXlden15QnXS5nZXRMYXN0Um93KCkgPiAxKSB7CiAgICAgICAgZ1sn16rXl9eW15XXp9eUJ10uZ2V0UmFuZ2UoMiwxLGdbJ9eq15fXlteV16fXlCddLmdldExhc3RSb3coKS0xLDUpLmdldFZhbHVlcygpLmZvckVhY2goZnVuY3Rpb24ocil7CiAgICAgICAgICBpZiAoclswXT09PScnfHxyWzBdPT1udWxsKSByZXR1cm47CiAgICAgICAgICBjYXIubWFpbnRlbmFuY2UucHVzaCh7IGRhdGU6IGRzKHJbMF0pLCBjYXQ6U3RyaW5nKHJbMV18fCcnKSwgZGVzYzpTdHJpbmcoclsyXXx8JycpLCBjb3N0Ok51bWJlcihyWzNdKSwgYW5udWFsOlN0cmluZyhyWzRdfHwnJykudG9VcHBlckNhc2UoKT09PSdZJyB9KTsKICAgICAgICB9KTsKICAgICAgfQogICAgICB2YXIgbG4gPSBnWyfXlNec15XXldeQ15Qr15TXkteT16jXldeqJ107CiAgICAgIGlmIChsbiAmJiBsbi5nZXRMYXN0Um93KCkgPiAxKSB7CiAgICAgICAgdmFyIGx2ID0gbG4uZ2V0UmFuZ2UoMiwxLGxuLmdldExhc3RSb3coKS0xLDMpLmdldFZhbHVlcygpOwogICAgICAgIHZhciBpblBheXM9ZmFsc2U7CiAgICAgICAgbHYuZm9yRWFjaChmdW5jdGlvbihyKXsKICAgICAgICAgIHZhciBrPVN0cmluZyhyWzBdKTsKICAgICAgICAgIGlmIChrPT09JycpIHsgaW5QYXlzPXRydWU7IHJldHVybjsgfQogICAgICAgICAgaWYgKCFpblBheXMpIHsKICAgICAgICAgICAgaWYgKGs9PT0nYWxsb3dhbmNlJykgY2FyLmFsbG93YW5jZT1OdW1iZXIoclsxXSl8fDA7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nbG9hbl9lbmFibGVkJykgY2FyLmxvYW4uZW5hYmxlZD1TdHJpbmcoclsxXSkudG9VcHBlckNhc2UoKT09PSdZJzsKICAgICAgICAgICAgZWxzZSBpZiAoaz09PSdsb2FuX2Ftb3VudCcpIGNhci5sb2FuLmFtb3VudD1OdW1iZXIoclsxXSl8fDA7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nbG9hbl90ZXJtcycpIGNhci5sb2FuLnRlcm1zPU51bWJlcihyWzFdKXx8MDsKICAgICAgICAgICAgZWxzZSBpZiAoaz09PSdsb2FuX2ZpcnN0TW9udGgnKSBjYXIubG9hbi5maXJzdE1vbnRoPVN0cmluZyhyWzFdfHwnJyk7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nbG9hbl9pbmNsdWRlSW5Db3N0JykgY2FyLmxvYW4uaW5jbHVkZUluQ29zdD1TdHJpbmcoclsxXSkudG9VcHBlckNhc2UoKT09PSdZJzsKICAgICAgICAgICAgZWxzZSBpZiAoaz09PSdsb2FuX2Nvc3RNb2RlJykgY2FyLmxvYW4uY29zdE1vZGU9U3RyaW5nKHJbMV18fCdpbnRlcmVzdCcpOwogICAgICAgICAgICBlbHNlIGlmIChrPT09J2xvYW5fcmF0ZScpIGNhci5sb2FuLnJhdGU9TnVtYmVyKHJbMV0pfHwwOwogICAgICAgICAgICBlbHNlIGlmIChrPT09J2xvYW5fY29sbGVjdGlvbkRheScpIGNhci5sb2FuLmNvbGxlY3Rpb25EYXk9TnVtYmVyKHJbMV0pfHwxNTsKICAgICAgICAgICAgZWxzZSBpZiAoaz09PSdjYXJfbWFrZScpIGNhci5jYXIubWFrZT1TdHJpbmcoclsxXXx8JycpOwogICAgICAgICAgICBlbHNlIGlmIChrPT09J2Nhcl9tb2RlbCcpIHsgY2FyLmNhci5tb2RlbD1TdHJpbmcoclsxXXx8JycpOyBpZighY2FyLmNhci5uYW1lKSBjYXIuY2FyLm5hbWU9Y2FyLmNhci5tb2RlbDsgfQogICAgICAgICAgICBlbHNlIGlmIChrPT09J2Nhcl90cmltJykgY2FyLmNhci50cmltPVN0cmluZyhyWzFdfHwnJyk7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nY2FyX3llYXInKSBjYXIuY2FyLnllYXI9U3RyaW5nKHJbMV18fCcnKTsKICAgICAgICAgICAgZWxzZSBpZiAoaz09PSdjYXJfcGxhdGUnKSBjYXIuY2FyLnBsYXRlPVN0cmluZyhyWzFdfHwnJyk7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nY2FyX3N0YXJ0RGF0ZScpIGNhci5jYXIuc3RhcnREYXRlPWRzKHJbMV0pOwogICAgICAgICAgICBlbHNlIGlmIChrPT09J2Nhcl9zdGFydE9kbycpIGNhci5jYXIuc3RhcnRPZG89TnVtYmVyKHJbMV0pfHwwOwogICAgICAgICAgICBlbHNlIGlmIChrPT09J2Nhcl91c2VkJykgY2FyLmNhci51c2VkPVN0cmluZyhyWzFdKS50b1VwcGVyQ2FzZSgpPT09J1knOwogICAgICAgICAgICBlbHNlIGlmIChrPT09J2Nhcl90ZXN0RGF0ZScpIGNhci5jYXIudGVzdERhdGU9clsxXT9kcyhyWzFdKTonJzsKICAgICAgICAgICAgZWxzZSBpZiAoaz09PSdjYXJfaW5zdXJhbmNlRGF0ZScpIGNhci5jYXIuaW5zdXJhbmNlRGF0ZT1yWzFdP2RzKHJbMV0pOicnOwogICAgICAgICAgICBlbHNlIGlmIChrPT09J2Nhcl9zZXJ2aWNlSW50ZXJ2YWwnKSBjYXIuY2FyLnNlcnZpY2VJbnRlcnZhbD1OdW1iZXIoclsxXSl8fDA7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nY2FyX2xhc3RTZXJ2aWNlT2RvJykgY2FyLmNhci5sYXN0U2VydmljZU9kbz1OdW1iZXIoclsxXSl8fDA7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nY2FyX25leHRTZXJ2aWNlT2RvJykgY2FyLmNhci5uZXh0U2VydmljZU9kbz1OdW1iZXIoclsxXSl8fDA7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0nY2FyX3NlcnZpY2VNYW51YWwnKSBjYXIuY2FyLnNlcnZpY2VNYW51YWw9U3RyaW5nKHJbMV0pLnRvVXBwZXJDYXNlKCk9PT0nWSc7CiAgICAgICAgICAgIGVsc2UgaWYgKGs9PT0n15fXldeT16knKSBpblBheXM9dHJ1ZTsKICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIGlmIChrICYmIGshPT0n15fXldeT16knKSB7IHZhciBwZT17IHltOmssIHBhaWQ6TnVtYmVyKHJbMV0pfHwwIH07IGlmKFN0cmluZyhyWzJdfHwnJykudG9VcHBlckNhc2UoKT09PSdZJykgcGUuZWFybHk9dHJ1ZTsgY2FyLmxvYW5QYXltZW50cy5wdXNoKHBlKTsgfQogICAgICAgICAgfQogICAgICAgIH0pOwogICAgICB9CiAgICAgIGNhcnMucHVzaChjYXIpOwogICAgfSk7CgogICAgcmV0dXJuIGpzb25fKHsgbXVsdGk6IHRydWUsIGNhcnM6IGNhcnMgfSk7CiAgfSBjYXRjaCAoZXJyKSB7CiAgICByZXR1cm4ganNvbl8oeyBvazogZmFsc2UsIGVycm9yOiBTdHJpbmcoZXJyKSB9KTsKICB9Cn0KCmZ1bmN0aW9uIGpzb25fKG9iaikgewogIHJldHVybiBDb250ZW50U2VydmljZS5jcmVhdGVUZXh0T3V0cHV0KEpTT04uc3RyaW5naWZ5KG9iaikpLnNldE1pbWVUeXBlKENvbnRlbnRTZXJ2aWNlLk1pbWVUeXBlLkpTT04pOwp9Cg==";
+function downloadScript(){
+  try{
+    const bytes=Uint8Array.from(atob(GS_SCRIPT_B64), c=>c.charCodeAt(0));
+    const blob=new Blob([bytes],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="google_apps_script.gs"; a.click();
+    toast(t("tScriptDl"));
+  }catch(e){ toast(t("tBadFile")); }
+}
+
+/* ---------- help (calculations explainer) ---------- */
+const HELP_CALC={
+  he:[{t:`🚗 נסועה חודשית (ק"מ)`,b:`קריאת מד האוץ בסוף החודש פחות קריאת המד של החודש הקודם. לחודש הראשון: פחות קריאת המד ברכישה. ינואר מתבסס על דצמבר של השנה הקודמת.`},{t:`⛽ עלות דלק וליטרים`,b:`סכום כל התדלוקים באותו חודש.`},{t:`💰 עלות דלק לק"מ`,b:`עלות הדלק החודשית חלקי הק"מ באותו חודש.`},{t:`🌿 צריכת דלק (ק"מ/ליטר)`,b:`ק"מ בחודש חלקי ליטרים בחודש. הצריכה הממוצעת המצטברת = סך הק"מ עד כה חלקי סך הליטרים — יציבה יותר.`},{t:`📈 מחיר דלק לליטר`,b:`המחיר הממוצע לליטר בכל חודש (עלות הדלק חלקי הליטרים), כדי לעקוב אחרי מגמת מחירי הדלק.`},{t:`🛠️ תחזוקה`,b:`הוצאה רגילה נזקפת לחודש התשלום. הוצאה שנתית נפרסת שווה על 12 חודשים (סכום חלקי 12) מחודש התשלום.`},{t:`🏦 הלוואה — קרן וריבית`,b:`הקרן החודשית = סכום ההלוואה חלקי מספר התשלומים (למשל 105,000 חלקי 60 = 1,750). הריבית = מה שהבנק גבה בפועל פחות הקרן.`},{t:`🏦 הלוואה — מסלול עלות`,b:`בהגדרות ההלוואה בוחרים מה נחשב כעלות: "ריבית בלבד" (רק הריבית) או "תשלום מלא" (קרן + ריבית). הבחירה משפיעה על כל החישובים.`},{t:`🏦 ריבית שנתית ותשלום צפוי`,b:`אם מזינים ריבית שנתית נומינלית (%) — האפליקציה מחשבת תשלום חודשי צפוי, סה"כ החזר, וריבית כוללת (לוח סילוקין). שדה זה אופציונלי — לתחזית בלבד.`},{t:`🏦 פירעון מוקדם`,b:`תשלום חד-פעמי שמעבר להחזר הרגיל, להקטנת היתרה. נחשב כולו קרן (ללא ריבית). מוסיפים בהגדרות ההלוואה.`},{t:`💵 החזר הוצאות נסיעה`,b:`סכום חודשי קבוע שמקבלים (למשל מהעבודה). מקזז את עלות הרכב.`},{t:`💳 עלות חודשית נטו`,b:`כמה הרכב באמת עולה לך בחודש: עלות הרכב פחות החזר הנסיעה, לחודש פעיל. לעולם לא שלילי — זהו מדד עלות, לא רווח/הפסד.`},{t:`⚖️ מאזן`,b:`מאזן חודשי = החזר הנסיעה פחות עלות הרכב באותו חודש (ירוק=עודף, אדום=גירעון). מאזן שנתי = סך ההחזר פחות סך העלות בשנה.`},{t:`📈 תחזית שנתית`,b:`הערכה לעלות השנתית: ממוצע העלות החודשית (על חודשים פעילים) × 12.`},{t:`🔔 תזכורות חידוש טסט/ביטוח`,b:`מזינים תאריך תוקף טסט וביטוח בהגדרות הרכב. הכרטיס בסקירה מציג כמה ימים נשארו, וקופצת תזכורת X ימים לפני (ניתן להגדרה).`},{t:`🔧 תזכורת טיפול לפי ק"מ`,b:`מזינים מרווח טיפול (למשל 15,000) ואופציונלית את ק"מ הטיפול האחרון. היעד = טיפול אחרון + מרווח. הכרטיס מראה כמה ק"מ נשארו.`},{t:`🚕 השוואת רכבים`,b:`כשיש יותר מרכב אחד — טבלת השוואה (ב"עוד") מציגה סה"כ ק"מ, דלק, תחזוקה, צריכה ועלות לק"מ. הערך הטוב בכל שורה מודגש.`},{t:`🍩 התפלגות הוצאות`,b:`טבעת שמפרקת את ההוצאה השנתית (דלק/אחזקה/הלוואה), ובמרכז העלות החודשית הנטו.`},{t:`📄 דו"ח שנתי PDF`,b:`מפיק דו"ח מעוצב לשנה הנבחרת — סיכום KPI, פירוט חודשי, ופרטי הלוואה. בחלון ההדפסה בוחרים הדפסה/שמור כ-PDF.`},{t:`📈 מצטבר בגרפים`,b:`תצוגת "מצטבר" בגרף = סכום רץ מתחילת השנה.`}],
+  en:[{t:`🚗 Km per month`,b:`The difference between the end-of-month odometer reading and the previous month’s reading. For the first month, it is calculated against the purchase odometer reading. January is based on the previous December.`},{t:`⛽ Fuel cost & liters`,b:`Sum of all fill-ups in that month.`},{t:`💰 Cost per km`,b:`Monthly fuel cost divided by km that month.`},{t:`🌿 Consumption (km/L)`,b:`Km that month divided by liters that month. The cumulative average divides total distance driven by total liters consumed, providing a more reliable long-term metric.`},{t:`📈 Fuel price per liter`,b:`Average price per liter each month (fuel cost / liters), to track price trends.`},{t:`🛠️ Maintenance`,b:`A regular expense counts in its payment month. An annual expense is spread evenly over 12 months from its payment month.`},{t:`🏦 Loan — principal & interest`,b:`Monthly principal = loan amount / number of payments. Interest is the difference between the actual billed amount and the monthly principal.`},{t:`🏦 Loan — cost mode`,b:`In Loan Settings, select which components count toward vehicle expenses: "Interest only" (net financing cost) or "Full payment" (principal + interest).`},{t:`🏦 Annual rate & expected payment`,b:`Enter an annual rate (%) to compute the expected monthly payment, total repaid and total interest (amortization). Optional — for forecasting only.`},{t:`🏦 Early payoff`,b:`A one-time payment beyond the regular installment that reduces the balance. Counted entirely as principal (no interest). Added in loan settings.`},{t:`💵 Travel reimbursement`,b:`A fixed monthly amount you receive. It offsets the car cost.`},{t:`💳 Net monthly cost`,b:`Your true out-of-pocket monthly expense per active month: total vehicle cost minus travel reimbursement. Floored at 0 ₪, as this tracks net expense rather than profit and loss.`},{t:`⚖️ Balance`,b:`Monthly balance = reimbursement minus that month’s cost (green=surplus, red=deficit). Annual balance = total reimbursement minus total cost for the year.`},{t:`📈 Annual forecast`,b:`Estimated yearly cost: average monthly cost (over active months) × 12.`},{t:`🔔 Test/insurance reminders`,b:`Enter test & insurance expiry dates in car settings. The overview card shows days left, and an alert is triggered X days in advance (configurable in Display Settings).`},{t:`🔧 Service reminder by km`,b:`Enter your service interval (e.g., 15,000 km) and, optionally, the odometer reading from your last service. Target = last service + interval. The card shows km remaining.`},{t:`🚕 Compare cars`,b:`With more than one car, the comparison table (in "More") shows total km, fuel, maintenance, consumption and cost per km. The most cost-effective figure in each row is highlighted in green.`},{t:`🍩 Financial summary`,b:`A donut chart breaking down annual expenses (fuel/maintenance/loan), with the net monthly cost in the center.`},{t:`📄 Annual PDF report`,b:`Generates a styled report for the selected year — KPI summary, monthly breakdown, and loan details. Choose Save as PDF in the print dialog.`},{t:`📈 Cumulative in charts`,b:`The "cumulative" view in a chart = running total from the start of the year.`}]
+};
+const HELP_SETUP={
+  he:[{t:`🔸 שלב 1 — חשבון GitHub`,b:`היכנסו ל-github.com → Sign up. הזינו אימייל, סיסמה ושם משתמש → אמתו את המייל.`},{t:`🔸 שלב 2 — יצירת Repository`,b:`לחצו + (ימין למעלה) → New repository. תנו שם (למשל yaris-tracker), בחרו Public, סמנו Add a README → Create repository.`},{t:`🔸 שלב 3 — העלאת האפליקציה`,b:`שנו את שם קובץ האפליקציה ל-index.html, גררו אותו ל-repository (Add file → Upload files) → Commit.`},{t:`🔸 שלב 4 — הפעלת GitHub Pages`,b:`ב-repository: Settings → Pages → Branch: main → Save. תוך כדקה תקבלו כתובת לאפליקציה.`},{t:`💾 גיבוי ו-Google Sheets`,b:`הנתונים נשמרים במכשיר. לגיבוי: הגדרות → נתונים → ייצוא/גיבוי. לסנכרון ענן — חברו Google Sheets דרך הסקריפט המצורף.`}],
+  en:[{t:`🔸 Step 1 — GitHub account`,b:`Go to github.com → Sign up. Enter email, password, username → verify your email.`},{t:`🔸 Step 2 — Create a repository`,b:`Click + (top right) → New repository. Name it (e.g. yaris-tracker), choose Public, check Add a README → Create repository.`},{t:`🔸 Step 3 — Upload the app`,b:`Rename the app file to index.html, drag it into the repository (Add file → Upload files) → Commit.`},{t:`🔸 Step 4 — Enable GitHub Pages`,b:`In the repository: Settings → Pages → Branch: main → Save. Within a minute, your live app URL will be generated.`},{t:`💾 Backup & Google Sheets`,b:`Data is stored on the device. To back up: Settings → Data → Export/Backup. For cloud sync, connect Google Sheets using the provided script.`}]
+};
+function openHelp(which){
+  const isSetup=(which==='setup');
+  document.getElementById('helpTitle').textContent=t(isSetup?'helpSetupTitle':'helpCalcTitle');
+  const src=isSetup?HELP_SETUP:HELP_CALC;
+  const items=src[lang]||src.en;
+  const esc=(x)=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  document.getElementById('helpBody').innerHTML=items.map(it=>
+    `<div class="help-acc"><button type="button" class="help-acc-h" onclick="helpAccToggle(this)"><span>${esc(it.t)}</span><i class="fa-solid fa-chevron-down help-chev"></i></button>`+
+    `<div class="help-acc-b">${esc(it.b)}</div></div>`
+  ).join('');
+  document.getElementById('helpModalBd').classList.add('show');
+}
+function helpAccToggle(btn){ const a=btn.parentElement; a.classList.toggle('open'); }
+function closeHelp(){ document.getElementById('helpModalBd').classList.remove('show'); }
+
+/* init — run only once the DOM is ready, retry charts until Highcharts loads */
+let _remDone=false;
+function updateClock(){
+  const el=document.getElementById('appClock'); if(!el) return;
+  const now=new Date();
+  const he=(lang==='he');
+  const loc = he ? 'he-IL' : undefined;
+  // Hebrew UI forces 24h (hourCycle h23) + DD/MM/YYYY; English follows the device.
+  const timeOpts = he ? {hour:'2-digit', minute:'2-digit', hourCycle:'h23'} : {hour:'2-digit', minute:'2-digit'};
+  let ds, ts;
+  try{ ds=now.toLocaleDateString(loc, {year:'numeric', month:'2-digit', day:'2-digit'}); }
+  catch(e){ ds=now.toLocaleDateString(); }
+  try{ ts=now.toLocaleTimeString(loc, timeOpts); }
+  catch(e){ ts=now.toLocaleTimeString(); }
+  el.textContent = ds + ' · ' + ts;
+}
+let _clockTimer=null;
+function startClock(){ updateClock(); if(_clockTimer) clearInterval(_clockTimer); _clockTimer=setInterval(updateClock, 10000); }
+function boot(){
+  try{ applyLang(); }catch(e){}
+  if(typeof Highcharts==='undefined' || !document.getElementById('c-km')){
+    setTimeout(boot, 120);   // DOM or charts lib not ready yet — retry
+    return;
+  }
+  if(!_remDone){ _remDone=true; setTimeout(()=>{ try{ checkReminders(); }catch(e){} }, 400); }
+  try{ startClock(); }catch(e){}  try{ const empty=!ROOT || !ROOT.cars || !ROOT.cars.length || !ROOT.cars.some(c=>{ const d=c.data||{}; return (d.fillups&&d.fillups.length)||(d.maintenance&&d.maintenance.length)||(d.odometer&&Object.keys(d.odometer).length)||(d.car&&d.car.model); });
+    if(empty && !store.get('onboarded_clean')){ store.set('onboarded_clean','1'); setTimeout(()=>{ try{ openWizard(true); }catch(e){} }, 500); } }catch(e){}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+}else{
+  boot();
+}
+
+</script>
+</body>
+</html>
